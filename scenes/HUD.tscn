@@ -21,7 +21,7 @@ script = ExtResource("1_1etfg")
 full_heart = SubResource("AtlasTexture_tpg5x")
 half_heart = ExtResource("2_fls4u")
 empty_heart = ExtResource("2_fls4u")
-heart_size = Vector2(64, 64)
+heart_size = Vector2(32, 32)
 
 [node name="HeartsContainer" type="HBoxContainer" parent="HealthDisplay" unique_id=1661504858]
 layout_mode = 0
