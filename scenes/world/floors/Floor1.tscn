@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://c04ra28713mq1" path="res://assets/environment/decorations/TilesetFloorDetail.png" id="3_62j7r"]
 [ext_resource type="PackedScene" uid="uid://dde1n272qss0k" path="res://scenes/world/floors/Tree_Large.tscn" id="4_sc4oc"]
 [ext_resource type="PackedScene" uid="uid://ue0iayapmhgl" path="res://scenes/world/floors/Tree_Small.tscn" id="5_uys84"]
+[ext_resource type="Texture2D" uid="uid://c532dydxhywmx" path="res://assets/Building/Walls.png" id="7_l5x60"]
+[ext_resource type="Texture2D" uid="uid://msiy7jdqtwm4" path="res://assets/Building/Roofs.png" id="8_l3i0p"]
+[ext_resource type="Texture2D" uid="uid://ba0f4exnvrkv6" path="res://assets/Building/Props.png" id="9_vnm4w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xqts1"]
 size = Vector2(32, 1312)
@@ -26,7 +29,7 @@ tile_map_data = PackedByteArray("AAAAAAIAAgAPAAwAAAAAAAMAAgALAAwAAAAAAAQAAgALAAw
 tile_set = ExtResource("1_xqts1")
 
 [node name="PathLayer" type="TileMapLayer" parent="." unique_id=2037436707]
-tile_map_data = PackedByteArray("AAAaAEcAAgALAAcAAAAaAEgAAgALAAgAAAAaAEkAAgALAAkAAAAbAEcAAgAMAAcAAAAbAEgAAgAMAAgAAAAbAEkAAgAMAAkAAAAcAEcAAgANAAcAAAAcAEgAAgANAAgAAAAcAEkAAgANAAkAAAAeAEcAAgAOAAoAAAAhAEgAAgAOAAoAAAAkAEcAAgALAAoAAAAlAEcAAgAMAAoAAAAmAEcAAgANAAoAAAAoAEgAAgALAAoAAAApAEgAAgAMAAoAAAAqAEgAAgANAAoAAAAsAEcAAgAOAAoAAAAtAEYAAgAOAAoAAAAvAEgAAgAOAAoAAAAzAEcAAgAOAAoAAAAxAEYAAgAOAAoAAAAzAEMAAgAOAAcAAAAzAEQAAgAOAAgAAAAzAEUAAgAOAAkAAAA1AEEAAgAOAAkAAAA1AEAAAgAOAAcAAAAyAD4AAgAOAAkAAAAyAD0AAgAOAAcAAAA0AD4AAgAOAAoAAAA1AEUAAgAOAAoAAAA3AEcAAgAOAAoAAAAwADoAAgAOAAoAAAA0ADgAAgAOAAoAAAAwADUAAgAOAAcAAAAwADYAAgAOAAgAAAAwADcAAgAOAAkAAAAyADgAAgAOAAcAAAAyADkAAgAOAAgAAAAyADoAAgAOAAkAAAA0ADYAAgAOAAkAAAA0ADUAAgAOAAcAAAAyADMAAgAOAAkAAAAyADIAAgAOAAcAAAA1ADIAAgAOAAoAAAA0AC8AAgAOAAoAAAAzAC8AAgAOAAoAAAAxAC0AAgAOAAoAAAA2AC0AAgAOAAoAAAAzAC0AAgAOAAkAAAAzACwAAgAOAAcAAAA0ACoAAgAOAAkAAAA0ACkAAgAOAAcAAAA1ACYAAgAOAAkAAAA1ACUAAgAOAAcAAAAyACQAAgAOAAkAAAAyACMAAgAOAAcAAAAxACYAAgAOAAoAAAA0ACIAAgAOAAoAAAAwACEAAgAOAAoAAAAvAB8AAgAOAAoAAAAyAB8AAgAOAAoAAAA0ABwAAgALAAcAAAA1ABwAAgANAAcAAAA0AB0AAgALAAkAAAA1AB0AAgANAAkAAAA6AEYAAgALAAoAAAA7AEYAAgAMAAoAAAA8AEYAAgANAAoAAAA+AEcAAgALAAoAAAA/AEcAAgANAAoAAABDAEgAAgALAAoAAABGAEUAAgALAAoAAABKAEIAAgALAAoAAABEAEgAAgANAAoAAABHAEUAAgANAAoAAABLAEIAAgANAAoAAABAAEQAAgAOAAoAAABCAEYAAgAOAAoAAABJAEgAAgAOAAoAAABKAEQAAgAOAAoAAABMAEUAAgAOAAoAAABGAEMAAgAOAAoAAAA4ADYAAgAOAAoAAAAwADIAAgAOAAoAAAAwABwAAgAOAAkAAAAyABkAAgAOAAkAAAAvABcAAgAOAAkAAAAyABUAAgAOAAkAAAAwABsAAgAOAAcAAAAyABgAAgAOAAcAAAAvABYAAgAOAAcAAAAyABQAAgAOAAcAAAAuABkAAgAOAAoAAAA0ABoAAgAOAAoAAAA0ABUAAgAOAAoAAAA=")
+tile_map_data = PackedByteArray("AAAaAEcAAgALAAcAAAAaAEgAAgALAAgAAAAaAEkAAgALAAkAAAAbAEcAAgAMAAcAAAAbAEgAAgAMAAgAAAAbAEkAAgAMAAkAAAAcAEcAAgANAAcAAAAcAEgAAgANAAgAAAAcAEkAAgANAAkAAAAeAEcAAgAOAAoAAAAhAEgAAgAOAAoAAAAkAEcAAgALAAoAAAAlAEcAAgAMAAoAAAAmAEcAAgANAAoAAAAoAEgAAgALAAoAAAApAEgAAgAMAAoAAAAqAEgAAgANAAoAAAAsAEcAAgAOAAoAAAAtAEYAAgAOAAoAAAAvAEgAAgAOAAoAAAAzAEcAAgAOAAoAAAAxAEYAAgAOAAoAAAAzAEMAAgAOAAcAAAAzAEQAAgAOAAgAAAAzAEUAAgAOAAkAAAA1AEEAAgAOAAkAAAA1AEAAAgAOAAcAAAAyAD4AAgAOAAkAAAAyAD0AAgAOAAcAAAA0AD4AAgAOAAoAAAA1AEUAAgAOAAoAAAA3AEcAAgAOAAoAAAAwADoAAgAOAAoAAAA0ADgAAgAOAAoAAAAwADUAAgAOAAcAAAAwADYAAgAOAAgAAAAwADcAAgAOAAkAAAAyADgAAgAOAAcAAAAyADkAAgAOAAgAAAAyADoAAgAOAAkAAAA0ADYAAgAOAAkAAAA0ADUAAgAOAAcAAAAyADMAAgAOAAkAAAAyADIAAgAOAAcAAAA1ADIAAgAOAAoAAAA0AC8AAgAOAAoAAAAzAC8AAgAOAAoAAAAxAC0AAgAOAAoAAAA2AC0AAgAOAAoAAAAzAC0AAgAOAAkAAAAzACwAAgAOAAcAAAA0ACoAAgAOAAkAAAA0ACkAAgAOAAcAAAA1ACYAAgAOAAkAAAA1ACUAAgAOAAcAAAAyACQAAgAOAAkAAAAyACMAAgAOAAcAAAAxACYAAgAOAAoAAAA0ACIAAgAOAAoAAAAwACEAAgAOAAoAAAAvAB8AAgAOAAoAAAAyAB8AAgAOAAoAAAA0ABwAAgALAAcAAAA1ABwAAgANAAcAAAA0AB0AAgALAAkAAAA1AB0AAgANAAkAAAA6AEYAAgALAAoAAAA7AEYAAgAMAAoAAAA8AEYAAgANAAoAAAA+AEcAAgALAAoAAAA/AEcAAgANAAoAAABDAEgAAgALAAoAAABGAEUAAgALAAoAAABKAEIAAgALAAoAAABEAEgAAgANAAoAAABHAEUAAgANAAoAAABLAEIAAgANAAoAAABAAEQAAgAOAAoAAABCAEYAAgAOAAoAAABJAEgAAgAOAAoAAABKAEQAAgAOAAoAAABMAEUAAgAOAAoAAABGAEMAAgAOAAoAAAA4ADYAAgAOAAoAAAAwADIAAgAOAAoAAAAwABwAAgAOAAkAAAAyABkAAgAOAAkAAAAvABcAAgAOAAkAAAAyABUAAgAOAAkAAAAwABsAAgAOAAcAAAAyABgAAgAOAAcAAAAvABYAAgAOAAcAAAAyABQAAgAOAAcAAAAuABkAAgAOAAoAAAA0ABoAAgAOAAoAAAA0ABUAAgAOAAoAAAAtABYAAgAOAAoAAAArABQAAgAOAAoAAAAqABMAAgAOAAoAAAAuABMAAgALAAoAAAAvABMAAgAMAAoAAAAwABMAAgANAAoAAAApABEAAgALAAoAAAAqABEAAgAMAAoAAAArABEAAgANAAoAAAAiABMAAgALAAoAAAAjABMAAgAMAAoAAAAkABMAAgANAAoAAAAfABEAAgALAAoAAAAgABEAAgAMAAoAAAAhABEAAgANAAoAAAAgABYAAgALAAoAAAAhABYAAgAMAAoAAAAiABYAAgANAAoAAAAnABYAAgAOAAoAAAAnABQAAgALAAoAAAAcABMAAgALAAoAAAAdABMAAgANAAoAAAAoABQAAgANAAoAAAAmABEAAgAOAAoAAAAkABUAAgAOAAoAAAAgABMAAgAOAAoAAAAdABEAAgAOAAoAAAAvABEAAgAOAAoAAAAuAA0AAgAOAAoAAAAzAAwAAgAOAAoAAAAwAAoAAgAOAAoAAAA2ABAAAgAOAAoAAAA1AAkAAgAOAAoAAAAzAAYAAgAOAAoAAAAvAAYAAgAOAAoAAAAxAA0AAgAOAAcAAAAxAA4AAgAOAAgAAAAxAA8AAgAOAAkAAAA0ABAAAgAOAAcAAAA0ABEAAgAOAAgAAAA0ABIAAgAOAAkAAAA2AAsAAgAOAAcAAAA2AAwAAgAOAAgAAAA2AA0AAgAOAAkAAAAyAAgAAgAOAAcAAAAyAAkAAgAOAAgAAAAyAAoAAgAOAAkAAAA1AAQAAgAOAAcAAAA1AAUAAgAOAAgAAAA1AAYAAgAOAAkAAAA3ABMAAgALAAoAAAA4ABMAAgAMAAoAAAA5ABMAAgANAAoAAAA5ABYAAgALAAoAAAA6ABYAAgAMAAoAAAA7ABYAAgANAAoAAAA+ABQAAgALAAoAAAA/ABQAAgAMAAoAAABAABQAAgANAAoAAABEABIAAgALAAoAAABFABIAAgAMAAoAAABGABIAAgANAAoAAABOABQAAgALAAoAAABPABQAAgAMAAoAAABQABQAAgANAAoAAABLABQAAgAOAAoAAABJABIAAgAOAAoAAABNABIAAgAOAAoAAABHABcAAgAOAAoAAABDABQAAgAOAAoAAABIABQAAgAOAAoAAAA+ABIAAgAOAAoAAABBABIAAgAOAAoAAAA8ABQAAgAOAAoAAAA6ABEAAgAOAAoAAAA3ABcAAgAOAAoAAAA3ABUAAgANAAoAAABGABUAAgANAAoAAABLABYAAgANAAoAAABBABYAAgANAAoAAABAABYAAgALAAoAAABKABYAAgALAAoAAABFABUAAgALAAoAAAA2ABUAAgALAAoAAABNABYAAgAOAAoAAAA=")
 tile_set = ExtResource("1_xqts1")
 
 [node name="FloorDetailsTileMap" type="TileMapLayer" parent="." unique_id=1342228907]
@@ -53,7 +56,7 @@ position = Vector2(392, 350)
 position = Vector2(399, 821)
 
 [node name="TreeLarge03" parent="DecorationLayer/Trees" unique_id=1989528994 instance=ExtResource("4_sc4oc")]
-position = Vector2(300, 496)
+position = Vector2(301, 519)
 
 [node name="TreeLarge04" parent="DecorationLayer/Trees" unique_id=1638711461 instance=ExtResource("4_sc4oc")]
 position = Vector2(480, 600)
@@ -119,10 +122,10 @@ position = Vector2(376, 588)
 position = Vector2(572, 447)
 
 [node name="TreeSmall05" parent="DecorationLayer/Trees" unique_id=73570125 instance=ExtResource("5_uys84")]
-position = Vector2(660, 446)
+position = Vector2(667, 433)
 
 [node name="TreeSmall06" parent="DecorationLayer/Trees" unique_id=593321309 instance=ExtResource("5_uys84")]
-position = Vector2(1184, 576)
+position = Vector2(1188, 584)
 
 [node name="TreeSmall07" parent="DecorationLayer/Trees" unique_id=1981913637 instance=ExtResource("5_uys84")]
 position = Vector2(1040, 640)
@@ -182,7 +185,7 @@ position = Vector2(602, 1221)
 position = Vector2(953, 428)
 
 [node name="TreeSmall47" parent="DecorationLayer/Trees" unique_id=1908598102 instance=ExtResource("5_uys84")]
-position = Vector2(1044, 415)
+position = Vector2(1053, 436)
 
 [node name="TreeSmall48" parent="DecorationLayer/Trees" unique_id=922874158 instance=ExtResource("5_uys84")]
 position = Vector2(1141, 491)
@@ -209,7 +212,7 @@ position = Vector2(1013, 1006)
 position = Vector2(800, 1200)
 
 [node name="TreeSmall22" parent="DecorationLayer/Trees" unique_id=1405558289 instance=ExtResource("5_uys84")]
-position = Vector2(679, 546)
+position = Vector2(672, 558)
 
 [node name="TreeSmall23" parent="DecorationLayer/Trees" unique_id=629224955 instance=ExtResource("5_uys84")]
 position = Vector2(468, 504)
@@ -260,10 +263,10 @@ position = Vector2(717, 1189)
 position = Vector2(320, 48)
 
 [node name="TreeLarge23" parent="DecorationLayer/Trees" unique_id=1620372040 instance=ExtResource("4_sc4oc")]
-position = Vector2(380, 66)
+position = Vector2(374, 87)
 
 [node name="TreeLarge24" parent="DecorationLayer/Trees" unique_id=1903576622 instance=ExtResource("4_sc4oc")]
-position = Vector2(450, 42)
+position = Vector2(467, 36)
 
 [node name="TreeLarge25" parent="DecorationLayer/Trees" unique_id=464927102 instance=ExtResource("4_sc4oc")]
 position = Vector2(520, 70)
@@ -302,10 +305,10 @@ position = Vector2(1220, 70)
 position = Vector2(1290, 44)
 
 [node name="TreeLarge37" parent="DecorationLayer/Trees" unique_id=1938241977 instance=ExtResource("4_sc4oc")]
-position = Vector2(292, 110)
+position = Vector2(280, 96)
 
 [node name="TreeLarge38" parent="DecorationLayer/Trees" unique_id=576871023 instance=ExtResource("4_sc4oc")]
-position = Vector2(324, 150)
+position = Vector2(338, 143)
 
 [node name="TreeLarge39" parent="DecorationLayer/Trees" unique_id=36182938 instance=ExtResource("4_sc4oc")]
 position = Vector2(290, 200)
@@ -317,22 +320,22 @@ position = Vector2(326, 250)
 position = Vector2(292, 300)
 
 [node name="TreeLarge42" parent="DecorationLayer/Trees" unique_id=906979955 instance=ExtResource("4_sc4oc")]
-position = Vector2(310, 363)
+position = Vector2(313, 354)
 
 [node name="TreeLarge43" parent="DecorationLayer/Trees" unique_id=155950883 instance=ExtResource("4_sc4oc")]
 position = Vector2(1308, 110)
 
 [node name="TreeLarge44" parent="DecorationLayer/Trees" unique_id=779181465 instance=ExtResource("4_sc4oc")]
-position = Vector2(1342, 150)
+position = Vector2(1368, 134)
 
 [node name="TreeLarge45" parent="DecorationLayer/Trees" unique_id=1395954390 instance=ExtResource("4_sc4oc")]
 position = Vector2(1310, 200)
 
 [node name="TreeLarge46" parent="DecorationLayer/Trees" unique_id=1793894063 instance=ExtResource("4_sc4oc")]
-position = Vector2(1467, 302)
+position = Vector2(1430, 311)
 
 [node name="TreeLarge47" parent="DecorationLayer/Trees" unique_id=1256810839 instance=ExtResource("4_sc4oc")]
-position = Vector2(1404, 251)
+position = Vector2(1400, 262)
 
 [node name="TreeLarge48" parent="DecorationLayer/Trees" unique_id=1407102685 instance=ExtResource("4_sc4oc")]
 position = Vector2(1398, 373)
@@ -341,7 +344,7 @@ position = Vector2(1398, 373)
 position = Vector2(128, 370)
 
 [node name="TreeLarge50" parent="DecorationLayer/Trees" unique_id=1876663540 instance=ExtResource("4_sc4oc")]
-position = Vector2(377, 460)
+position = Vector2(355, 437)
 
 [node name="TreeLarge51" parent="DecorationLayer/Trees" unique_id=1291181717 instance=ExtResource("4_sc4oc")]
 position = Vector2(457, 460)
@@ -362,10 +365,10 @@ position = Vector2(1311, 732)
 position = Vector2(1403, 503)
 
 [node name="TreeLarge58" parent="DecorationLayer/Trees" unique_id=319609800 instance=ExtResource("4_sc4oc")]
-position = Vector2(1469, 452)
+position = Vector2(1289, 415)
 
 [node name="TreeLarge59" parent="DecorationLayer/Trees" unique_id=410566588 instance=ExtResource("4_sc4oc")]
-position = Vector2(337, 490)
+position = Vector2(360, 515)
 
 [node name="TreeLarge60" parent="DecorationLayer/Trees" unique_id=1455032151 instance=ExtResource("4_sc4oc")]
 position = Vector2(417, 490)
@@ -383,7 +386,7 @@ position = Vector2(629, 505)
 position = Vector2(1261, 695)
 
 [node name="TreeLarge65" parent="DecorationLayer/Trees" unique_id=1551481167 instance=ExtResource("4_sc4oc")]
-position = Vector2(1075, 463)
+position = Vector2(1081, 482)
 
 [node name="TreeLarge66" parent="DecorationLayer/Trees" unique_id=550048905 instance=ExtResource("4_sc4oc")]
 position = Vector2(1157, 441)
@@ -395,7 +398,7 @@ position = Vector2(1254, 471)
 position = Vector2(1313, 509)
 
 [node name="TreeLarge69" parent="DecorationLayer/Trees" unique_id=115988276 instance=ExtResource("4_sc4oc")]
-position = Vector2(222, 316)
+position = Vector2(237, 291)
 
 [node name="TreeLarge70" parent="DecorationLayer/Trees" unique_id=1643769494 instance=ExtResource("4_sc4oc")]
 position = Vector2(407, 442)
@@ -407,10 +410,10 @@ position = Vector2(507, 450)
 position = Vector2(393, 687)
 
 [node name="TreeLarge73" parent="DecorationLayer/Trees" unique_id=137700851 instance=ExtResource("4_sc4oc")]
-position = Vector2(270, 390)
+position = Vector2(235, 420)
 
 [node name="TreeLarge74" parent="DecorationLayer/Trees" unique_id=539760574 instance=ExtResource("4_sc4oc")]
-position = Vector2(270, 470)
+position = Vector2(288, 454)
 
 [node name="TreeLarge76" parent="DecorationLayer/Trees" unique_id=568374966 instance=ExtResource("4_sc4oc")]
 position = Vector2(330, 620)
@@ -446,7 +449,7 @@ position = Vector2(1158, 633)
 position = Vector2(1010, 872)
 
 [node name="TreeLarge87" parent="DecorationLayer/Trees" unique_id=1001207289 instance=ExtResource("4_sc4oc")]
-position = Vector2(1450, 620)
+position = Vector2(1431, 574)
 
 [node name="TreeLarge88" parent="DecorationLayer/Trees" unique_id=433584877 instance=ExtResource("4_sc4oc")]
 position = Vector2(1450, 840)
@@ -671,7 +674,7 @@ position = Vector2(1160, 1010)
 position = Vector2(552, 662)
 
 [node name="TreeLarge127" parent="DecorationLayer/Trees" unique_id=138254427 instance=ExtResource("4_sc4oc")]
-position = Vector2(1000, 520)
+position = Vector2(1022, 525)
 
 [node name="TreeLarge129" parent="DecorationLayer/Trees" unique_id=1380497004 instance=ExtResource("4_sc4oc")]
 position = Vector2(1515, 716)
@@ -686,7 +689,7 @@ position = Vector2(1000, 680)
 position = Vector2(323, 694)
 
 [node name="TreeLarge133" parent="DecorationLayer/Trees" unique_id=1634063271 instance=ExtResource("4_sc4oc")]
-position = Vector2(981, 464)
+position = Vector2(999, 465)
 
 [node name="TreeLarge134" parent="DecorationLayer/Trees" unique_id=1597288690 instance=ExtResource("4_sc4oc")]
 position = Vector2(423, 553)
@@ -695,7 +698,7 @@ position = Vector2(423, 553)
 position = Vector2(890, 440)
 
 [node name="TreeLarge136" parent="DecorationLayer/Trees" unique_id=852693231 instance=ExtResource("4_sc4oc")]
-position = Vector2(708, 446)
+position = Vector2(724, 448)
 
 [node name="TreeLarge137" parent="DecorationLayer/Trees" unique_id=444373063 instance=ExtResource("4_sc4oc")]
 position = Vector2(921, 500)
@@ -707,7 +710,7 @@ position = Vector2(704, 500)
 position = Vector2(1088, 672)
 
 [node name="TreeLarge141" parent="DecorationLayer/Trees" unique_id=1059694304 instance=ExtResource("4_sc4oc")]
-position = Vector2(958, 550)
+position = Vector2(951, 564)
 
 [node name="TreeLarge142" parent="DecorationLayer/Trees" unique_id=1207105210 instance=ExtResource("4_sc4oc")]
 position = Vector2(700, 600)
@@ -770,16 +773,16 @@ position = Vector2(150, 160)
 position = Vector2(235, 230)
 
 [node name="TreeLarge164" parent="DecorationLayer/Trees" unique_id=2089292295 instance=ExtResource("4_sc4oc")]
-position = Vector2(150, 300)
+position = Vector2(176, 253)
 
 [node name="TreeLarge165" parent="DecorationLayer/Trees" unique_id=31169009 instance=ExtResource("4_sc4oc")]
-position = Vector2(235, 370)
+position = Vector2(199, 364)
 
 [node name="TreeLarge166" parent="DecorationLayer/Trees" unique_id=1783363598 instance=ExtResource("4_sc4oc")]
 position = Vector2(150, 440)
 
 [node name="TreeLarge167" parent="DecorationLayer/Trees" unique_id=654774535 instance=ExtResource("4_sc4oc")]
-position = Vector2(235, 510)
+position = Vector2(239, 487)
 
 [node name="TreeLarge171" parent="DecorationLayer/Trees" unique_id=1449330088 instance=ExtResource("4_sc4oc")]
 position = Vector2(235, 790)
@@ -803,25 +806,25 @@ position = Vector2(150, 1140)
 position = Vector2(191, 1242)
 
 [node name="TreeLarge178" parent="DecorationLayer/Trees" unique_id=1509384236 instance=ExtResource("4_sc4oc")]
-position = Vector2(1370, 160)
+position = Vector2(1393, 189)
 
 [node name="TreeLarge179" parent="DecorationLayer/Trees" unique_id=300693198 instance=ExtResource("4_sc4oc")]
-position = Vector2(1460, 230)
+position = Vector2(1451, 219)
 
 [node name="TreeLarge180" parent="DecorationLayer/Trees" unique_id=2073052174 instance=ExtResource("4_sc4oc")]
-position = Vector2(1542, 420)
+position = Vector2(1493, 331)
 
 [node name="TreeLarge181" parent="DecorationLayer/Trees" unique_id=744283816 instance=ExtResource("4_sc4oc")]
-position = Vector2(1460, 370)
+position = Vector2(1460, 388)
 
 [node name="TreeLarge182" parent="DecorationLayer/Trees" unique_id=2108010173 instance=ExtResource("4_sc4oc")]
 position = Vector2(1370, 440)
 
 [node name="TreeLarge183" parent="DecorationLayer/Trees" unique_id=885707397 instance=ExtResource("4_sc4oc")]
-position = Vector2(1460, 510)
+position = Vector2(1461, 459)
 
 [node name="TreeLarge184" parent="DecorationLayer/Trees" unique_id=1634102035 instance=ExtResource("4_sc4oc")]
-position = Vector2(1507, 581)
+position = Vector2(1486, 528)
 
 [node name="TreeLarge185" parent="DecorationLayer/Trees" unique_id=1869664909 instance=ExtResource("4_sc4oc")]
 position = Vector2(1460, 650)
@@ -852,8 +855,32 @@ position = Vector2(1460, 1210)
 
 [node name="Props" type="Node2D" parent="DecorationLayer" unique_id=1040728084]
 
+[node name="GroundDetail10" type="Sprite2D" parent="DecorationLayer/Props" unique_id=109142526]
+position = Vector2(908, 163)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
 [node name="GroundDetail01" type="Sprite2D" parent="DecorationLayer/Props" unique_id=1437594749]
-position = Vector2(230, 250)
+position = Vector2(272, 255)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
+[node name="GroundDetail07" type="Sprite2D" parent="DecorationLayer/Props" unique_id=2007754309]
+position = Vector2(382, 283)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
+[node name="GroundDetail08" type="Sprite2D" parent="DecorationLayer/Props" unique_id=47353465]
+position = Vector2(560, 392)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
+[node name="GroundDetail09" type="Sprite2D" parent="DecorationLayer/Props" unique_id=1092380759]
+position = Vector2(740, 259)
 texture = ExtResource("3_62j7r")
 region_enabled = true
 region_rect = Rect2(80, 35, 15, 11)
@@ -892,6 +919,54 @@ region_rect = Rect2(80, 51, 15, 11)
 
 [node name="Bush01" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1843332195]
 position = Vector2(250, 160)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush06" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=952355488]
+position = Vector2(538, 256)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush07" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1611602783]
+position = Vector2(608, 385)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush08" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1875961808]
+position = Vector2(859, 382)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush09" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=384861618]
+position = Vector2(1065, 264)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush10" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=689054146]
+position = Vector2(1177, 382)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush15" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=390453288]
+position = Vector2(1282, 159)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush16" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=83768201]
+position = Vector2(855, 511)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush17" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=376824203]
+position = Vector2(782, 676)
 texture = ExtResource("2_jfr8y")
 region_enabled = true
 region_rect = Rect2(2, 5, 29, 27)
@@ -1011,6 +1086,175 @@ region_enabled = true
 region_rect = Rect2(80, 195, 31, 25)
 
 [node name="Village" type="Node2D" parent="." unique_id=1623586082]
+
+[node name="Buildings" type="Node2D" parent="Village" unique_id=1144447609]
+
+[node name="ElderHouse" type="Node2D" parent="Village/Buildings" unique_id=351836693]
+
+[node name="Walls" type="Sprite2D" parent="Village/Buildings/ElderHouse" unique_id=70045463]
+position = Vector2(464, 202)
+scale = Vector2(1, 0.65)
+texture = ExtResource("7_l5x60")
+hframes = 7
+vframes = 5
+
+[node name="Roof" type="Sprite2D" parent="Village/Buildings/ElderHouse" unique_id=1702519500]
+position = Vector2(466.00003, 214.00002)
+scale = Vector2(0.90624994, 0.7391303)
+texture = ExtResource("8_l3i0p")
+region_enabled = true
+region_rect = Rect2(0, 0, 128.22397, 92.487976)
+
+[node name="Roof2" type="Sprite2D" parent="Village/Buildings/ElderHouse" unique_id=2120162226]
+position = Vector2(466, 173)
+scale = Vector2(0.90624994, 0.7391303)
+texture = ExtResource("8_l3i0p")
+region_enabled = true
+region_rect = Rect2(0, 0, 128.22397, 92.487976)
+
+[node name="Door" type="Sprite2D" parent="Village/Buildings/ElderHouse" unique_id=1413546406]
+position = Vector2(466, 242)
+scale = Vector2(0.8, 0.67142856)
+texture = ExtResource("9_vnm4w")
+region_enabled = true
+region_rect = Rect2(101.6053, 27.99791, 20.522766, 35.845238)
+
+[node name="Decoration" type="Sprite2D" parent="Village/Buildings/ElderHouse" unique_id=2051305756]
+position = Vector2(448.125, 242.125)
+scale = Vector2(0.51086956, 0.53260815)
+texture = ExtResource("9_vnm4w")
+region_enabled = true
+region_rect = Rect2(132.3357, 99.70853, 23.54869, 23.912598)
+
+[node name="BlacksmithWorkshop" type="Node2D" parent="Village/Buildings" unique_id=205449201]
+position = Vector2(50, 0)
+
+[node name="Walls" type="Sprite2D" parent="Village/Buildings/BlacksmithWorkshop" unique_id=2055891760]
+position = Vector2(604, 204.48749)
+scale = Vector2(1, 0.63174844)
+texture = ExtResource("7_l5x60")
+region_enabled = true
+region_rect = Rect2(287.89142, 12.247406, 96.86389, 163.9249)
+
+[node name="Roof" type="Sprite2D" parent="Village/Buildings/BlacksmithWorkshop" unique_id=207851613]
+position = Vector2(605.5, 210.00002)
+scale = Vector2(0.8671877, 0.7391303)
+texture = ExtResource("8_l3i0p")
+region_enabled = true
+region_rect = Rect2(0, 0, 128.22397, 92.487976)
+
+[node name="Roof2" type="Sprite2D" parent="Village/Buildings/BlacksmithWorkshop" unique_id=2062584914]
+position = Vector2(605.5, 169)
+scale = Vector2(0.8671877, 0.7391303)
+texture = ExtResource("8_l3i0p")
+region_enabled = true
+region_rect = Rect2(0, 0, 128.22397, 92.487976)
+
+[node name="Door" type="Sprite2D" parent="Village/Buildings/BlacksmithWorkshop" unique_id=1406842101]
+position = Vector2(616, 244)
+scale = Vector2(0.8, 0.67142856)
+texture = ExtResource("9_vnm4w")
+region_enabled = true
+region_rect = Rect2(133.50027, 27.99791, 20.522766, 35.845238)
+
+[node name="Decoration" type="Sprite2D" parent="Village/Buildings/BlacksmithWorkshop" unique_id=38653489]
+position = Vector2(596, 240.00002)
+scale = Vector2(0.7093256, 0.53260815)
+texture = ExtResource("9_vnm4w")
+region_enabled = true
+region_rect = Rect2(112.00704, 132.30446, 31.569206, 23.912598)
+
+[node name="HealerCottage" type="Node2D" parent="Village/Buildings" unique_id=429957551]
+position = Vector2(50, 0)
+
+[node name="Walls" type="Sprite2D" parent="Village/Buildings/HealerCottage" unique_id=964019875]
+position = Vector2(1232, 324)
+scale = Vector2(1, 0.63174844)
+texture = ExtResource("7_l5x60")
+region_enabled = true
+region_rect = Rect2(574.0742, 12.93042, 96.86389, 163.9249)
+
+[node name="Walls2" type="Sprite2D" parent="Village/Buildings/HealerCottage" unique_id=1865150203]
+position = Vector2(1232.5, 358)
+scale = Vector2(0.8469388, 0.63174844)
+texture = ExtResource("7_l5x60")
+region_enabled = true
+region_rect = Rect2(191.16913, 189.30273, 97.60382, 49.27838)
+
+[node name="Roof" type="Sprite2D" parent="Village/Buildings/HealerCottage" unique_id=1780434857]
+position = Vector2(1236, 328)
+scale = Vector2(1.4492191, 0.9014798)
+texture = ExtResource("8_l3i0p")
+region_enabled = true
+region_rect = Rect2(31.722519, 160.04831, 64.21782, 47.908737)
+
+[node name="Roof4" type="Sprite2D" parent="Village/Buildings/HealerCottage" unique_id=1922846160]
+position = Vector2(1236, 286)
+scale = Vector2(1.4492191, 0.9014798)
+texture = ExtResource("8_l3i0p")
+region_enabled = true
+region_rect = Rect2(31.722519, 160.04831, 64.21782, 47.908737)
+
+[node name="Roof2" type="Sprite2D" parent="Village/Buildings/HealerCottage" unique_id=1833724783]
+position = Vector2(1186, 295)
+scale = Vector2(0.8671877, 0.7391303)
+texture = ExtResource("8_l3i0p")
+region_enabled = true
+region_rect = Rect2(0, 183.37369, 10.827011, 54.70862)
+
+[node name="Roof3" type="Sprite2D" parent="Village/Buildings/HealerCottage" unique_id=787500221]
+position = Vector2(1186, 327)
+scale = Vector2(0.8671877, 0.7391303)
+texture = ExtResource("8_l3i0p")
+region_enabled = true
+region_rect = Rect2(0, 183.37369, 10.827011, 54.70862)
+
+[node name="MerchantStall" type="Node2D" parent="Village/Buildings" unique_id=184426771]
+position = Vector2(50, 0)
+
+[node name="Walls" type="Sprite2D" parent="Village/Buildings/MerchantStall" unique_id=811316918]
+position = Vector2(921, 206)
+scale = Vector2(0.90624934, 0.54286826)
+texture = ExtResource("7_l5x60")
+region_enabled = true
+region_rect = Rect2(384.45853, 12.247406, 96.86389, 163.9249)
+
+[node name="Roof2" type="Sprite2D" parent="Village/Buildings/MerchantStall" unique_id=1858301836]
+position = Vector2(921.54785, 179.25)
+scale = Vector2(1.1694287, 0.744565)
+texture = ExtResource("8_l3i0p")
+region_enabled = true
+region_rect = Rect2(17.626022, 80.840576, 93.7838, 92.52594)
+region_filter_clip_enabled = true
+
+[node name="Roof" type="Sprite2D" parent="Village/Buildings/MerchantStall" unique_id=2122537060]
+position = Vector2(921.54785, 215.00002)
+scale = Vector2(1.1694287, 0.7499998)
+texture = ExtResource("8_l3i0p")
+region_enabled = true
+region_rect = Rect2(17.626022, 80.840576, 94.01442, 92.52594)
+region_filter_clip_enabled = true
+
+[node name="Door" type="Sprite2D" parent="Village/Buildings/MerchantStall" unique_id=931370153]
+position = Vector2(930.5479, 238)
+scale = Vector2(0.8, 0.67142856)
+texture = ExtResource("9_vnm4w")
+region_enabled = true
+region_rect = Rect2(165.682, 26.404747, 20.522766, 35.845238)
+
+[node name="Decoration" type="Sprite2D" parent="Village/Buildings/MerchantStall" unique_id=721595563]
+position = Vector2(911.5479, 233)
+scale = Vector2(0.7093256, 0.53260815)
+texture = ExtResource("9_vnm4w")
+region_enabled = true
+region_rect = Rect2(80.81304, 131.95396, 31.569206, 23.912598)
+
+[node name="Decoration2" type="Sprite2D" parent="Village/Buildings/MerchantStall" unique_id=1471301083]
+position = Vector2(920.5479, 222)
+scale = Vector2(0.931586, 0.53260815)
+texture = ExtResource("9_vnm4w")
+region_enabled = true
+region_rect = Rect2(50.229637, 154.37802, 26.92598, 16.441269)
 
 [node name="VillageEntranceTrigger" type="Area2D" parent="." unique_id=2045129786]
 
