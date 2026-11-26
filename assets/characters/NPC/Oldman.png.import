@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chtypbbrvl8of"
-path="res://.godot/imported/Idle-Sheet.png-38bfc2e2124154d8ad92d180cb780639.ctex"
+uid="uid://b21fs5asqj1sp"
+path="res://.godot/imported/Oldman.png-446be7d9a452781cbde85535937cc132.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Crawler - Free Pack (Exterior 0.1)/Pixel Crawler - Free Pack/Entities/Npc's/Citizen_F/Peasant_A/Idle/Idle-Sheet.png"
-dest_files=["res://.godot/imported/Idle-Sheet.png-38bfc2e2124154d8ad92d180cb780639.ctex"]
+source_file="res://assets/characters/NPC/Oldman.png"
+dest_files=["res://.godot/imported/Oldman.png-446be7d9a452781cbde85535937cc132.ctex"]
 
 [params]
 

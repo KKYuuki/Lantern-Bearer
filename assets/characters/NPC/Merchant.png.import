@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bevwfpkjmm6on"
-path="res://.godot/imported/Idle-Sheet.png-06519c8ac57fcb686d208caf814a91b0.ctex"
+uid="uid://gtudtqqtl2df"
+path="res://.godot/imported/Merchant.png-1b643955b9df10408a3699d052498898.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Crawler - Free Pack (Exterior 0.1)/Pixel Crawler - Free Pack/Entities/Npc's/Knight/Idle/Idle-Sheet.png"
-dest_files=["res://.godot/imported/Idle-Sheet.png-06519c8ac57fcb686d208caf814a91b0.ctex"]
+source_file="res://assets/characters/NPC/Merchant.png"
+dest_files=["res://.godot/imported/Merchant.png-1b643955b9df10408a3699d052498898.ctex"]
 
 [params]
 

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c6l46wru4nk7b"]
+
+[node name="Npc" type="Area2D" unique_id=1757205641]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2091009922]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=559297717]
+
+[node name="Label" type="Label" parent="." unique_id=134897531]
+offset_right = 40.0
+offset_bottom = 23.0

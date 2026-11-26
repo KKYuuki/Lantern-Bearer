@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b21fs5asqj1sp"
-path="res://.godot/imported/Idle-Sheet.png-f01adaab50a55eec2d6f41cceedc601f.ctex"
+uid="uid://bevwfpkjmm6on"
+path="res://.godot/imported/Blacksmith.png-60d73fa42364b622a008c50380e70500.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Crawler - Free Pack (Exterior 0.1)/Pixel Crawler - Free Pack/Entities/Npc's/Wizzard/Idle/Idle-Sheet.png"
-dest_files=["res://.godot/imported/Idle-Sheet.png-f01adaab50a55eec2d6f41cceedc601f.ctex"]
+source_file="res://assets/characters/NPC/Blacksmith.png"
+dest_files=["res://.godot/imported/Blacksmith.png-60d73fa42364b622a008c50380e70500.ctex"]
 
 [params]
 
