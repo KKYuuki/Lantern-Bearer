@@ -30,3 +30,4 @@ slide_on_ceiling = false
 position = Vector2(3, -25)
 
 [node name="Floor1" parent="World" unique_id=1931436789 instance=ExtResource("5_tbgi4")]
+position = Vector2(33, 4)

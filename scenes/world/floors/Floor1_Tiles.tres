@@ -1119,4 +1119,4 @@ texture = ExtResource("2_fk7ou")
 
 [resource]
 sources/0 = SubResource("TileSetAtlasSource_fk7ou")
-sources/1 = SubResource("TileSetAtlasSource_hg77h")
+sources/2 = SubResource("TileSetAtlasSource_hg77h")

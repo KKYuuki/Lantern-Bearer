@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ue0iayapmhgl"]
+
+[ext_resource type="Texture2D" uid="uid://cvkaomuai1qrw" path="res://assets/environment/decorations/Vegetation.png" id="1_pljb6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vyrrk"]
+size = Vector2(42.5, 34)
+
+[node name="WitheredTreeSmall" type="Node2D" unique_id=314608404]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1821370608]
+texture_filter = 1
+texture = ExtResource("1_pljb6")
+region_enabled = true
+region_rect = Rect2(192.34436, 85.25757, 42.172287, 36.20099)
+
+[node name="TrunkCollision" type="StaticBody2D" parent="." unique_id=450744878]
+position = Vector2(0, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrunkCollision" unique_id=846453723]
+position = Vector2(0.75, -9)
+shape = SubResource("RectangleShape2D_vyrrk")
