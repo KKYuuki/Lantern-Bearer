@@ -2,6 +2,9 @@ extends Control
 
 
 func _ready() -> void:
+	var floor_spawn: Marker2D = $World/Floor1/ForestSpawnArea/PlayerSpawn
+	$Player.global_position = floor_spawn.global_position
+
 	var title := Label.new()
 	title.text = "Lantern Bearer"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

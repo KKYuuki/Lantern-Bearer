@@ -46,3 +46,7 @@ script = ExtResource("4_524rm")
 
 [node name="InteractionManager" type="Node2D" parent="." unique_id=881135996]
 script = ExtResource("5_tpg5x")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1699980815]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ceq7f6ak4n31d" path="res://scenes/HUD.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://mxpns6jp0xnb" path="res://scenes/world/World.tscn" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://ccx4ab7nm4eaj" path="res://scenes/player/Player.tscn" id="4_tefeu"]
+[ext_resource type="PackedScene" uid="uid://by7tcvibmtbwe" path="res://scenes/world/floors/Floor1.tscn" id="5_tbgi4"]
 
 [node name="Main" type="Control" unique_id=1592612055]
 y_sort_enabled = true
@@ -27,3 +28,5 @@ slide_on_ceiling = false
 
 [node name="World" parent="." unique_id=1335712876 instance=ExtResource("3_tbgi4")]
 position = Vector2(3, -25)
+
+[node name="Floor1" parent="World" unique_id=1931436789 instance=ExtResource("5_tbgi4")]
