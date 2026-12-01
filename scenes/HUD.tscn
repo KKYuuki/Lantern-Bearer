@@ -30,9 +30,9 @@ offset_bottom = 40.0
 
 [node name="LanternBar" type="ProgressBar" parent="." unique_id=2016890613]
 offset_left = 16.0
-offset_top = 60.0
+offset_top = 37.0
 offset_right = 66.0
-offset_bottom = 87.0
+offset_bottom = 50.0
 script = ExtResource("3_1etfg")
 
 [node name="InteractionPrompt" type="Label" parent="." unique_id=354388224]

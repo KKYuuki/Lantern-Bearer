@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bjspul8d6ncwx"]
+
+[ext_resource type="Texture2D" uid="uid://bevwfpkjmm6on" path="res://assets/characters/NPC/Blacksmith.png" id="1_s8eo7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4aj8"]
+atlas = ExtResource("1_s8eo7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nyaqh"]
+atlas = ExtResource("1_s8eo7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_722d0"]
+atlas = ExtResource("1_s8eo7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iius0"]
+atlas = ExtResource("1_s8eo7")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4aj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nyaqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_722d0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iius0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]

@@ -11,6 +11,7 @@ extends CharacterBody2D
 var facing_direction: Vector2 = Vector2.DOWN
 var can_attack: bool = true
 var current_interactable: Interactable = null
+var dialogue_active: bool = false
 
 
 func _ready() -> void:
@@ -18,6 +19,11 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if dialogue_active:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+
 	var input_direction := Input.get_vector(
 		"move_left",
 		"move_right",
@@ -35,6 +41,9 @@ func _physics_process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if dialogue_active:
+		return
+
 	if event.is_action_pressed("attack"):
 		perform_attack()
 

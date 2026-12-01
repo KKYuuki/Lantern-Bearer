@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dymho1q4865lf"]
+
+[ext_resource type="Texture2D" uid="uid://b21fs5asqj1sp" path="res://assets/characters/NPC/Oldman.png" id="1_bb625"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu35p"]
+atlas = ExtResource("1_bb625")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qltta"]
+atlas = ExtResource("1_bb625")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gogl7"]
+atlas = ExtResource("1_bb625")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efbox"]
+atlas = ExtResource("1_bb625")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fu35p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qltta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gogl7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efbox")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
