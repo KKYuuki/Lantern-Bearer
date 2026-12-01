@@ -1,21 +1,47 @@
 [gd_scene format=3 uid="uid://chm1r255uschq"]
 
+[ext_resource type="Script" uid="uid://irwnd8txkl2q" path="res://scripts/player/DeathScreen.gd" id="1_ds"]
+
 [node name="DeathScreen" type="Control" unique_id=169316707]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+process_mode = 3
+script = ExtResource("1_ds")
 
-[node name="Panel" type="Panel" parent="." unique_id=1025758224]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Panel" type="ColorRect" parent="." unique_id=1025758224]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1735988153]
-layout_mode = 0
-offset_right = 40.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -40.0
+offset_right = 80.0
 offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=194773493]
 layout_mode = 2
+text = "You Died"
+horizontal_alignment = 1
 
 [node name="Restart" type="Button" parent="Panel/VBoxContainer" unique_id=484402304]
 layout_mode = 2
+text = "Restart"
+
+[connection signal="pressed" from="Panel/VBoxContainer/Restart" to="." method="_on_restart_pressed"]

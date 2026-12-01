@@ -14,6 +14,9 @@ func _ready() -> void:
 
 	player.global_position = player_spawn.global_position
 
+	var death_screen := $UILayer/DeathScreen
+	GameManager.player_died.connect(death_screen.show_death_screen)
+
 	var title := Label.new()
 	title.text = "Lantern Bearer"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
