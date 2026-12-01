@@ -4,6 +4,7 @@ extends Interactable
 @export var memory_id: String = ""
 @export_multiline var personality: String = ""
 @export_multiline var initial_dialogue: String = ""
+@export_multiline var restored_dialogue: String = ""
 @export var sprite_frames: SpriteFrames
 @export var sprite_vertical_offset: float = -8.0
 
@@ -98,6 +99,12 @@ func interact(player: Node) -> void:
 	if dialogue_panel.visible:
 		close_dialogue()
 	else:
+		var source := initial_dialogue
+		if memory_id != "" and restored_dialogue != "" and GameManager.has_memory(memory_id):
+			source = restored_dialogue
+		_dialogue_pages = source.split("\n\n")
+		for i in _dialogue_pages.size():
+			_dialogue_pages[i] = _dialogue_pages[i].strip_edges()
 		_current_page = 0
 		_update_dialogue_label()
 		dialogue_panel.show()

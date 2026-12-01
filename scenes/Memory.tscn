@@ -1,14 +1,75 @@
 [gd_scene format=3 uid="uid://cnhdkbgcr75r7"]
 
 [ext_resource type="Script" uid="uid://byefcfp2p14f6" path="res://resources/memories/Memory.gd" id="1_qvcj8"]
+[ext_resource type="Texture2D" uid="uid://pdoo0dfvjti2" path="res://assets/environment/memory/frame_0001.png" id="2_38d3e"]
+[ext_resource type="Texture2D" uid="uid://yqjqd5sgsncg" path="res://assets/environment/memory/frame_0002.png" id="3_sto4s"]
+[ext_resource type="Texture2D" uid="uid://clkebkgxnnf8s" path="res://assets/environment/memory/frame_0003.png" id="4_rdm2f"]
+[ext_resource type="Texture2D" uid="uid://d0tddlagixh1u" path="res://assets/environment/memory/frame_0004.png" id="5_lk5kx"]
+[ext_resource type="Texture2D" uid="uid://csgcefo6tk1ki" path="res://assets/environment/memory/frame_0005.png" id="6_n8ko0"]
+[ext_resource type="Texture2D" uid="uid://ctgedhrp86r7b" path="res://assets/environment/memory/frame_0006.png" id="7_bvw61"]
+[ext_resource type="Texture2D" uid="uid://b5uwxtjsh7lx4" path="res://assets/environment/memory/frame_0007.png" id="8_hwkhq"]
+[ext_resource type="Texture2D" uid="uid://b3fy80tiqlktk" path="res://assets/environment/memory/frame_0008.png" id="9_exq1g"]
+[ext_resource type="Texture2D" uid="uid://b2vlokxncjnj6" path="res://assets/environment/memory/frame_0009.png" id="10_opuvv"]
+[ext_resource type="Texture2D" uid="uid://b8jvx6o0e2eh6" path="res://assets/environment/memory/frame_0010.png" id="11_r57av"]
+[ext_resource type="Texture2D" uid="uid://b847a2gkrd6rt" path="res://assets/environment/memory/frame_0011.png" id="12_swn20"]
+[ext_resource type="Texture2D" uid="uid://evb0d1t62v5n" path="res://assets/environment/memory/frame_0012.png" id="13_1t1hf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_memory"]
+radius = 12.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tatq0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_38d3e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_sto4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rdm2f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lk5kx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_n8ko0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bvw61")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hwkhq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_exq1g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_opuvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_r57av")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_swn20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_1t1hf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Memory" type="Area2D" unique_id=576769321]
 script = ExtResource("1_qvcj8")
 interaction_name = "Collect Memory"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=29778559]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2015220693]
+sprite_frames = SubResource("SpriteFrames_tatq0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1221599684]
+shape = SubResource("CircleShape2D_memory")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

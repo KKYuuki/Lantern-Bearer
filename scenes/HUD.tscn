@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dmtmp6cjkruii" path="res://scripts/ui/Hearts.gd" id="1_1etfg"]
 [ext_resource type="Texture2D" uid="uid://vu85svao7di6" path="res://assets/player/heart/16x16 Heart Health Red.png" id="2_fls4u"]
 [ext_resource type="Script" uid="uid://ba3dqwkoyxvvd" path="res://scripts/systems/LanternBar.gd" id="3_1etfg"]
-[ext_resource type="Script" uid="uid://vbli1lgxaedu" path="res://scripts/ui/InteractionPrompt.gd" id="4_7hsmw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tpg5x"]
 atlas = ExtResource("2_fls4u")
@@ -34,12 +33,3 @@ offset_top = 37.0
 offset_right = 66.0
 offset_bottom = 50.0
 script = ExtResource("3_1etfg")
-
-[node name="InteractionPrompt" type="Label" parent="." unique_id=354388224]
-offset_left = 10.0
-offset_right = 50.0
-offset_bottom = 23.0
-text = "E - Interact"
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("4_7hsmw")

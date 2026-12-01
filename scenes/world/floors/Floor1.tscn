@@ -16,6 +16,7 @@
 [ext_resource type="SpriteFrames" uid="uid://o3rox4vtc2x2" path="res://resources/npcs/MiraFrames.tres" id="13_tuc07"]
 [ext_resource type="SpriteFrames" uid="uid://b876ivchvqeyr" path="res://resources/npcs/SellaFrames.tres" id="14_eh8i6"]
 [ext_resource type="PackedScene" uid="uid://cil570wi8x3ax" path="res://scenes/enemies/Enemy.tscn" id="16_v8821"]
+[ext_resource type="PackedScene" uid="uid://cnhdkbgcr75r7" path="res://scenes/Memory.tscn" id="17_mem"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v8821"]
 atlas = ExtResource("12_0ume5")
@@ -1514,7 +1515,50 @@ position = Vector2(466, 278)
 npc_name = "Edrin Vale"
 memory_id = "elder_memory"
 personality = "Wise, reflective, confused about his own past."
-initial_dialogue = "I have lived here longer than I can remember... yet I cannot remember what this village once was."
+initial_dialogue = "The forest... it used to be quieter, didn't it?
+
+I remember the trees. I remember the village. But whenever I try to remember what happened, there's only an emptiness.
+
+Do you know why I can no longer remember my own past?
+
+---
+
+There was something important I was supposed to protect. Someone, perhaps. The harder I try to remember, the further it slips away.
+
+Sometimes, I hear a voice calling from the forest.
+
+I wonder if it belongs to someone I once knew.
+
+---
+
+If you happen to find something out there, something that feels familiar, please bring it to me.
+
+Perhaps it will help me remember who I was."
+restored_dialogue = "Wait...
+
+I remember now.
+
+The forest, the village... the people who once lived here. These memories were not gone. They were simply beyond my reach.
+
+You brought a part of me back.
+
+---
+
+I remember standing beneath these trees before the darkness consumed everything.
+
+I remember the people who trusted me to guide them. And I remember failing to protect them.
+
+I have carried that silence for so long that I almost forgot what it meant to be afraid.
+
+---
+
+Thank you, traveler.
+
+My memories may be incomplete, but I know this much: the darkness has not finished with this world.
+
+There are others who have forgotten themselves. If you can reach them, perhaps they too can remember.
+
+Do not let the past disappear again."
 sprite_frames = ExtResource("11_0ume5")
 
 [node name="Ghost" parent="Village/NPCs" unique_id=475029460 instance=ExtResource("10_xgr3o")]
@@ -1567,6 +1611,10 @@ personality = "Sociable, observant, secretive."
 initial_dialogue = "Strange, isn't it? I remember the things people carried, but not the faces of those who bought them."
 sprite_frames = ExtResource("14_eh8i6")
 sprite_vertical_offset = -16.0
+
+[node name="TempElderMemory" parent="Village/NPCs" unique_id=555000001 instance=ExtResource("17_mem")]
+position = Vector2(422, 380)
+memory_id = "elder_memory"
 
 [node name="VillageEntranceTrigger" type="Area2D" parent="." unique_id=2045129786]
 
