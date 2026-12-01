@@ -3,6 +3,9 @@ extends CharacterBody2D
 
 @export var move_speed: float = 120.0
 @export var attack_damage: int = 25
+@export var dash_speed: float = 400.0
+@export var dash_duration: float = 0.18
+@export var dash_cooldown: float = 0.9
 
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var attack_area: Area2D = $AttackArea
@@ -12,6 +15,10 @@ var facing_direction: Vector2 = Vector2.DOWN
 var can_attack: bool = true
 var current_interactable: Interactable = null
 var dialogue_active: bool = false
+var is_dashing: bool = false
+var dash_timer: float = 0.0
+var dash_cooldown_timer: float = 0.0
+var dash_direction: Vector2 = Vector2.DOWN
 
 
 func _ready() -> void:
@@ -31,12 +38,21 @@ func _physics_process(_delta: float) -> void:
 		"move_down"
 	)
 
-	print("Movement input: ", input_direction)
-
 	if input_direction != Vector2.ZERO:
 		facing_direction = input_direction
 
-	velocity = input_direction * move_speed
+	if dash_cooldown_timer > 0.0:
+		dash_cooldown_timer = max(dash_cooldown_timer - _delta, 0.0)
+
+	if is_dashing:
+		dash_timer -= _delta
+		velocity = dash_direction * dash_speed
+		if dash_timer <= 0.0:
+			is_dashing = false
+			dash_cooldown_timer = dash_cooldown
+	else:
+		velocity = input_direction * move_speed
+
 	move_and_slide()
 
 
@@ -53,6 +69,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		if current_interactable != null:
 			current_interactable.interact(self)
+
+	if event.is_action_pressed("dash"):
+		try_dash()
 
 
 func perform_attack() -> void:
@@ -71,7 +90,25 @@ func perform_attack() -> void:
 	can_attack = true
 
 
+func try_dash() -> void:
+	if is_dashing or dash_cooldown_timer > 0.0:
+		return
+
+	var input_direction := Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_up",
+		"move_down"
+	)
+
+	dash_direction = input_direction if input_direction != Vector2.ZERO else facing_direction
+	is_dashing = true
+	dash_timer = dash_duration
+
+
 func take_damage(amount: int) -> void:
+	if is_dashing:
+		return
 	health_component.take_damage(amount)
 
 

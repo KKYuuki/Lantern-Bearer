@@ -15,6 +15,7 @@
 [ext_resource type="SpriteFrames" uid="uid://bjspul8d6ncwx" path="res://resources/npcs/KellanFrames.tres" id="12_v8821"]
 [ext_resource type="SpriteFrames" uid="uid://o3rox4vtc2x2" path="res://resources/npcs/MiraFrames.tres" id="13_tuc07"]
 [ext_resource type="SpriteFrames" uid="uid://b876ivchvqeyr" path="res://resources/npcs/SellaFrames.tres" id="14_eh8i6"]
+[ext_resource type="PackedScene" uid="uid://cil570wi8x3ax" path="res://scenes/enemies/Enemy.tscn" id="16_v8821"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v8821"]
 atlas = ExtResource("12_0ume5")
@@ -1583,6 +1584,9 @@ position = Vector2(0, -2)
 [node name="Memories" type="Node2D" parent="TutorialArea" unique_id=1794690241]
 
 [node name="Enemies" type="Node2D" parent="." unique_id=2147476986]
+
+[node name="Enemy" parent="Enemies" unique_id=1254066178 instance=ExtResource("16_v8821")]
+position = Vector2(787, 1132)
 
 [node name="Memories" type="Node2D" parent="." unique_id=335435772]
 
