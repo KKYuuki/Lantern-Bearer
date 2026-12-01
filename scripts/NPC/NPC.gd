@@ -38,7 +38,7 @@ func _ready() -> void:
 		animated_sprite.position.y = sprite_vertical_offset
 		animated_sprite.play("idle")
 
-	_dialogue_pages = initial_dialogue.split("\n\n")
+	_dialogue_pages = initial_dialogue.replace("\r\n", "\n").split("\n\n")
 	for i in _dialogue_pages.size():
 		_dialogue_pages[i] = _dialogue_pages[i].strip_edges()
 	_update_dialogue_label()
@@ -89,6 +89,13 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _get_dialogue_source() -> String:
+	var source := initial_dialogue
+	if memory_id != "" and restored_dialogue != "" and GameManager.has_memory(memory_id):
+		source = restored_dialogue
+	return source
+
+
 func interact(player: Node) -> void:
 	_player = player
 
@@ -99,10 +106,7 @@ func interact(player: Node) -> void:
 	if dialogue_panel.visible:
 		close_dialogue()
 	else:
-		var source := initial_dialogue
-		if memory_id != "" and restored_dialogue != "" and GameManager.has_memory(memory_id):
-			source = restored_dialogue
-		_dialogue_pages = source.split("\n\n")
+		_dialogue_pages = _get_dialogue_source().replace("\r\n", "\n").split("\n\n")
 		for i in _dialogue_pages.size():
 			_dialogue_pages[i] = _dialogue_pages[i].strip_edges()
 		_current_page = 0

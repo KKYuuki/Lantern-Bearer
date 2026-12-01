@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" uid="uid://61qvdx54mph8" path="res://scenes/npcs/NPC.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/NPC/Wisp.gd" id="2_wisp"]
+
+[node name="Wisp" instance=ExtResource("1_base")]
+script = ExtResource("2_wisp")
+npc_name = "Wisp"
+memory_id = "wisp_memory"
