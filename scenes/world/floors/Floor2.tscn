@@ -1,3 +1,7 @@
 [gd_scene format=3 uid="uid://dpx1fo7wqb4k1"]
 
-[node name="Floor1" type="Node2D" unique_id=1931436789]
+[node name="Floor2" type="Node2D" unique_id=1931436789]
+
+[node name="CatacombsSpawnArea" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="CatacombsSpawnArea"]

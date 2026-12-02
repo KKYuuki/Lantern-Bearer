@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://mxpns6jp0xnb"]
 
+[ext_resource type="Script" path="res://scripts/world/WorldManager.gd" id="5_worldmgr"]
 [ext_resource type="Texture2D" uid="uid://cug6aak3tx3qb" path="res://assets/environment/terrain/tileset.png" id="1_5qbjp"]
 [ext_resource type="PackedScene" uid="uid://boiqf3jevndkl" path="res://scenes/world/Tree.tscn" id="2_gbddb"]
 [ext_resource type="Texture2D" uid="uid://bd86qvfa6qxrm" path="res://assets/environment/terrain/TilesetFloor.png" id="2_qxiha"]
@@ -490,6 +491,7 @@ sources/0 = SubResource("TileSetAtlasSource_qxiha")
 sources/1 = SubResource("TileSetAtlasSource_i1jm3")
 
 [node name="World" type="Node2D" unique_id=1335712876]
+script = ExtResource("5_worldmgr")
 y_sort_enabled = true
 
 [node name="GroundLayer" type="TileMapLayer" parent="." unique_id=967513487]

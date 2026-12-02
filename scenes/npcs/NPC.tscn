@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://molhbv5btnfn" path="res://scripts/NPC/NPC.gd" id="1_npc"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_npc"]
+radius = 12.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_blocker"]
 radius = 4.0
 
@@ -10,6 +13,9 @@ y_sort_enabled = true
 script = ExtResource("1_npc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=802230643]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_npc")
 
 [node name="InteractPrompt" type="Label" parent="." unique_id=2001728094]
 offset_left = -40.0
@@ -35,6 +41,9 @@ mouse_filter = 2
 layout_mode = 2
 text = "Villager
 Dialogue"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Blocker" type="StaticBody2D" parent="." unique_id=890928907]
 visible = false
