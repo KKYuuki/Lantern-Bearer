@@ -2393,6 +2393,7 @@ I hope they can."
 sprite_frames = ExtResource("19_wispframes")
 
 [node name="Ghost3" parent="Village/NPCs" unique_id=459426571 instance=ExtResource("10_xgr3o")]
+visible = false
 position = Vector2(1095, 1194)
 monitoring = false
 script = ExtResource("18_wisp")

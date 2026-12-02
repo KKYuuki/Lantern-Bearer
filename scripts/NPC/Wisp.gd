@@ -7,6 +7,7 @@ extends "res://scripts/NPC/NPC.gd"
 
 var _handoff_target: Node = null
 var _handed_off: bool = false
+var _blocker_shape: CollisionShape2D = null
 
 @export_multiline var dialogue_stage_1: String = "Oh! You can see me?
 
@@ -343,6 +344,9 @@ I think we're closer than you realize."
 
 func _ready() -> void:
 	super._ready()
+	_blocker_shape = get_node_or_null("Blocker/CollisionShape2D") as CollisionShape2D
+	if _blocker_shape != null:
+		_blocker_shape.disabled = not visible
 	if handoff_target_path != NodePath(""):
 		_handoff_target = get_node_or_null(handoff_target_path)
 		if _handoff_target == null:
@@ -365,8 +369,13 @@ func _perform_handoff() -> void:
 	set_process(false)
 	monitoring = false
 	visible = false
+	if _blocker_shape != null:
+		_blocker_shape.disabled = true
 	_handoff_target.monitoring = true
 	_handoff_target.visible = true
+	var target_blocker := _handoff_target.get_node_or_null("Blocker/CollisionShape2D") as CollisionShape2D
+	if target_blocker != null:
+		target_blocker.disabled = false
 
 
 func _get_dialogue_source() -> String:

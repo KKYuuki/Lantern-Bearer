@@ -14,9 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://b847a2gkrd6rt" path="res://assets/environment/memory/frame_0011.png" id="12_swn20"]
 [ext_resource type="Texture2D" uid="uid://evb0d1t62v5n" path="res://assets/environment/memory/frame_0012.png" id="13_1t1hf"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_memory"]
-radius = 12.0
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_tatq0"]
 animations = [{
 "frames": [{
@@ -60,6 +57,9 @@ animations = [{
 "name": &"default",
 "speed": 5.0
 }]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_memory"]
+radius = 12.0
 
 [node name="Memory" type="Area2D" unique_id=576769321]
 script = ExtResource("1_qvcj8")
