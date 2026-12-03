@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cnhdkbgcr75r7" path="res://scenes/Memory.tscn" id="17_mem"]
 [ext_resource type="Script" uid="uid://cxshphcx6er4k" path="res://scripts/NPC/Wisp.gd" id="18_wisp"]
 [ext_resource type="SpriteFrames" uid="uid://ra0ces4rcwoq" path="res://resources/npcs/WispFrames.tres" id="19_wispframes"]
+[ext_resource type="Script" uid="uid://by8qqww3gkm0y" path="res://scripts/interactables/FloorExit.gd" id="20_floorexit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xqts1"]
 size = Vector2(32, 1312)
@@ -30,6 +31,9 @@ size = Vector2(1664, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_62j7r"]
 size = Vector2(32, 1312)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_floorexit"]
+radius = 12.0
 
 [node name="Floor1" type="Node2D" unique_id=1931436789]
 
@@ -77,7 +81,7 @@ position = Vector2(567, 512)
 position = Vector2(1334, 577)
 
 [node name="TreeLarge10" parent="DecorationLayer/Trees" unique_id=1903689250 instance=ExtResource("4_sc4oc")]
-position = Vector2(1246, 828)
+position = Vector2(1626, 380)
 
 [node name="TreeLarge11" parent="DecorationLayer/Trees" unique_id=1918367663 instance=ExtResource("4_sc4oc")]
 position = Vector2(385, 1061)
@@ -3382,3 +3386,16 @@ scale = Vector2(0.45, 0.45)
 
 [node name="ElderMemory" parent="LostMemory" unique_id=555000002 instance=ExtResource("17_mem")]
 memory_id = "elder_memory"
+memory_id = "elder_memory"
+
+[node name="FloorExit" type="Area2D" parent="."]
+position = Vector2(1588, 645)
+script = ExtResource("20_floorexit")
+target_floor_path = "res://scenes/world/floors/Floor2.tscn"
+target_spawn_marker = "PlayerSpawn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorExit"]
+shape = SubResource("CircleShape2D_floorexit")
+
+[connection signal="body_entered" from="FloorExit" to="FloorExit" method="_on_body_entered"]
+[connection signal="body_exited" from="FloorExit" to="FloorExit" method="_on_body_exited"]
