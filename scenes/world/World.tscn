@@ -503,17 +503,60 @@ offset_bottom = 360.0
 color = Color(0.11372549, 0.101960786, 0.14901961, 1)
 
 [node name="Tree" parent="." unique_id=686159261 instance=ExtResource("2_gbddb")]
-position = Vector2(556, 281)
+position = Vector2(558, 296)
 
 [node name="Tree2" parent="." unique_id=1026134200 instance=ExtResource("2_gbddb")]
 position = Vector2(180, 218)
+
+[node name="Tree6" parent="." unique_id=701715341 instance=ExtResource("2_gbddb")]
+position = Vector2(180, 218)
+
+[node name="Tree7" parent="." unique_id=1567526360 instance=ExtResource("2_gbddb")]
+position = Vector2(183, 103)
+
+[node name="Tree3" parent="." unique_id=1158691440 instance=ExtResource("2_gbddb")]
+position = Vector2(332, 138)
+
+[node name="Tree4" parent="." unique_id=1405532410 instance=ExtResource("2_gbddb")]
+position = Vector2(92, 319)
+
+[node name="Tree5" parent="." unique_id=1550484046 instance=ExtResource("2_gbddb")]
+position = Vector2(499, 116)
 
 [node name="Rock" type="Sprite2D" parent="." unique_id=659074573]
 position = Vector2(448, 276)
 texture = ExtResource("3_qxiha")
 
+[node name="Rock2" type="Sprite2D" parent="." unique_id=2126066316]
+position = Vector2(501, 327)
+texture = ExtResource("3_qxiha")
+
+[node name="Rock3" type="Sprite2D" parent="." unique_id=856085678]
+position = Vector2(191, 326)
+texture = ExtResource("3_qxiha")
+
+[node name="Rock4" type="Sprite2D" parent="." unique_id=1102130916]
+position = Vector2(63, 199)
+texture = ExtResource("3_qxiha")
+
 [node name="Mushrooms" type="Sprite2D" parent="." unique_id=115018931]
 position = Vector2(365, 307)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_i1jm3")
+
+[node name="Mushrooms2" type="Sprite2D" parent="." unique_id=1889824847]
+position = Vector2(365, 307)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_i1jm3")
+
+[node name="Mushrooms4" type="Sprite2D" parent="." unique_id=731742317]
+position = Vector2(585, 185)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_i1jm3")
+
+[node name="Mushrooms3" type="Sprite2D" parent="." unique_id=1299038460]
+position = Vector2(277, 317)
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("4_i1jm3")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1409740841]
