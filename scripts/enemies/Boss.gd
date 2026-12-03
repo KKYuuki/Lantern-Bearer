@@ -128,3 +128,4 @@ func _on_boss_died() -> void:
 
 	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
+	queue_free()

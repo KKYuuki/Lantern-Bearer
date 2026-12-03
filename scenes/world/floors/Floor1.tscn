@@ -3393,6 +3393,8 @@ memory_id = "elder_memory"
 position = Vector2(1588, 645)
 script = ExtResource("20_floorexit")
 target_floor_path = "res://scenes/world/floors/Floor2.tscn"
+blocked_flag = "floor2_boss_defeated"
+blocked_message = "The tomb has fallen silent. Its purpose is fulfilled, and the way forward is all that remains."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FloorExit" unique_id=1088550863]
 shape = SubResource("CircleShape2D_floorexit")

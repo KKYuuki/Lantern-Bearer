@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c1w3nc0l5vwsr" path="res://2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_dyac6"]
 [ext_resource type="Texture2D" uid="uid://clswel0ka2ifj" path="res://2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/character and tileset/demonstration.png" id="2_3t31t"]
 [ext_resource type="PackedScene" uid="uid://cil570wi8x3ax" path="res://scenes/enemies/Enemy.tscn" id="3_enemy"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/Boss.tscn" id="4_boss"]
+[ext_resource type="PackedScene" uid="uid://r2xh7womwbp6" path="res://scenes/enemies/Boss.tscn" id="4_boss"]
 [ext_resource type="Script" uid="uid://bh3idakgpglmt" path="res://scripts/world/BossReward.gd" id="5_bossreward"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3t31t"]

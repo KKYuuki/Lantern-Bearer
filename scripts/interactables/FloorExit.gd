@@ -4,6 +4,8 @@ extends Interactable
 @export var target_spawn_marker: String = "PlayerSpawn"
 @export var required_memory_id: String = ""
 @export var locked_message: String = "The way is sealed."
+@export var blocked_flag: String = ""
+@export var blocked_message: String = ""
 
 var _transitioning: bool = false
 
@@ -14,6 +16,13 @@ func _ready() -> void:
 
 func interact(_player: Node) -> void:
 	if _transitioning:
+		return
+
+	if blocked_flag != "" and GameManager.has_flag(blocked_flag):
+		var prompt := get_tree().get_first_node_in_group("interaction_prompt")
+		if prompt:
+			prompt.text = blocked_message
+			prompt.show()
 		return
 
 	if required_memory_id != "" and not GameManager.has_memory(required_memory_id):

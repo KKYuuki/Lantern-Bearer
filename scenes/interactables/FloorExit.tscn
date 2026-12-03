@@ -1,14 +1,91 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cd2eu8v2221xf"]
 
 [ext_resource type="Script" uid="uid://by8qqww3gkm0y" path="res://scripts/interactables/FloorExit.gd" id="1_floorexit"]
+[ext_resource type="Texture2D" uid="uid://d3gik2ryvr7bu" path="res://assets/environment/terrain/Green Portal Sprite Sheet.png" id="2_portal"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o82qe"]
+atlas = ExtResource("2_portal")
+region = Rect2(126, 128, 63, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adjry"]
+atlas = ExtResource("2_portal")
+region = Rect2(63, 128, 63, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhrvu"]
+atlas = ExtResource("2_portal")
+region = Rect2(0, 128, 63, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqdhh"]
+atlas = ExtResource("2_portal")
+region = Rect2(441, 64, 63, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4by04"]
+atlas = ExtResource("2_portal")
+region = Rect2(0, 0, 63, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6xbb"]
+atlas = ExtResource("2_portal")
+region = Rect2(63, 0, 63, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmkgl"]
+atlas = ExtResource("2_portal")
+region = Rect2(126, 0, 63, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82ip5"]
+atlas = ExtResource("2_portal")
+region = Rect2(189, 0, 63, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3thy"]
+atlas = ExtResource("2_portal")
+region = Rect2(252, 0, 63, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_portal"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o82qe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adjry")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhrvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqdhh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4by04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6xbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmkgl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82ip5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3thy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_floorexit"]
-radius = 12.0
+radius = 32.0
 
-[node name="FloorExit" type="Area2D"]
+[node name="FloorExit" type="Area2D" unique_id=1483308833]
 script = ExtResource("1_floorexit")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=66087641]
+sprite_frames = SubResource("SpriteFrames_portal")
+autoplay = "default"
+frame_progress = 0.30391797
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1041315580]
 shape = SubResource("CircleShape2D_floorexit")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

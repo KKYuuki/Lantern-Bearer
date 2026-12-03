@@ -4,6 +4,8 @@ const MEMORY_SCENE_PATH := "res://scenes/Memory.tscn"
 const PORTAL_SCENE_PATH := "res://scenes/interactables/FloorExit.tscn"
 const TARGET_FLOOR_PATH := "res://scenes/world/floors/Floor1.tscn"
 const KELLAN_MEMORY_ID := "kellan_memory"
+const FLOOR2_BOSS_FLAG := "floor2_boss_defeated"
+const FIXED_PORTAL_POSITION := Vector2(918.0, 199.0)
 
 @export var boss_root_path: NodePath
 @export var boss_health_path: NodePath
@@ -51,6 +53,7 @@ func _on_boss_died() -> void:
 	if _rewards_spawned:
 		return
 	_rewards_spawned = true
+	GameManager.set_flag(FLOOR2_BOSS_FLAG)
 
 	var boss := _resolve_boss_root()
 	if boss == null:
@@ -60,7 +63,7 @@ func _on_boss_died() -> void:
 	var death_position := boss.global_position
 
 	_spawn_memory(death_position)
-	_spawn_portal(death_position)
+	_spawn_portal(FIXED_PORTAL_POSITION)
 
 
 func _resolve_boss_root() -> Node2D:
