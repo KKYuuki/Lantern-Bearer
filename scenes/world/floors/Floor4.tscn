@@ -1,3 +1,51 @@
 [gd_scene format=3 uid="uid://c537448ji3es"]
 
-[node name="Floor1" type="Node2D" unique_id=1931436789]
+[ext_resource type="TileSet" uid="uid://4wgu0m5v7u5v" path="res://scenes/world/floors/Floor1_Tiles.tres" id="1_slg6n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7emsw"]
+size = Vector2(32, 1312)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slg6n"]
+size = Vector2(1664, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obs3m"]
+size = Vector2(1664, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pq5pq"]
+size = Vector2(32, 1312)
+
+[node name="Floor4" type="Node2D" unique_id=1931436789]
+
+[node name="GroundLayer" type="TileMapLayer" parent="." unique_id=337073561]
+tile_set = ExtResource("1_slg6n")
+
+[node name="ForestSpawnArea" type="Node2D" parent="." unique_id=750571439]
+
+[node name="PlayerSpawn" type="Marker2D" parent="ForestSpawnArea" unique_id=1368764480]
+position = Vector2(436, 1154)
+
+[node name="MapBoundaries" type="Node2D" parent="." unique_id=1478910421]
+
+[node name="RightBoundary" type="StaticBody2D" parent="MapBoundaries" unique_id=1631866280]
+position = Vector2(1616, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBoundaries/RightBoundary" unique_id=2129736310]
+shape = SubResource("RectangleShape2D_7emsw")
+
+[node name="TopBoundary" type="StaticBody2D" parent="MapBoundaries" unique_id=972239961]
+position = Vector2(800, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBoundaries/TopBoundary" unique_id=1169225974]
+shape = SubResource("RectangleShape2D_slg6n")
+
+[node name="BottomBoundary" type="StaticBody2D" parent="MapBoundaries" unique_id=2056303557]
+position = Vector2(800, 1296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBoundaries/BottomBoundary" unique_id=1168260242]
+shape = SubResource("RectangleShape2D_obs3m")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="MapBoundaries" unique_id=1602440825]
+position = Vector2(-16, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBoundaries/LeftBoundary" unique_id=1801863268]
+shape = SubResource("RectangleShape2D_pq5pq")
