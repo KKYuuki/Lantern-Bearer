@@ -8,6 +8,8 @@ signal player_respawned
 var collected_memories: Array[String] = []
 var player_dead: bool = false
 
+var progression_flags: Dictionary = {}
+
 var current_world: String = "forest"
 
 
@@ -34,3 +36,11 @@ func respawn() -> void:
 
 func has_memory(memory_id: String) -> bool:
 	return collected_memories.has(memory_id)
+
+
+func set_flag(flag_name: String) -> void:
+	progression_flags[flag_name] = true
+
+
+func has_flag(flag_name: String) -> bool:
+	return progression_flags.get(flag_name, false)

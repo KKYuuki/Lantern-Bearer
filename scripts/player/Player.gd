@@ -73,6 +73,10 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("dash"):
 		try_dash()
 
+	if event.is_action_pressed("heal"):
+		if not (event is InputEventKey and event.echo):
+			try_heal()
+
 
 func perform_attack() -> void:
 	if not can_attack:
@@ -104,6 +108,19 @@ func try_dash() -> void:
 	dash_direction = input_direction if input_direction != Vector2.ZERO else facing_direction
 	is_dashing = true
 	dash_timer = dash_duration
+
+
+func try_heal() -> void:
+	if not GameManager.has_flag("kellan_healing_upgrade_done"):
+		return
+	if not lantern.is_active:
+		return
+	if health_component.current_health >= health_component.max_health:
+		return
+	if not lantern.consume_energy(20.0):
+		return
+
+	health_component.heal(20)
 
 
 func take_damage(amount: int) -> void:

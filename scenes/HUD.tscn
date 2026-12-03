@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://vu85svao7di6" path="res://assets/player/heart/16x16 Heart Health Red.png" id="2_fls4u"]
 [ext_resource type="Script" uid="uid://ba3dqwkoyxvvd" path="res://scripts/systems/LanternBar.gd" id="3_1etfg"]
 [ext_resource type="Script" path="res://scripts/ui/InteractionPrompt.gd" id="4_prompt"]
+[ext_resource type="Script" path="res://scripts/ui/TutorialOverlay.gd" id="5_tutorial"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tpg5x"]
 atlas = ExtResource("2_fls4u")
@@ -49,3 +50,33 @@ offset_bottom = -70.0
 grow_horizontal = 2
 horizontal_alignment = 1
 script = ExtResource("4_prompt")
+
+[node name="TutorialOverlay" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_tutorial")
+
+[node name="CenterContainer" type="CenterContainer" parent="TutorialOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="TutorialOverlay/CenterContainer"]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialOverlay/CenterContainer/PanelContainer"]
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="TutorialOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+text = "Use Lantern to Heal Yourself"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="TutorialOverlay/CenterContainer/PanelContainer/VBoxContainer"]
+text = "Press E to Continue"
+horizontal_alignment = 2

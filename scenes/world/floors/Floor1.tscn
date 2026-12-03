@@ -3159,6 +3159,8 @@ Our memories.
 Without them, there would be nothing left to rebuild.
 
 And I won't let that happen again."
+upgrade_memory_id = "kellan_memory"
+upgrade_dialogue = "I remember now. The First Lantern can do more than guide you through the darkness. I discovered a way to channel its light into living things. With the right adjustment, it could mend your wounds. Let me show you how."
 sprite_frames = ExtResource("12_v8821")
 
 [node name="MiraFen" parent="Village/NPCs" unique_id=633205257 instance=ExtResource("10_xgr3o")]

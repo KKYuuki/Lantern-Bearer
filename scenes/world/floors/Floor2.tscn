@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://c1w3nc0l5vwsr" path="res://2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_dyac6"]
 [ext_resource type="Texture2D" uid="uid://clswel0ka2ifj" path="res://2D Pixel Dungeon Asset Pack v2.0/2D Pixel Dungeon Asset Pack/character and tileset/demonstration.png" id="2_3t31t"]
+[ext_resource type="PackedScene" uid="uid://cil570wi8x3ax" path="res://scenes/enemies/Enemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/Boss.tscn" id="4_boss"]
+[ext_resource type="Script" uid="uid://bh3idakgpglmt" path="res://scripts/world/BossReward.gd" id="5_bossreward"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3t31t"]
 texture = ExtResource("1_dyac6")
@@ -407,7 +410,21 @@ position = Vector2(26, 343)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=626365801]
 
+[node name="Enemy" parent="Enemies" unique_id=880000010 instance=ExtResource("3_enemy")]
+position = Vector2(250, 249)
+
+[node name="Boss" parent="Enemies" unique_id=880000011 instance=ExtResource("4_boss")]
+position = Vector2(918, 199)
+max_health = 250
+
 [node name="Memories" type="Node2D" parent="." unique_id=1932523415]
+
+[node name="BossReward" type="Node" parent="." unique_id=880000012]
+script = ExtResource("5_bossreward")
+boss_root_path = NodePath("../Enemies/Boss")
+boss_health_path = NodePath("../Enemies/Boss/HealthComponent")
+memory_parent_path = NodePath("../Memories")
+portal_parent_path = NodePath("..")
 
 [node name="MapBoundaries" type="Node2D" parent="." unique_id=1271836101]
 

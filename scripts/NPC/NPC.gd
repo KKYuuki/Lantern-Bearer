@@ -5,6 +5,8 @@ extends Interactable
 @export_multiline var personality: String = ""
 @export_multiline var initial_dialogue: String = ""
 @export_multiline var restored_dialogue: String = ""
+@export var upgrade_memory_id: String = ""
+@export_multiline var upgrade_dialogue: String = ""
 @export var sprite_frames: SpriteFrames
 @export var sprite_vertical_offset: float = -8.0
 
@@ -17,6 +19,7 @@ var _dialogue_pages: PackedStringArray = []
 var _current_page: int = 0
 var _player: Node = null
 var _open_frame: int = -1
+var _upgrade_dialogue_shown: bool = false
 
 
 func _ready() -> void:
@@ -90,6 +93,10 @@ func _input(event: InputEvent) -> void:
 
 
 func _get_dialogue_source() -> String:
+	if upgrade_memory_id != "" and upgrade_dialogue != "" \
+			and GameManager.has_memory(upgrade_memory_id) \
+			and not GameManager.has_flag("kellan_healing_upgrade_done"):
+		return upgrade_dialogue
 	var source := initial_dialogue
 	if memory_id != "" and restored_dialogue != "" and GameManager.has_memory(memory_id):
 		source = restored_dialogue
@@ -106,7 +113,9 @@ func interact(player: Node) -> void:
 	if dialogue_panel.visible:
 		close_dialogue()
 	else:
-		_dialogue_pages = _get_dialogue_source().replace("\r\n", "\n").split("\n\n")
+		var source := _get_dialogue_source()
+		_upgrade_dialogue_shown = source == upgrade_dialogue and upgrade_dialogue != ""
+		_dialogue_pages = source.replace("\r\n", "\n").split("\n\n")
 		for i in _dialogue_pages.size():
 			_dialogue_pages[i] = _dialogue_pages[i].strip_edges()
 		_current_page = 0
@@ -123,3 +132,8 @@ func close_dialogue() -> void:
 	_open_frame = -1
 	if _player != null:
 		_player.set("dialogue_active", false)
+	if _upgrade_dialogue_shown:
+		_upgrade_dialogue_shown = false
+		var tutorial := get_tree().get_first_node_in_group("tutorial_overlay")
+		if tutorial != null and tutorial.has_method("show_tutorial"):
+			tutorial.show_tutorial()
