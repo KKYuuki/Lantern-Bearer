@@ -3386,15 +3386,13 @@ scale = Vector2(0.45, 0.45)
 
 [node name="ElderMemory" parent="LostMemory" unique_id=555000002 instance=ExtResource("17_mem")]
 memory_id = "elder_memory"
-memory_id = "elder_memory"
 
-[node name="FloorExit" type="Area2D" parent="."]
+[node name="FloorExit" type="Area2D" parent="." unique_id=1776567845]
 position = Vector2(1588, 645)
 script = ExtResource("20_floorexit")
 target_floor_path = "res://scenes/world/floors/Floor2.tscn"
-target_spawn_marker = "PlayerSpawn"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorExit"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorExit" unique_id=1088550863]
 shape = SubResource("CircleShape2D_floorexit")
 
 [connection signal="body_entered" from="FloorExit" to="FloorExit" method="_on_body_entered"]

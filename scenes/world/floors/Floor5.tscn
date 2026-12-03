@@ -1,3 +1,67 @@
-[gd_scene format=3 uid="uid://bcmis18on1xyx"]
+[gd_scene format=4 uid="uid://bcmis18on1xyx"]
 
-[node name="Floor1" type="Node2D" unique_id=1931436789]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
+size = Vector2(32, 1312)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(1664, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
+size = Vector2(1664, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
+size = Vector2(32, 1312)
+
+[node name="Floor5" type="Node2D"]
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+
+[node name="PathLayer" type="TileMapLayer" parent="."]
+
+[node name="FloorDetailsTileMap" type="TileMapLayer" parent="."]
+collision_enabled = false
+
+[node name="CollisionLayer" type="TileMapLayer" parent="."]
+
+[node name="SpawnArea" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="SpawnArea"]
+position = Vector2(800, 640)
+
+[node name="DecorationLayer" type="Node2D" parent="."]
+
+[node name="Trees" type="Node2D" parent="DecorationLayer"]
+
+[node name="Props" type="Node2D" parent="DecorationLayer"]
+
+[node name="Vegetation" type="Node2D" parent="DecorationLayer"]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Memories" type="Node2D" parent="."]
+
+[node name="MapBoundaries" type="Node2D" parent="."]
+
+[node name="RightBoundary" type="StaticBody2D" parent="MapBoundaries"]
+position = Vector2(1616, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBoundaries/RightBoundary"]
+shape = SubResource("RectangleShape2D_right")
+
+[node name="TopBoundary" type="StaticBody2D" parent="MapBoundaries"]
+position = Vector2(800, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBoundaries/TopBoundary"]
+shape = SubResource("RectangleShape2D_top")
+
+[node name="BottomBoundary" type="StaticBody2D" parent="MapBoundaries"]
+position = Vector2(800, 1296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBoundaries/BottomBoundary"]
+shape = SubResource("RectangleShape2D_bottom")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="MapBoundaries"]
+position = Vector2(-16, 640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBoundaries/LeftBoundary"]
+shape = SubResource("RectangleShape2D_left")
