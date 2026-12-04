@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b8ntssfe6l76v" path="res://cathedral_ruin_tiles[16x16]/cathedral_ruin_tiles.png" id="1_hksy0"]
 [ext_resource type="PackedScene" uid="uid://dde1n272qss0k" path="res://scenes/world/floors/Tree_Large.tscn" id="2_o1ol0"]
 [ext_resource type="PackedScene" uid="uid://ue0iayapmhgl" path="res://scenes/world/floors/Tree_Small.tscn" id="3_y2wpx"]
+[ext_resource type="PackedScene" uid="uid://shqayhwb1s40" path="res://scenes/enemies/Floor3Boss.tscn" id="4_boss3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jdvbq"]
 texture = ExtResource("1_hksy0")
@@ -1758,6 +1759,9 @@ position = Vector2(1533, 1161)
 [node name="Vegetation" type="Node2D" parent="DecorationLayer" unique_id=1621695667]
 
 [node name="Enemies" type="Node2D" parent="." unique_id=2135895429]
+
+[node name="Floor3Boss" parent="Enemies" unique_id=133934656 instance=ExtResource("4_boss3")]
+position = Vector2(200, 702)
 
 [node name="Memories" type="Node2D" parent="." unique_id=1595823574]
 

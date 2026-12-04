@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://shqayhwb1s40"]
+
+[ext_resource type="Script" uid="uid://ck0jc5dgp5pfa" path="res://scripts/systems/HealthComponent.gd" id="1_hpe"]
+[ext_resource type="Script" uid="uid://m1r54auit018" path="res://scripts/enemies/Floor3Boss.gd" id="2_boss"]
+[ext_resource type="Texture2D" uid="uid://b2juqdayabe1y" path="res://assets/enemies/Floor3Boss.png" id="3_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nd3l6"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 576, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3sr1"]
+atlas = ExtResource("3_tex")
+region = Rect2(256, 576, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwmli"]
+atlas = ExtResource("3_tex")
+region = Rect2(512, 576, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21lrh"]
+atlas = ExtResource("3_tex")
+region = Rect2(768, 576, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jje7r"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 768, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytlwe"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 384, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j34fy"]
+atlas = ExtResource("3_tex")
+region = Rect2(256, 384, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pid6k"]
+atlas = ExtResource("3_tex")
+region = Rect2(512, 384, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4fsn"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 0, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hql1"]
+atlas = ExtResource("3_tex")
+region = Rect2(256, 0, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4xfm"]
+atlas = ExtResource("3_tex")
+region = Rect2(512, 0, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4rif"]
+atlas = ExtResource("3_tex")
+region = Rect2(768, 0, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atnnw"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 192, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxqp3"]
+atlas = ExtResource("3_tex")
+region = Rect2(256, 192, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmt1t"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 960, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0kiw"]
+atlas = ExtResource("3_tex")
+region = Rect2(256, 960, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0noa"]
+atlas = ExtResource("3_tex")
+region = Rect2(512, 960, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hk21n"]
+atlas = ExtResource("3_tex")
+region = Rect2(768, 960, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebmd6"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 1152, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqtjc"]
+atlas = ExtResource("3_tex")
+region = Rect2(256, 1152, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jb3t"]
+atlas = ExtResource("3_tex")
+region = Rect2(512, 1152, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdnl6"]
+atlas = ExtResource("3_tex")
+region = Rect2(768, 1152, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxbgh"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 1344, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7v4y"]
+atlas = ExtResource("3_tex")
+region = Rect2(256, 1344, 256, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_boss3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nd3l6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3sr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwmli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21lrh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jje7r")
+}],
+"loop": 1,
+"name": &"attacking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytlwe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j34fy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pid6k")
+}],
+"loop": 1,
+"name": &"chasing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4fsn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hql1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4xfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4rif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atnnw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxqp3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmt1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0kiw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0noa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hk21n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebmd6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqtjc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jb3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdnl6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxbgh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7v4y")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boss3"]
+size = Vector2(52, 60.5)
+
+[node name="Floor3Boss" type="CharacterBody2D" unique_id=525912134 groups=["enemies"]]
+script = ExtResource("2_boss")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=969866359]
+position = Vector2(-9.536743e-07, 0)
+scale = Vector2(0.4, 0.414)
+sprite_frames = SubResource("SpriteFrames_boss3")
+animation = &"new_animation"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1140289377]
+position = Vector2(6, 0)
+shape = SubResource("RectangleShape2D_boss3")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1282929620]
+script = ExtResource("1_hpe")

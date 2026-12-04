@@ -6,6 +6,8 @@ extends Interactable
 @export var locked_message: String = "The way is sealed."
 @export var blocked_flag: String = ""
 @export var blocked_message: String = ""
+@export var required_flag: String = ""
+@export var required_flag_message: String = ""
 
 var _transitioning: bool = false
 
@@ -22,6 +24,13 @@ func interact(_player: Node) -> void:
 		var prompt := get_tree().get_first_node_in_group("interaction_prompt")
 		if prompt:
 			prompt.text = blocked_message
+			prompt.show()
+		return
+
+	if required_flag != "" and not GameManager.has_flag(required_flag):
+		var prompt := get_tree().get_first_node_in_group("interaction_prompt")
+		if prompt:
+			prompt.text = required_flag_message
 			prompt.show()
 		return
 
