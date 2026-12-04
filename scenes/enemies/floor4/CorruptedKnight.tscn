@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://2g0jmb8hpx8c"]
+
+[ext_resource type="PackedScene" uid="uid://cil570wi8x3ax" path="res://scenes/enemies/Enemy.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/floor4/CorruptedKnightFrames.tres" id="2_frames"]
+
+[node name="CorruptedKnight" unique_id=1380074135 instance=ExtResource("1_base")]
+attack_range = 40.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=417032550]
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=115216582]
+scale = Vector2(2.705, 2.705)

@@ -14,6 +14,9 @@ extends Node2D
 @export var intro_zoom: float = 2.3
 @export var zoom_in_time: float = 1.0
 @export var zoom_out_time: float = 0.9
+@export var boss_path: NodePath = "../Floor3Boss"
+@export var use_dialogue_style: bool = false
+@export var completion_flag: String = ""
 
 @onready var dialogue_panel: PanelContainer = $DialogueLayer/DialoguePanel
 @onready var dialogue_label: Label = $DialogueLayer/DialoguePanel/DialogueText
@@ -34,15 +37,20 @@ var _cam_smoothing_orig: bool = true
 func _ready() -> void:
 	dialogue_panel.hide()
 
+	if use_dialogue_style:
+		dialogue_panel.add_theme_stylebox_override("panel", DialogueStyle.make_box())
+		DialogueStyle.pin_to_bottom(dialogue_panel)
+		dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
 	var trigger := get_node_or_null("../BossIntroTrigger")
 	if trigger == null:
 		push_error("BossIntro: BossIntroTrigger sibling not found.")
 		return
 	trigger.intro_requested.connect(_start_intro)
 
-	_boss = get_node_or_null("../Floor3Boss")
+	_boss = get_node_or_null(boss_path)
 	if _boss == null:
-		push_error("BossIntro: Floor3Boss sibling not found.")
+		push_error("BossIntro: boss sibling not found at path: %s" % boss_path)
 
 
 func _start_intro() -> void:
@@ -105,6 +113,8 @@ func _input(event: InputEvent) -> void:
 func _finish() -> void:
 	_active = false
 	dialogue_panel.hide()
+	if completion_flag != "":
+		GameManager.set_flag(completion_flag)
 	_restore_camera()
 
 

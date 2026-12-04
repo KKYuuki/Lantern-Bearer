@@ -3,6 +3,16 @@
 [ext_resource type="TileSet" uid="uid://4wgu0m5v7u5v" path="res://scenes/world/floors/Floor1_Tiles.tres" id="1_slg6n"]
 [ext_resource type="PackedScene" uid="uid://ue0iayapmhgl" path="res://scenes/world/floors/Tree_Small.tscn" id="2_pq5pq"]
 [ext_resource type="PackedScene" uid="uid://dde1n272qss0k" path="res://scenes/world/floors/Tree_Large.tscn" id="3_diabu"]
+[ext_resource type="PackedScene" uid="uid://cd2eu8v2221xf" path="res://scenes/interactables/FloorExit.tscn" id="4_portal"]
+[ext_resource type="PackedScene" uid="uid://2g0jmb8hpx8c" path="res://scenes/enemies/floor4/CorruptedKnight.tscn" id="5_knight"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/floor4/CursedArcher.tscn" id="6_archer"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/EnemyProjectile.tscn" id="6_jxdoo"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/floor4/ShadowWraith.tscn" id="7_wraith"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/floor4/Floor4Boss.tscn" id="9_boss4"]
+[ext_resource type="Script" uid="uid://c3i6lr687eo6y" path="res://scripts/world/BossIntroTrigger.gd" id="10_trig"]
+[ext_resource type="Script" uid="uid://bwbaxhdx8xgb3" path="res://scripts/world/BossIntro.gd" id="11_intro"]
+[ext_resource type="Script" uid="uid://3v7qfenm1jgk" path="res://scripts/ui/BossHealthBar.gd" id="12_bossui"]
+[ext_resource type="Script" uid="uid://yvis6n4fnrd0" path="res://scripts/world/Floor4BossReward.gd" id="13_bossrw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7emsw"]
 size = Vector2(32, 1312)
@@ -17,22 +27,42 @@ size = Vector2(1664, 32)
 size = Vector2(32, 1312)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6va4w"]
-size = Vector2(1600, 140)
+size = Vector2(1600, 94)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4qcbc"]
 size = Vector2(1600, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jxdoo"]
-size = Vector2(80, 1060)
+size = Vector2(80, 1110)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wesi"]
-size = Vector2(80, 1060)
+size = Vector2(80, 1113)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qr5pa"]
 size = Vector2(1360, 220)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0t6eo"]
 size = Vector2(1360, 240)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_intro"]
+radius = 113.15918
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpbg"]
+bg_color = Color(0.1, 0.08, 0.1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpfill"]
+bg_color = Color(0.72, 0.1, 0.12, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_discovery"]
+radius = 121.016525
 
 [node name="Floor4" type="Node2D" unique_id=1931436789]
 
@@ -77,6 +107,7 @@ shape = SubResource("RectangleShape2D_pq5pq")
 position = Vector2(800, 70)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GeneratedWalls/Wall01" unique_id=2115314104]
+position = Vector2(0, -23)
 shape = SubResource("RectangleShape2D_6va4w")
 
 [node name="Wall02" type="StaticBody2D" parent="GeneratedWalls" unique_id=398186471]
@@ -89,12 +120,14 @@ shape = SubResource("RectangleShape2D_4qcbc")
 position = Vector2(40, 670)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GeneratedWalls/Wall03" unique_id=1068232437]
+position = Vector2(0, -25)
 shape = SubResource("RectangleShape2D_jxdoo")
 
 [node name="Wall04" type="StaticBody2D" parent="GeneratedWalls" unique_id=266086646]
 position = Vector2(1560, 670)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GeneratedWalls/Wall04" unique_id=1696803412]
+position = Vector2(0, -26.5)
 shape = SubResource("RectangleShape2D_8wesi")
 
 [node name="Wall05" type="StaticBody2D" parent="GeneratedWalls" unique_id=179818466]
@@ -115,1045 +148,1161 @@ y_sort_enabled = true
 [node name="GeneratedTrees" type="Node2D" parent="DecorationLayer" unique_id=1425468408]
 y_sort_enabled = true
 
-[node name="WitheredTreeSmall" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=314608404 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall" parent="DecorationLayer/GeneratedTrees" unique_id=314608404 instance=ExtResource("2_pq5pq")]
 position = Vector2(61.445232, 8.825029)
 
-[node name="WitheredTreeLarge" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=290356740 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge" parent="DecorationLayer/GeneratedTrees" unique_id=290356740 instance=ExtResource("3_diabu")]
 position = Vector2(122.22629, 6.546459)
 
-[node name="WitheredTreeSmall2" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2025390230 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall2" parent="DecorationLayer/GeneratedTrees" unique_id=2025390230 instance=ExtResource("2_pq5pq")]
 position = Vector2(221.50255, 3.7699413)
 
-[node name="WitheredTreeLarge2" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1589787199 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge2" parent="DecorationLayer/GeneratedTrees" unique_id=1589787199 instance=ExtResource("3_diabu")]
 position = Vector2(332.87073, 7.981331)
 
-[node name="WitheredTreeLarge3" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1971682583 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge3" parent="DecorationLayer/GeneratedTrees" unique_id=1971682583 instance=ExtResource("3_diabu")]
 position = Vector2(380.72928, 8.905052)
 
-[node name="WitheredTreeLarge4" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1425109061 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge4" parent="DecorationLayer/GeneratedTrees" unique_id=1425109061 instance=ExtResource("3_diabu")]
 position = Vector2(443.7018, 9.5871105)
 
-[node name="WitheredTreeLarge5" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2016246580 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge5" parent="DecorationLayer/GeneratedTrees" unique_id=2016246580 instance=ExtResource("3_diabu")]
 position = Vector2(729.0344, 2.514842)
 
-[node name="WitheredTreeLarge6" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1855141056 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge6" parent="DecorationLayer/GeneratedTrees" unique_id=1855141056 instance=ExtResource("3_diabu")]
 position = Vector2(772.1155, 10.993515)
 
-[node name="WitheredTreeLarge7" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1494294738 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge7" parent="DecorationLayer/GeneratedTrees" unique_id=1494294738 instance=ExtResource("3_diabu")]
 position = Vector2(903.75354, 7.892849)
 
-[node name="WitheredTreeSmall3" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1978160336 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall3" parent="DecorationLayer/GeneratedTrees" unique_id=1978160336 instance=ExtResource("2_pq5pq")]
 position = Vector2(962.7961, 9.172129)
 
-[node name="WitheredTreeLarge8" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2134851664 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge8" parent="DecorationLayer/GeneratedTrees" unique_id=2134851664 instance=ExtResource("3_diabu")]
 position = Vector2(1065.8716, 0.321743)
 
-[node name="WitheredTreeLarge9" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2144235564 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge9" parent="DecorationLayer/GeneratedTrees" unique_id=2144235564 instance=ExtResource("3_diabu")]
 position = Vector2(1175.9166, 6.5598545)
 
-[node name="WitheredTreeLarge10" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1395454483 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge10" parent="DecorationLayer/GeneratedTrees" unique_id=1395454483 instance=ExtResource("3_diabu")]
 position = Vector2(1236.8827, 3.4340687)
 
-[node name="WitheredTreeSmall4" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1983319400 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall4" parent="DecorationLayer/GeneratedTrees" unique_id=1983319400 instance=ExtResource("2_pq5pq")]
 position = Vector2(1286.8575, 3.9547443)
 
-[node name="WitheredTreeLarge11" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2084965327 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge11" parent="DecorationLayer/GeneratedTrees" unique_id=2084965327 instance=ExtResource("3_diabu")]
 position = Vector2(1447.0767, 6.716707)
 
-[node name="WitheredTreeSmall5" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=335583808 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall5" parent="DecorationLayer/GeneratedTrees" unique_id=335583808 instance=ExtResource("2_pq5pq")]
 position = Vector2(1521.9552, 4.5553093)
 
-[node name="WitheredTreeLarge12" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1686549772 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge12" parent="DecorationLayer/GeneratedTrees" unique_id=1686549772 instance=ExtResource("3_diabu")]
 position = Vector2(1570.759, 0.89446163)
 
-[node name="WitheredTreeLarge13" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=283214418 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge13" parent="DecorationLayer/GeneratedTrees" unique_id=283214418 instance=ExtResource("3_diabu")]
 position = Vector2(61.700897, 56.17894)
 
-[node name="WitheredTreeSmall6" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1266339139 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall6" parent="DecorationLayer/GeneratedTrees" unique_id=1266339139 instance=ExtResource("2_pq5pq")]
 position = Vector2(104.34298, 50.500813)
 
-[node name="WitheredTreeLarge14" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2099517406 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge14" parent="DecorationLayer/GeneratedTrees" unique_id=2099517406 instance=ExtResource("3_diabu")]
 position = Vector2(177.87549, 57.358353)
 
-[node name="WitheredTreeLarge15" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2002478990 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge15" parent="DecorationLayer/GeneratedTrees" unique_id=2002478990 instance=ExtResource("3_diabu")]
 position = Vector2(226.92455, 61.54886)
 
-[node name="WitheredTreeSmall7" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1942516134 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall7" parent="DecorationLayer/GeneratedTrees" unique_id=1942516134 instance=ExtResource("2_pq5pq")]
 position = Vector2(284.84732, 64.32262)
 
-[node name="WitheredTreeLarge16" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1401762565 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge16" parent="DecorationLayer/GeneratedTrees" unique_id=1401762565 instance=ExtResource("3_diabu")]
 position = Vector2(325.7349, 57.210342)
 
-[node name="WitheredTreeLarge17" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1361847926 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge17" parent="DecorationLayer/GeneratedTrees" unique_id=1361847926 instance=ExtResource("3_diabu")]
 position = Vector2(383.8405, 54.658092)
 
-[node name="WitheredTreeLarge18" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2140368004 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge18" parent="DecorationLayer/GeneratedTrees" unique_id=2140368004 instance=ExtResource("3_diabu")]
 position = Vector2(456.44626, 53.543446)
 
-[node name="WitheredTreeLarge19" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1042413617 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge19" parent="DecorationLayer/GeneratedTrees" unique_id=1042413617 instance=ExtResource("3_diabu")]
 position = Vector2(509.26544, 51.93963)
 
-[node name="WitheredTreeLarge20" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=658926116 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge20" parent="DecorationLayer/GeneratedTrees" unique_id=658926116 instance=ExtResource("3_diabu")]
 position = Vector2(567.20056, 62.734844)
 
-[node name="WitheredTreeSmall8" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=924867317 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall8" parent="DecorationLayer/GeneratedTrees" unique_id=924867317 instance=ExtResource("2_pq5pq")]
 position = Vector2(608.2615, 49.38372)
 
-[node name="WitheredTreeSmall9" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=343253781 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall9" parent="DecorationLayer/GeneratedTrees" unique_id=343253781 instance=ExtResource("2_pq5pq")]
 position = Vector2(681.63684, 46.270412)
 
-[node name="WitheredTreeLarge21" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1546334729 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge21" parent="DecorationLayer/GeneratedTrees" unique_id=1546334729 instance=ExtResource("3_diabu")]
 position = Vector2(739.4032, 46.05562)
 
-[node name="WitheredTreeSmall10" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1412558956 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall10" parent="DecorationLayer/GeneratedTrees" unique_id=1412558956 instance=ExtResource("2_pq5pq")]
 position = Vector2(794.54193, 59.19716)
 
-[node name="WitheredTreeSmall11" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=989348139 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall11" parent="DecorationLayer/GeneratedTrees" unique_id=989348139 instance=ExtResource("2_pq5pq")]
 position = Vector2(836.90576, 52.9234)
 
-[node name="WitheredTreeLarge22" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2108994916 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge22" parent="DecorationLayer/GeneratedTrees" unique_id=2108994916 instance=ExtResource("3_diabu")]
 position = Vector2(905.6495, 55.764023)
 
-[node name="WitheredTreeLarge23" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=597429536 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge23" parent="DecorationLayer/GeneratedTrees" unique_id=597429536 instance=ExtResource("3_diabu")]
 position = Vector2(945.8626, 62.967064)
 
-[node name="WitheredTreeSmall12" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1635594659 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall12" parent="DecorationLayer/GeneratedTrees" unique_id=1635594659 instance=ExtResource("2_pq5pq")]
 position = Vector2(996.1872, 55.96458)
 
-[node name="WitheredTreeLarge24" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1267800340 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge24" parent="DecorationLayer/GeneratedTrees" unique_id=1267800340 instance=ExtResource("3_diabu")]
 position = Vector2(1055.682, 45.88453)
 
-[node name="WitheredTreeLarge25" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=514623966 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge25" parent="DecorationLayer/GeneratedTrees" unique_id=514623966 instance=ExtResource("3_diabu")]
 position = Vector2(1112.4927, 47.924225)
 
-[node name="WitheredTreeLarge26" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1108145196 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge26" parent="DecorationLayer/GeneratedTrees" unique_id=1108145196 instance=ExtResource("3_diabu")]
 position = Vector2(1165.245, 67.5649)
 
-[node name="WitheredTreeLarge27" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1824446516 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge27" parent="DecorationLayer/GeneratedTrees" unique_id=1824446516 instance=ExtResource("3_diabu")]
 position = Vector2(1235.1041, 59.13499)
 
-[node name="WitheredTreeLarge28" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1652308628 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge28" parent="DecorationLayer/GeneratedTrees" unique_id=1652308628 instance=ExtResource("3_diabu")]
 position = Vector2(1296.1532, 65.86949)
 
-[node name="WitheredTreeLarge29" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1250608459 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge29" parent="DecorationLayer/GeneratedTrees" unique_id=1250608459 instance=ExtResource("3_diabu")]
 position = Vector2(1347.3566, 46.474716)
 
-[node name="WitheredTreeLarge30" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=727637025 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge30" parent="DecorationLayer/GeneratedTrees" unique_id=727637025 instance=ExtResource("3_diabu")]
 position = Vector2(1406.2217, 53.717022)
 
-[node name="WitheredTreeLarge31" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1683051721 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge31" parent="DecorationLayer/GeneratedTrees" unique_id=1683051721 instance=ExtResource("3_diabu")]
 position = Vector2(1458.8207, 52.89114)
 
-[node name="WitheredTreeLarge32" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1994939665 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge32" parent="DecorationLayer/GeneratedTrees" unique_id=1994939665 instance=ExtResource("3_diabu")]
 position = Vector2(1521.8704, 59.97118)
 
-[node name="WitheredTreeSmall13" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=23323996 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall13" parent="DecorationLayer/GeneratedTrees" unique_id=23323996 instance=ExtResource("2_pq5pq")]
 position = Vector2(1575.206, 47.317535)
 
-[node name="WitheredTreeLarge33" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1023965643 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge33" parent="DecorationLayer/GeneratedTrees" unique_id=1023965643 instance=ExtResource("3_diabu")]
 position = Vector2(48.515717, 101.57057)
 
-[node name="WitheredTreeLarge34" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2112733289 instance=ExtResource("3_diabu")]
-position = Vector2(114.294174, 122.018425)
+[node name="WitheredTreeLarge34" parent="DecorationLayer/GeneratedTrees" unique_id=2112733289 instance=ExtResource("3_diabu")]
+position = Vector2(114, 93.83889)
 
-[node name="WitheredTreeLarge35" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1957025086 instance=ExtResource("3_diabu")]
-position = Vector2(169.66893, 105.207634)
+[node name="WitheredTreeLarge35" parent="DecorationLayer/GeneratedTrees" unique_id=1957025086 instance=ExtResource("3_diabu")]
+position = Vector2(169.37476, 77.0281)
 
-[node name="WitheredTreeSmall14" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=659620967 instance=ExtResource("2_pq5pq")]
-position = Vector2(222.08032, 116.599556)
+[node name="WitheredTreeSmall14" parent="DecorationLayer/GeneratedTrees" unique_id=659620967 instance=ExtResource("2_pq5pq")]
+position = Vector2(221.78615, 88.42002)
 
-[node name="WitheredTreeSmall15" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1318183644 instance=ExtResource("2_pq5pq")]
-position = Vector2(285.38907, 118.281746)
+[node name="WitheredTreeSmall15" parent="DecorationLayer/GeneratedTrees" unique_id=1318183644 instance=ExtResource("2_pq5pq")]
+position = Vector2(285.0949, 90.10221)
 
-[node name="WitheredTreeLarge36" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=828128189 instance=ExtResource("3_diabu")]
-position = Vector2(344.5949, 111.84891)
+[node name="WitheredTreeLarge36" parent="DecorationLayer/GeneratedTrees" unique_id=828128189 instance=ExtResource("3_diabu")]
+position = Vector2(344.30072, 83.66937)
 
-[node name="WitheredTreeLarge37" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=490791563 instance=ExtResource("3_diabu")]
-position = Vector2(390.62653, 108.3582)
+[node name="WitheredTreeLarge37" parent="DecorationLayer/GeneratedTrees" unique_id=490791563 instance=ExtResource("3_diabu")]
+position = Vector2(390.33234, 80.178665)
 
-[node name="WitheredTreeLarge38" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2129723633 instance=ExtResource("3_diabu")]
-position = Vector2(459.06372, 102.179535)
+[node name="WitheredTreeLarge38" parent="DecorationLayer/GeneratedTrees" unique_id=2129723633 instance=ExtResource("3_diabu")]
+position = Vector2(458.76953, 74)
 
-[node name="WitheredTreeLarge39" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1082085771 instance=ExtResource("3_diabu")]
-position = Vector2(512.6717, 110.617744)
+[node name="WitheredTreeLarge39" parent="DecorationLayer/GeneratedTrees" unique_id=1082085771 instance=ExtResource("3_diabu")]
+position = Vector2(512.3775, 82.43821)
 
-[node name="WitheredTreeLarge40" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1899620293 instance=ExtResource("3_diabu")]
-position = Vector2(563.32996, 121.635025)
+[node name="WitheredTreeLarge40" parent="DecorationLayer/GeneratedTrees" unique_id=1899620293 instance=ExtResource("3_diabu")]
+position = Vector2(563.03577, 93.45549)
 
-[node name="WitheredTreeLarge41" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1554366930 instance=ExtResource("3_diabu")]
-position = Vector2(607.5499, 114.685776)
+[node name="WitheredTreeLarge41" parent="DecorationLayer/GeneratedTrees" unique_id=1554366930 instance=ExtResource("3_diabu")]
+position = Vector2(607.25574, 86.50624)
 
-[node name="WitheredTreeLarge42" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1390466817 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge42" parent="DecorationLayer/GeneratedTrees" unique_id=1390466817 instance=ExtResource("3_diabu")]
 position = Vector2(681.6977, 103.69662)
 
-[node name="WitheredTreeLarge43" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1789358063 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge43" parent="DecorationLayer/GeneratedTrees" unique_id=1789358063 instance=ExtResource("3_diabu")]
 position = Vector2(732.4655, 102.4893)
 
-[node name="WitheredTreeLarge44" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1279357589 instance=ExtResource("3_diabu")]
-position = Vector2(780.82684, 116.99516)
+[node name="WitheredTreeLarge44" parent="DecorationLayer/GeneratedTrees" unique_id=1279357589 instance=ExtResource("3_diabu")]
+position = Vector2(780.53265, 88.81563)
 
-[node name="WitheredTreeLarge45" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=426859256 instance=ExtResource("3_diabu")]
-position = Vector2(841.39496, 117.85246)
+[node name="WitheredTreeLarge45" parent="DecorationLayer/GeneratedTrees" unique_id=426859256 instance=ExtResource("3_diabu")]
+position = Vector2(841.10077, 89.67293)
 
-[node name="WitheredTreeSmall16" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=117059074 instance=ExtResource("2_pq5pq")]
-position = Vector2(901.86273, 109.47953)
+[node name="WitheredTreeSmall16" parent="DecorationLayer/GeneratedTrees" unique_id=117059074 instance=ExtResource("2_pq5pq")]
+position = Vector2(901.56854, 81.299995)
 
-[node name="WitheredTreeLarge46" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1451410922 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge46" parent="DecorationLayer/GeneratedTrees" unique_id=1451410922 instance=ExtResource("3_diabu")]
 position = Vector2(963.45886, 103.98521)
 
-[node name="WitheredTreeLarge47" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1936163033 instance=ExtResource("3_diabu")]
-position = Vector2(1003.59625, 114.48427)
+[node name="WitheredTreeLarge47" parent="DecorationLayer/GeneratedTrees" unique_id=1936163033 instance=ExtResource("3_diabu")]
+position = Vector2(1003.30206, 86.30473)
 
-[node name="WitheredTreeLarge48" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=194807819 instance=ExtResource("3_diabu")]
-position = Vector2(1054.7765, 113.45964)
+[node name="WitheredTreeLarge48" parent="DecorationLayer/GeneratedTrees" unique_id=194807819 instance=ExtResource("3_diabu")]
+position = Vector2(1054.4823, 85.280106)
 
-[node name="WitheredTreeLarge49" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=643814689 instance=ExtResource("3_diabu")]
-position = Vector2(1112.9601, 119.106)
+[node name="WitheredTreeLarge49" parent="DecorationLayer/GeneratedTrees" unique_id=643814689 instance=ExtResource("3_diabu")]
+position = Vector2(1112.6659, 90.92647)
 
-[node name="WitheredTreeLarge50" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=390464543 instance=ExtResource("3_diabu")]
-position = Vector2(1168.1044, 113.25396)
+[node name="WitheredTreeLarge50" parent="DecorationLayer/GeneratedTrees" unique_id=390464543 instance=ExtResource("3_diabu")]
+position = Vector2(1167.8102, 85.074425)
 
-[node name="WitheredTreeSmall17" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=566558687 instance=ExtResource("2_pq5pq")]
-position = Vector2(1231.7023, 120.83351)
+[node name="WitheredTreeSmall17" parent="DecorationLayer/GeneratedTrees" unique_id=566558687 instance=ExtResource("2_pq5pq")]
+position = Vector2(1231.4081, 92.65398)
 
-[node name="WitheredTreeSmall18" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=27100588 instance=ExtResource("2_pq5pq")]
-position = Vector2(1277.9244, 109.076965)
+[node name="WitheredTreeSmall18" parent="DecorationLayer/GeneratedTrees" unique_id=27100588 instance=ExtResource("2_pq5pq")]
+position = Vector2(1277.6302, 80.89743)
 
-[node name="WitheredTreeLarge51" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1627000969 instance=ExtResource("3_diabu")]
-position = Vector2(1338.5618, 113.558426)
+[node name="WitheredTreeLarge51" parent="DecorationLayer/GeneratedTrees" unique_id=1627000969 instance=ExtResource("3_diabu")]
+position = Vector2(1338.2676, 85.37889)
 
-[node name="WitheredTreeSmall19" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=501372908 instance=ExtResource("2_pq5pq")]
-position = Vector2(1388.7839, 114.08638)
+[node name="WitheredTreeSmall19" parent="DecorationLayer/GeneratedTrees" unique_id=501372908 instance=ExtResource("2_pq5pq")]
+position = Vector2(1388.4897, 85.906845)
 
-[node name="WitheredTreeLarge52" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1780272522 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge52" parent="DecorationLayer/GeneratedTrees" unique_id=1780272522 instance=ExtResource("3_diabu")]
 position = Vector2(1458.6768, 105.10042)
 
-[node name="WitheredTreeSmall20" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1181806596 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall20" parent="DecorationLayer/GeneratedTrees" unique_id=1181806596 instance=ExtResource("2_pq5pq")]
 position = Vector2(1515.2948, 105.61704)
 
-[node name="WitheredTreeLarge53" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1540266125 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge53" parent="DecorationLayer/GeneratedTrees" unique_id=1540266125 instance=ExtResource("3_diabu")]
 position = Vector2(1564.2197, 114.66025)
 
-[node name="WitheredTreeLarge54" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1315973504 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge54" parent="DecorationLayer/GeneratedTrees" unique_id=1315973504 instance=ExtResource("3_diabu")]
 position = Vector2(51.19733, 162.42088)
 
-[node name="WitheredTreeLarge55" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1104744185 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge55" parent="DecorationLayer/GeneratedTrees" unique_id=1104744185 instance=ExtResource("3_diabu")]
 position = Vector2(1569.4081, 176.52266)
 
-[node name="WitheredTreeLarge56" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=953367796 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge56" parent="DecorationLayer/GeneratedTrees" unique_id=953367796 instance=ExtResource("3_diabu")]
 position = Vector2(7.9676323, 231.02231)
 
-[node name="WitheredTreeLarge57" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=497874783 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge57" parent="DecorationLayer/GeneratedTrees" unique_id=497874783 instance=ExtResource("3_diabu")]
 position = Vector2(44.921658, 212.80966)
 
-[node name="WitheredTreeSmall21" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1190599560 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall21" parent="DecorationLayer/GeneratedTrees" unique_id=1190599560 instance=ExtResource("2_pq5pq")]
 position = Vector2(1566.7102, 228.87978)
 
-[node name="WitheredTreeLarge58" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=403580803 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge58" parent="DecorationLayer/GeneratedTrees" unique_id=403580803 instance=ExtResource("3_diabu")]
 position = Vector2(1.226923, 268.01135)
 
-[node name="WitheredTreeLarge59" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=596848980 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge59" parent="DecorationLayer/GeneratedTrees" unique_id=596848980 instance=ExtResource("3_diabu")]
 position = Vector2(46.08745, 291.00586)
 
-[node name="WitheredTreeLarge60" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=548556571 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge60" parent="DecorationLayer/GeneratedTrees" unique_id=548556571 instance=ExtResource("3_diabu")]
 position = Vector2(1574.634, 277.58313)
 
-[node name="WitheredTreeLarge61" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=864548740 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge61" parent="DecorationLayer/GeneratedTrees" unique_id=864548740 instance=ExtResource("3_diabu")]
 position = Vector2(65.798386, 327.02682)
 
-[node name="WitheredTreeLarge62" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2027467971 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge62" parent="DecorationLayer/GeneratedTrees" unique_id=2027467971 instance=ExtResource("3_diabu")]
 position = Vector2(272.7697, 344.69662)
 
-[node name="WitheredTreeLarge63" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=246037349 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge63" parent="DecorationLayer/GeneratedTrees" unique_id=246037349 instance=ExtResource("3_diabu")]
 position = Vector2(553.1282, 344.5539)
 
-[node name="WitheredTreeSmall22" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1671435352 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall22" parent="DecorationLayer/GeneratedTrees" unique_id=1671435352 instance=ExtResource("2_pq5pq")]
 position = Vector2(730.83215, 345.6688)
 
-[node name="WitheredTreeLarge64" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1612101319 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge64" parent="DecorationLayer/GeneratedTrees" unique_id=1612101319 instance=ExtResource("3_diabu")]
 position = Vector2(1065.2971, 347.3835)
 
-[node name="WitheredTreeLarge65" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=231039619 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge65" parent="DecorationLayer/GeneratedTrees" unique_id=231039619 instance=ExtResource("3_diabu")]
 position = Vector2(1349.1204, 341.41562)
 
-[node name="WitheredTreeLarge66" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1741051233 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge66" parent="DecorationLayer/GeneratedTrees" unique_id=1741051233 instance=ExtResource("3_diabu")]
 position = Vector2(1452.6882, 343.2425)
 
-[node name="WitheredTreeLarge67" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=323627612 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge67" parent="DecorationLayer/GeneratedTrees" unique_id=323627612 instance=ExtResource("3_diabu")]
 position = Vector2(1502.6495, 341.44366)
 
-[node name="WitheredTreeSmall23" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1080866323 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall23" parent="DecorationLayer/GeneratedTrees" unique_id=1080866323 instance=ExtResource("2_pq5pq")]
 position = Vector2(1569.0338, 330.33136)
 
-[node name="WitheredTreeLarge68" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1126716313 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge68" parent="DecorationLayer/GeneratedTrees" unique_id=1126716313 instance=ExtResource("3_diabu")]
 position = Vector2(0.62590885, 385.65317)
 
-[node name="WitheredTreeLarge69" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=615216816 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge69" parent="DecorationLayer/GeneratedTrees" unique_id=615216816 instance=ExtResource("3_diabu")]
 position = Vector2(53.73889, 387.04623)
 
-[node name="WitheredTreeSmall24" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1884793677 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall24" parent="DecorationLayer/GeneratedTrees" unique_id=1884793677 instance=ExtResource("2_pq5pq")]
 position = Vector2(282.24927, 396.03085)
 
-[node name="WitheredTreeLarge70" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1578646031 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge70" parent="DecorationLayer/GeneratedTrees" unique_id=1578646031 instance=ExtResource("3_diabu")]
 position = Vector2(331.18805, 382.08133)
 
-[node name="WitheredTreeLarge71" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=38388788 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge71" parent="DecorationLayer/GeneratedTrees" unique_id=38388788 instance=ExtResource("3_diabu")]
 position = Vector2(381.07147, 397.70737)
 
-[node name="WitheredTreeSmall25" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1657797409 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall25" parent="DecorationLayer/GeneratedTrees" unique_id=1657797409 instance=ExtResource("2_pq5pq")]
 position = Vector2(444.47513, 391.85928)
 
-[node name="WitheredTreeLarge72" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1570944002 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge72" parent="DecorationLayer/GeneratedTrees" unique_id=1570944002 instance=ExtResource("3_diabu")]
 position = Vector2(504.27145, 400.56503)
 
-[node name="WitheredTreeSmall26" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=484787703 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall26" parent="DecorationLayer/GeneratedTrees" unique_id=484787703 instance=ExtResource("2_pq5pq")]
 position = Vector2(561.52954, 392.22626)
 
-[node name="WitheredTreeLarge73" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=589604790 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge73" parent="DecorationLayer/GeneratedTrees" unique_id=589604790 instance=ExtResource("3_diabu")]
 position = Vector2(621.7013, 395.54807)
 
-[node name="WitheredTreeSmall27" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1705423144 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall27" parent="DecorationLayer/GeneratedTrees" unique_id=1705423144 instance=ExtResource("2_pq5pq")]
 position = Vector2(662.4507, 393.47995)
 
-[node name="WitheredTreeLarge74" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1213792315 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge74" parent="DecorationLayer/GeneratedTrees" unique_id=1213792315 instance=ExtResource("3_diabu")]
 position = Vector2(734.75006, 382.0863)
 
-[node name="WitheredTreeSmall28" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=879989517 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall28" parent="DecorationLayer/GeneratedTrees" unique_id=879989517 instance=ExtResource("2_pq5pq")]
 position = Vector2(773.4762, 396.4679)
 
-[node name="WitheredTreeSmall29" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1054171602 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall29" parent="DecorationLayer/GeneratedTrees" unique_id=1054171602 instance=ExtResource("2_pq5pq")]
 position = Vector2(829.2966, 393.62347)
 
-[node name="WitheredTreeLarge75" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=548628390 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge75" parent="DecorationLayer/GeneratedTrees" unique_id=548628390 instance=ExtResource("3_diabu")]
 position = Vector2(899.04755, 385.36157)
 
-[node name="WitheredTreeLarge76" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=782064884 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge76" parent="DecorationLayer/GeneratedTrees" unique_id=782064884 instance=ExtResource("3_diabu")]
 position = Vector2(946.79974, 388.8337)
 
-[node name="WitheredTreeSmall30" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1204168518 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall30" parent="DecorationLayer/GeneratedTrees" unique_id=1204168518 instance=ExtResource("2_pq5pq")]
 position = Vector2(1016.93506, 386.12088)
 
-[node name="WitheredTreeLarge77" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1587539612 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge77" parent="DecorationLayer/GeneratedTrees" unique_id=1587539612 instance=ExtResource("3_diabu")]
 position = Vector2(1059.7991, 389.90378)
 
-[node name="WitheredTreeSmall31" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1151905737 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall31" parent="DecorationLayer/GeneratedTrees" unique_id=1151905737 instance=ExtResource("2_pq5pq")]
 position = Vector2(1111.9569, 391.47406)
 
-[node name="WitheredTreeLarge78" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1424278216 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge78" parent="DecorationLayer/GeneratedTrees" unique_id=1424278216 instance=ExtResource("3_diabu")]
 position = Vector2(1169.3842, 390.19812)
 
-[node name="WitheredTreeLarge79" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=113023842 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge79" parent="DecorationLayer/GeneratedTrees" unique_id=113023842 instance=ExtResource("3_diabu")]
 position = Vector2(1242.4789, 391.18924)
 
-[node name="WitheredTreeSmall32" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1086599040 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall32" parent="DecorationLayer/GeneratedTrees" unique_id=1086599040 instance=ExtResource("2_pq5pq")]
 position = Vector2(1289.8536, 388.7426)
 
-[node name="WitheredTreeLarge80" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2127316736 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge80" parent="DecorationLayer/GeneratedTrees" unique_id=2127316736 instance=ExtResource("3_diabu")]
 position = Vector2(1343.1189, 390.9799)
 
-[node name="WitheredTreeSmall33" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=600630541 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall33" parent="DecorationLayer/GeneratedTrees" unique_id=600630541 instance=ExtResource("2_pq5pq")]
 position = Vector2(1400.0845, 398.24338)
 
-[node name="WitheredTreeLarge81" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1148503703 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge81" parent="DecorationLayer/GeneratedTrees" unique_id=1148503703 instance=ExtResource("3_diabu")]
 position = Vector2(1454.0525, 403.41623)
 
-[node name="WitheredTreeLarge82" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1545232945 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge82" parent="DecorationLayer/GeneratedTrees" unique_id=1545232945 instance=ExtResource("3_diabu")]
 position = Vector2(1515.0216, 397.9823)
 
-[node name="WitheredTreeLarge83" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1279638474 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge83" parent="DecorationLayer/GeneratedTrees" unique_id=1279638474 instance=ExtResource("3_diabu")]
 position = Vector2(1576.1772, 385.373)
 
-[node name="WitheredTreeSmall34" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=924256728 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall34" parent="DecorationLayer/GeneratedTrees" unique_id=924256728 instance=ExtResource("2_pq5pq")]
 position = Vector2(58.88652, 449.6303)
 
-[node name="WitheredTreeSmall35" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=900710463 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall35" parent="DecorationLayer/GeneratedTrees" unique_id=900710463 instance=ExtResource("2_pq5pq")]
 position = Vector2(271.61722, 447.17386)
 
-[node name="WitheredTreeLarge84" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1360828696 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge84" parent="DecorationLayer/GeneratedTrees" unique_id=1360828696 instance=ExtResource("3_diabu")]
 position = Vector2(344.69458, 451.38626)
 
-[node name="WitheredTreeSmall36" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1274542235 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall36" parent="DecorationLayer/GeneratedTrees" unique_id=1274542235 instance=ExtResource("2_pq5pq")]
 position = Vector2(401.39893, 454.13397)
 
-[node name="WitheredTreeLarge85" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=994318717 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge85" parent="DecorationLayer/GeneratedTrees" unique_id=994318717 instance=ExtResource("3_diabu")]
 position = Vector2(444.09366, 443.05585)
 
-[node name="WitheredTreeLarge86" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1247713729 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge86" parent="DecorationLayer/GeneratedTrees" unique_id=1247713729 instance=ExtResource("3_diabu")]
 position = Vector2(509.00296, 445.12894)
 
-[node name="WitheredTreeLarge87" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=791492 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge87" parent="DecorationLayer/GeneratedTrees" unique_id=791492 instance=ExtResource("3_diabu")]
 position = Vector2(559.01416, 449.4351)
 
-[node name="WitheredTreeLarge88" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1046955473 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge88" parent="DecorationLayer/GeneratedTrees" unique_id=1046955473 instance=ExtResource("3_diabu")]
 position = Vector2(611.42267, 444.62308)
 
-[node name="WitheredTreeSmall37" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=155123181 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall37" parent="DecorationLayer/GeneratedTrees" unique_id=155123181 instance=ExtResource("2_pq5pq")]
 position = Vector2(662.6852, 459.85153)
 
-[node name="WitheredTreeLarge89" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1064736545 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge89" parent="DecorationLayer/GeneratedTrees" unique_id=1064736545 instance=ExtResource("3_diabu")]
 position = Vector2(723.9892, 452.72052)
 
-[node name="WitheredTreeLarge90" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1250329537 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge90" parent="DecorationLayer/GeneratedTrees" unique_id=1250329537 instance=ExtResource("3_diabu")]
 position = Vector2(776.7208, 440.95782)
 
-[node name="WitheredTreeSmall38" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=52519047 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall38" parent="DecorationLayer/GeneratedTrees" unique_id=52519047 instance=ExtResource("2_pq5pq")]
 position = Vector2(851.8839, 441.14624)
 
-[node name="WitheredTreeSmall39" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1732292623 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall39" parent="DecorationLayer/GeneratedTrees" unique_id=1732292623 instance=ExtResource("2_pq5pq")]
 position = Vector2(897.2498, 447.77927)
 
-[node name="WitheredTreeLarge91" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=764581210 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge91" parent="DecorationLayer/GeneratedTrees" unique_id=764581210 instance=ExtResource("3_diabu")]
 position = Vector2(948.8804, 445.07266)
 
-[node name="WitheredTreeLarge92" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=818993292 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge92" parent="DecorationLayer/GeneratedTrees" unique_id=818993292 instance=ExtResource("3_diabu")]
 position = Vector2(1008.6827, 456.83932)
 
-[node name="WitheredTreeLarge93" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2128768342 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge93" parent="DecorationLayer/GeneratedTrees" unique_id=2128768342 instance=ExtResource("3_diabu")]
 position = Vector2(1054.6058, 437.9334)
 
-[node name="WitheredTreeLarge94" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1941211414 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge94" parent="DecorationLayer/GeneratedTrees" unique_id=1941211414 instance=ExtResource("3_diabu")]
 position = Vector2(1127.0199, 456.39908)
 
-[node name="WitheredTreeSmall40" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1358515977 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall40" parent="DecorationLayer/GeneratedTrees" unique_id=1358515977 instance=ExtResource("2_pq5pq")]
 position = Vector2(1175.7181, 448.86554)
 
-[node name="WitheredTreeSmall41" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=449371055 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall41" parent="DecorationLayer/GeneratedTrees" unique_id=449371055 instance=ExtResource("2_pq5pq")]
 position = Vector2(1236.5459, 442.1208)
 
-[node name="WitheredTreeSmall42" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=773717999 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall42" parent="DecorationLayer/GeneratedTrees" unique_id=773717999 instance=ExtResource("2_pq5pq")]
 position = Vector2(1285.5385, 441.67078)
 
-[node name="WitheredTreeLarge95" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1838172687 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge95" parent="DecorationLayer/GeneratedTrees" unique_id=1838172687 instance=ExtResource("3_diabu")]
 position = Vector2(1335.2378, 447.10037)
 
-[node name="WitheredTreeLarge96" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=863178180 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge96" parent="DecorationLayer/GeneratedTrees" unique_id=863178180 instance=ExtResource("3_diabu")]
 position = Vector2(1411.54, 453.37463)
 
-[node name="WitheredTreeSmall43" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1519751991 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall43" parent="DecorationLayer/GeneratedTrees" unique_id=1519751991 instance=ExtResource("2_pq5pq")]
 position = Vector2(1444.791, 458.2181)
 
-[node name="WitheredTreeLarge97" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1408450449 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge97" parent="DecorationLayer/GeneratedTrees" unique_id=1408450449 instance=ExtResource("3_diabu")]
 position = Vector2(1513.9248, 441.5679)
 
-[node name="WitheredTreeLarge98" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=964142559 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge98" parent="DecorationLayer/GeneratedTrees" unique_id=964142559 instance=ExtResource("3_diabu")]
 position = Vector2(1560.6533, 440.27838)
 
-[node name="WitheredTreeLarge99" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=482664778 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge99" parent="DecorationLayer/GeneratedTrees" unique_id=482664778 instance=ExtResource("3_diabu")]
 position = Vector2(51.948025, 507.05634)
 
-[node name="WitheredTreeSmall44" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1204472133 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall44" parent="DecorationLayer/GeneratedTrees" unique_id=1204472133 instance=ExtResource("2_pq5pq")]
 position = Vector2(284.57333, 498.46964)
 
-[node name="WitheredTreeLarge100" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1060958045 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge100" parent="DecorationLayer/GeneratedTrees" unique_id=1060958045 instance=ExtResource("3_diabu")]
 position = Vector2(331.91766, 495.59317)
 
-[node name="WitheredTreeSmall45" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=89253325 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall45" parent="DecorationLayer/GeneratedTrees" unique_id=89253325 instance=ExtResource("2_pq5pq")]
 position = Vector2(398.39612, 503.93448)
 
-[node name="WitheredTreeSmall46" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1721919145 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall46" parent="DecorationLayer/GeneratedTrees" unique_id=1721919145 instance=ExtResource("2_pq5pq")]
 position = Vector2(458.69482, 515.2557)
 
-[node name="WitheredTreeSmall47" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=381036231 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall47" parent="DecorationLayer/GeneratedTrees" unique_id=381036231 instance=ExtResource("2_pq5pq")]
 position = Vector2(510.52383, 506.1961)
 
-[node name="WitheredTreeLarge101" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2000190325 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge101" parent="DecorationLayer/GeneratedTrees" unique_id=2000190325 instance=ExtResource("3_diabu")]
 position = Vector2(552.5915, 501.33884)
 
-[node name="WitheredTreeLarge102" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=627809908 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge102" parent="DecorationLayer/GeneratedTrees" unique_id=627809908 instance=ExtResource("3_diabu")]
 position = Vector2(612.08466, 499.1942)
 
-[node name="WitheredTreeLarge103" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=111522705 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge103" parent="DecorationLayer/GeneratedTrees" unique_id=111522705 instance=ExtResource("3_diabu")]
 position = Vector2(672.7648, 514.39484)
 
-[node name="WitheredTreeLarge104" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1698020748 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge104" parent="DecorationLayer/GeneratedTrees" unique_id=1698020748 instance=ExtResource("3_diabu")]
 position = Vector2(737.59534, 506.70697)
 
-[node name="WitheredTreeSmall48" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=929723951 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall48" parent="DecorationLayer/GeneratedTrees" unique_id=929723951 instance=ExtResource("2_pq5pq")]
 position = Vector2(789.68384, 507.58563)
 
-[node name="WitheredTreeLarge105" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=104215152 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge105" parent="DecorationLayer/GeneratedTrees" unique_id=104215152 instance=ExtResource("3_diabu")]
 position = Vector2(851.3191, 515.6242)
 
-[node name="WitheredTreeSmall49" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1175505052 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall49" parent="DecorationLayer/GeneratedTrees" unique_id=1175505052 instance=ExtResource("2_pq5pq")]
 position = Vector2(888.2059, 508.0478)
 
-[node name="WitheredTreeLarge106" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=660601498 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge106" parent="DecorationLayer/GeneratedTrees" unique_id=660601498 instance=ExtResource("3_diabu")]
 position = Vector2(943.59064, 515.13654)
 
-[node name="WitheredTreeLarge107" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1338528707 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge107" parent="DecorationLayer/GeneratedTrees" unique_id=1338528707 instance=ExtResource("3_diabu")]
 position = Vector2(997.6318, 508.65652)
 
-[node name="WitheredTreeLarge108" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=135788366 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge108" parent="DecorationLayer/GeneratedTrees" unique_id=135788366 instance=ExtResource("3_diabu")]
 position = Vector2(1068.1158, 495.46436)
 
-[node name="WitheredTreeLarge109" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=547115675 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge109" parent="DecorationLayer/GeneratedTrees" unique_id=547115675 instance=ExtResource("3_diabu")]
 position = Vector2(1125.5392, 514.853)
 
-[node name="WitheredTreeLarge110" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=897538989 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge110" parent="DecorationLayer/GeneratedTrees" unique_id=897538989 instance=ExtResource("3_diabu")]
 position = Vector2(1173.9576, 503.44876)
 
-[node name="WitheredTreeLarge111" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1200965190 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge111" parent="DecorationLayer/GeneratedTrees" unique_id=1200965190 instance=ExtResource("3_diabu")]
 position = Vector2(1239.6084, 510.79477)
 
-[node name="WitheredTreeLarge112" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=580521682 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge112" parent="DecorationLayer/GeneratedTrees" unique_id=580521682 instance=ExtResource("3_diabu")]
 position = Vector2(1283.9268, 502.01984)
 
-[node name="WitheredTreeLarge113" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=588947714 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge113" parent="DecorationLayer/GeneratedTrees" unique_id=588947714 instance=ExtResource("3_diabu")]
 position = Vector2(1340.6656, 497.14304)
 
-[node name="WitheredTreeLarge114" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1165199453 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge114" parent="DecorationLayer/GeneratedTrees" unique_id=1165199453 instance=ExtResource("3_diabu")]
 position = Vector2(1402.2543, 503.49796)
 
-[node name="WitheredTreeSmall50" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=125680816 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall50" parent="DecorationLayer/GeneratedTrees" unique_id=125680816 instance=ExtResource("2_pq5pq")]
 position = Vector2(1458.7301, 507.2948)
 
-[node name="WitheredTreeLarge115" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1012501419 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge115" parent="DecorationLayer/GeneratedTrees" unique_id=1012501419 instance=ExtResource("3_diabu")]
 position = Vector2(1507.6277, 503.10925)
 
-[node name="WitheredTreeLarge116" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1590486682 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge116" parent="DecorationLayer/GeneratedTrees" unique_id=1590486682 instance=ExtResource("3_diabu")]
 position = Vector2(1563.3964, 500.17432)
 
-[node name="WitheredTreeLarge117" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1507096535 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge117" parent="DecorationLayer/GeneratedTrees" unique_id=1507096535 instance=ExtResource("3_diabu")]
 position = Vector2(9.438856, 569.0052)
 
-[node name="WitheredTreeLarge118" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1599225352 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge118" parent="DecorationLayer/GeneratedTrees" unique_id=1599225352 instance=ExtResource("3_diabu")]
 position = Vector2(59.55927, 567.755)
 
-[node name="WitheredTreeSmall51" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=831929893 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall51" parent="DecorationLayer/GeneratedTrees" unique_id=831929893 instance=ExtResource("2_pq5pq")]
 position = Vector2(444.64197, 554.6244)
 
-[node name="WitheredTreeLarge119" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=238555523 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge119" parent="DecorationLayer/GeneratedTrees" unique_id=238555523 instance=ExtResource("3_diabu")]
 position = Vector2(505.53836, 548.6673)
 
-[node name="WitheredTreeSmall52" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=87038576 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall52" parent="DecorationLayer/GeneratedTrees" unique_id=87038576 instance=ExtResource("2_pq5pq")]
 position = Vector2(558.15393, 551.4664)
 
-[node name="WitheredTreeSmall53" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1630908332 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall53" parent="DecorationLayer/GeneratedTrees" unique_id=1630908332 instance=ExtResource("2_pq5pq")]
 position = Vector2(627.01013, 557.3053)
 
-[node name="WitheredTreeLarge120" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1126174516 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge120" parent="DecorationLayer/GeneratedTrees" unique_id=1126174516 instance=ExtResource("3_diabu")]
 position = Vector2(1011.35315, 555.38684)
 
-[node name="WitheredTreeLarge121" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1173862862 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge121" parent="DecorationLayer/GeneratedTrees" unique_id=1173862862 instance=ExtResource("3_diabu")]
 position = Vector2(1122.4598, 551.07526)
 
-[node name="WitheredTreeSmall54" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2264079 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall54" parent="DecorationLayer/GeneratedTrees" unique_id=2264079 instance=ExtResource("2_pq5pq")]
 position = Vector2(1186.3694, 555.1871)
 
-[node name="WitheredTreeLarge122" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1600074351 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge122" parent="DecorationLayer/GeneratedTrees" unique_id=1600074351 instance=ExtResource("3_diabu")]
 position = Vector2(1290.5635, 552.1245)
 
-[node name="WitheredTreeSmall55" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=770597031 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall55" parent="DecorationLayer/GeneratedTrees" unique_id=770597031 instance=ExtResource("2_pq5pq")]
 position = Vector2(1451.0441, 550.5465)
 
-[node name="WitheredTreeLarge123" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1549525546 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge123" parent="DecorationLayer/GeneratedTrees" unique_id=1549525546 instance=ExtResource("3_diabu")]
 position = Vector2(1571.9846, 551.5331)
 
-[node name="WitheredTreeLarge124" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=543253504 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge124" parent="DecorationLayer/GeneratedTrees" unique_id=543253504 instance=ExtResource("3_diabu")]
 position = Vector2(61.041813, 624.06995)
 
-[node name="WitheredTreeLarge125" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1374442525 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge125" parent="DecorationLayer/GeneratedTrees" unique_id=1374442525 instance=ExtResource("3_diabu")]
 position = Vector2(1556.5863, 610.3311)
 
-[node name="WitheredTreeSmall56" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1881366441 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall56" parent="DecorationLayer/GeneratedTrees" unique_id=1881366441 instance=ExtResource("2_pq5pq")]
 position = Vector2(9.138367, 671.97015)
 
-[node name="WitheredTreeLarge126" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=939438809 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge126" parent="DecorationLayer/GeneratedTrees" unique_id=939438809 instance=ExtResource("3_diabu")]
 position = Vector2(47.348183, 661.15027)
 
-[node name="WitheredTreeLarge127" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=456322107 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge127" parent="DecorationLayer/GeneratedTrees" unique_id=456322107 instance=ExtResource("3_diabu")]
 position = Vector2(1561.3746, 665.28894)
 
-[node name="WitheredTreeSmall57" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1001987896 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall57" parent="DecorationLayer/GeneratedTrees" unique_id=1001987896 instance=ExtResource("2_pq5pq")]
 position = Vector2(4.546772, 733.79)
 
-[node name="WitheredTreeLarge128" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1533246434 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge128" parent="DecorationLayer/GeneratedTrees" unique_id=1533246434 instance=ExtResource("3_diabu")]
 position = Vector2(67.41858, 717.9185)
 
-[node name="WitheredTreeLarge129" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1669685829 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge129" parent="DecorationLayer/GeneratedTrees" unique_id=1669685829 instance=ExtResource("3_diabu")]
 position = Vector2(1522.4163, 729.9352)
 
-[node name="WitheredTreeLarge130" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1389177933 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge130" parent="DecorationLayer/GeneratedTrees" unique_id=1389177933 instance=ExtResource("3_diabu")]
 position = Vector2(1574.7605, 718.2898)
 
-[node name="WitheredTreeSmall58" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=239521525 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall58" parent="DecorationLayer/GeneratedTrees" unique_id=239521525 instance=ExtResource("2_pq5pq")]
 position = Vector2(45.003296, 786.9122)
 
-[node name="WitheredTreeLarge131" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=755565001 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge131" parent="DecorationLayer/GeneratedTrees" unique_id=755565001 instance=ExtResource("3_diabu")]
 position = Vector2(101.74167, 794.99866)
 
-[node name="WitheredTreeSmall59" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1632857253 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall59" parent="DecorationLayer/GeneratedTrees" unique_id=1632857253 instance=ExtResource("2_pq5pq")]
 position = Vector2(177.7858, 784.33795)
 
-[node name="WitheredTreeLarge132" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2003728036 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge132" parent="DecorationLayer/GeneratedTrees" unique_id=2003728036 instance=ExtResource("3_diabu")]
 position = Vector2(213.93248, 778.5156)
 
-[node name="WitheredTreeLarge133" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=80717393 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge133" parent="DecorationLayer/GeneratedTrees" unique_id=80717393 instance=ExtResource("3_diabu")]
 position = Vector2(287.88565, 783.4641)
 
-[node name="WitheredTreeLarge134" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1013833459 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge134" parent="DecorationLayer/GeneratedTrees" unique_id=1013833459 instance=ExtResource("3_diabu")]
 position = Vector2(345.11316, 787.05206)
 
-[node name="WitheredTreeSmall60" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1542562044 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall60" parent="DecorationLayer/GeneratedTrees" unique_id=1542562044 instance=ExtResource("2_pq5pq")]
 position = Vector2(399.30408, 775.35297)
 
-[node name="WitheredTreeLarge135" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=341239112 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge135" parent="DecorationLayer/GeneratedTrees" unique_id=341239112 instance=ExtResource("3_diabu")]
 position = Vector2(442.6355, 781.22064)
 
-[node name="WitheredTreeLarge136" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1793338604 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge136" parent="DecorationLayer/GeneratedTrees" unique_id=1793338604 instance=ExtResource("3_diabu")]
 position = Vector2(499.4943, 782.49866)
 
-[node name="WitheredTreeSmall61" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1103061002 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall61" parent="DecorationLayer/GeneratedTrees" unique_id=1103061002 instance=ExtResource("2_pq5pq")]
 position = Vector2(563.89246, 792.11115)
 
-[node name="WitheredTreeLarge137" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1552646452 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge137" parent="DecorationLayer/GeneratedTrees" unique_id=1552646452 instance=ExtResource("3_diabu")]
 position = Vector2(620.18414, 772.7205)
 
-[node name="WitheredTreeLarge138" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=398356087 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge138" parent="DecorationLayer/GeneratedTrees" unique_id=398356087 instance=ExtResource("3_diabu")]
 position = Vector2(667.9041, 776.8834)
 
-[node name="WitheredTreeLarge139" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=158312772 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge139" parent="DecorationLayer/GeneratedTrees" unique_id=158312772 instance=ExtResource("3_diabu")]
 position = Vector2(733.6946, 782.7358)
 
-[node name="WitheredTreeLarge140" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1899952100 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge140" parent="DecorationLayer/GeneratedTrees" unique_id=1899952100 instance=ExtResource("3_diabu")]
 position = Vector2(791.01, 776.07794)
 
-[node name="WitheredTreeSmall62" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=406493256 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall62" parent="DecorationLayer/GeneratedTrees" unique_id=406493256 instance=ExtResource("2_pq5pq")]
 position = Vector2(849.47943, 784.5682)
 
-[node name="WitheredTreeLarge141" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2038018261 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge141" parent="DecorationLayer/GeneratedTrees" unique_id=2038018261 instance=ExtResource("3_diabu")]
 position = Vector2(884.5767, 792.94324)
 
-[node name="WitheredTreeLarge142" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=826374625 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge142" parent="DecorationLayer/GeneratedTrees" unique_id=826374625 instance=ExtResource("3_diabu")]
 position = Vector2(958.47174, 778.56226)
 
-[node name="WitheredTreeSmall63" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=868133281 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall63" parent="DecorationLayer/GeneratedTrees" unique_id=868133281 instance=ExtResource("2_pq5pq")]
 position = Vector2(1014.9167, 789.7654)
 
-[node name="WitheredTreeSmall64" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=557819253 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall64" parent="DecorationLayer/GeneratedTrees" unique_id=557819253 instance=ExtResource("2_pq5pq")]
 position = Vector2(1075.7606, 782.1398)
 
-[node name="WitheredTreeSmall65" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=849964112 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall65" parent="DecorationLayer/GeneratedTrees" unique_id=849964112 instance=ExtResource("2_pq5pq")]
 position = Vector2(1124.8701, 791.1856)
 
-[node name="WitheredTreeSmall66" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1808869841 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall66" parent="DecorationLayer/GeneratedTrees" unique_id=1808869841 instance=ExtResource("2_pq5pq")]
 position = Vector2(1179.6176, 794.276)
 
-[node name="WitheredTreeLarge143" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=358437891 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge143" parent="DecorationLayer/GeneratedTrees" unique_id=358437891 instance=ExtResource("3_diabu")]
 position = Vector2(1223.6586, 783.02124)
 
-[node name="WitheredTreeSmall67" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1345507542 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall67" parent="DecorationLayer/GeneratedTrees" unique_id=1345507542 instance=ExtResource("2_pq5pq")]
 position = Vector2(1290.5354, 772.76404)
 
-[node name="WitheredTreeLarge144" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=110874782 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge144" parent="DecorationLayer/GeneratedTrees" unique_id=110874782 instance=ExtResource("3_diabu")]
 position = Vector2(1342.0879, 793.87854)
 
-[node name="WitheredTreeLarge145" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1014151501 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge145" parent="DecorationLayer/GeneratedTrees" unique_id=1014151501 instance=ExtResource("3_diabu")]
 position = Vector2(1558.3358, 778.6317)
 
-[node name="WitheredTreeLarge146" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1978084302 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge146" parent="DecorationLayer/GeneratedTrees" unique_id=1978084302 instance=ExtResource("3_diabu")]
 position = Vector2(4.54117, 842.96)
 
-[node name="WitheredTreeLarge147" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=82075716 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge147" parent="DecorationLayer/GeneratedTrees" unique_id=82075716 instance=ExtResource("3_diabu")]
 position = Vector2(44.35498, 843.79065)
 
-[node name="WitheredTreeLarge148" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1537855499 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge148" parent="DecorationLayer/GeneratedTrees" unique_id=1537855499 instance=ExtResource("3_diabu")]
 position = Vector2(105.947, 840.26245)
 
-[node name="WitheredTreeLarge149" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=191043269 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge149" parent="DecorationLayer/GeneratedTrees" unique_id=191043269 instance=ExtResource("3_diabu")]
 position = Vector2(177.26947, 831.99536)
 
-[node name="WitheredTreeSmall68" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1572825153 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall68" parent="DecorationLayer/GeneratedTrees" unique_id=1572825153 instance=ExtResource("2_pq5pq")]
 position = Vector2(233.02219, 831.06006)
 
-[node name="WitheredTreeLarge150" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=394080662 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge150" parent="DecorationLayer/GeneratedTrees" unique_id=394080662 instance=ExtResource("3_diabu")]
 position = Vector2(279.8036, 842.19324)
 
-[node name="WitheredTreeSmall69" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1233998152 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall69" parent="DecorationLayer/GeneratedTrees" unique_id=1233998152 instance=ExtResource("2_pq5pq")]
 position = Vector2(335.5895, 847.8592)
 
-[node name="WitheredTreeSmall70" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1920877188 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall70" parent="DecorationLayer/GeneratedTrees" unique_id=1920877188 instance=ExtResource("2_pq5pq")]
 position = Vector2(402.8109, 837.1207)
 
-[node name="WitheredTreeLarge151" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1863934523 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge151" parent="DecorationLayer/GeneratedTrees" unique_id=1863934523 instance=ExtResource("3_diabu")]
 position = Vector2(459.20853, 830.67755)
 
-[node name="WitheredTreeSmall71" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=966333093 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall71" parent="DecorationLayer/GeneratedTrees" unique_id=966333093 instance=ExtResource("2_pq5pq")]
 position = Vector2(507.62292, 839.0477)
 
-[node name="WitheredTreeLarge152" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1900073800 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge152" parent="DecorationLayer/GeneratedTrees" unique_id=1900073800 instance=ExtResource("3_diabu")]
 position = Vector2(555.3175, 839.9201)
 
-[node name="WitheredTreeLarge153" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=285734599 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge153" parent="DecorationLayer/GeneratedTrees" unique_id=285734599 instance=ExtResource("3_diabu")]
 position = Vector2(613.9004, 844.1728)
 
-[node name="WitheredTreeLarge154" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1348388954 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge154" parent="DecorationLayer/GeneratedTrees" unique_id=1348388954 instance=ExtResource("3_diabu")]
 position = Vector2(676.9986, 833.4922)
 
-[node name="WitheredTreeSmall72" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1392521122 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall72" parent="DecorationLayer/GeneratedTrees" unique_id=1392521122 instance=ExtResource("2_pq5pq")]
 position = Vector2(732.93005, 850.54596)
 
-[node name="WitheredTreeLarge155" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1590365316 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge155" parent="DecorationLayer/GeneratedTrees" unique_id=1590365316 instance=ExtResource("3_diabu")]
 position = Vector2(793.89374, 846.0369)
 
-[node name="WitheredTreeLarge156" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2012398978 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge156" parent="DecorationLayer/GeneratedTrees" unique_id=2012398978 instance=ExtResource("3_diabu")]
 position = Vector2(834.78687, 843.4304)
 
-[node name="WitheredTreeLarge157" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=404665989 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge157" parent="DecorationLayer/GeneratedTrees" unique_id=404665989 instance=ExtResource("3_diabu")]
 position = Vector2(885.9695, 845.07227)
 
-[node name="WitheredTreeLarge158" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=633298962 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge158" parent="DecorationLayer/GeneratedTrees" unique_id=633298962 instance=ExtResource("3_diabu")]
 position = Vector2(960.2041, 850.55707)
 
-[node name="WitheredTreeLarge159" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1400420753 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge159" parent="DecorationLayer/GeneratedTrees" unique_id=1400420753 instance=ExtResource("3_diabu")]
 position = Vector2(1017.3084, 843.4438)
 
-[node name="WitheredTreeSmall73" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=781399176 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall73" parent="DecorationLayer/GeneratedTrees" unique_id=781399176 instance=ExtResource("2_pq5pq")]
 position = Vector2(1058.6298, 847.93286)
 
-[node name="WitheredTreeLarge160" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=626106781 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge160" parent="DecorationLayer/GeneratedTrees" unique_id=626106781 instance=ExtResource("3_diabu")]
 position = Vector2(1125.2982, 840.18054)
 
-[node name="WitheredTreeLarge161" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=793662838 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge161" parent="DecorationLayer/GeneratedTrees" unique_id=793662838 instance=ExtResource("3_diabu")]
 position = Vector2(1177.7289, 837.55457)
 
-[node name="WitheredTreeLarge162" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1377854738 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge162" parent="DecorationLayer/GeneratedTrees" unique_id=1377854738 instance=ExtResource("3_diabu")]
 position = Vector2(1237.9258, 846.6972)
 
-[node name="WitheredTreeSmall74" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=480430195 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall74" parent="DecorationLayer/GeneratedTrees" unique_id=480430195 instance=ExtResource("2_pq5pq")]
 position = Vector2(1284.9476, 846.4184)
 
-[node name="WitheredTreeSmall75" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1119077185 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall75" parent="DecorationLayer/GeneratedTrees" unique_id=1119077185 instance=ExtResource("2_pq5pq")]
 position = Vector2(1334.1492, 845.2732)
 
-[node name="WitheredTreeLarge163" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1737977105 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge163" parent="DecorationLayer/GeneratedTrees" unique_id=1737977105 instance=ExtResource("3_diabu")]
 position = Vector2(1568.0142, 849.87933)
 
-[node name="WitheredTreeLarge164" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1915012787 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge164" parent="DecorationLayer/GeneratedTrees" unique_id=1915012787 instance=ExtResource("3_diabu")]
 position = Vector2(60.42639, 890.82666)
 
-[node name="WitheredTreeLarge165" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1214550318 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge165" parent="DecorationLayer/GeneratedTrees" unique_id=1214550318 instance=ExtResource("3_diabu")]
 position = Vector2(122.14109, 904.3481)
 
-[node name="WitheredTreeLarge166" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1321812713 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge166" parent="DecorationLayer/GeneratedTrees" unique_id=1321812713 instance=ExtResource("3_diabu")]
 position = Vector2(157.37296, 886.09326)
 
-[node name="WitheredTreeLarge167" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=701624560 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge167" parent="DecorationLayer/GeneratedTrees" unique_id=701624560 instance=ExtResource("3_diabu")]
 position = Vector2(220.14828, 895.18726)
 
-[node name="WitheredTreeLarge168" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1328737181 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge168" parent="DecorationLayer/GeneratedTrees" unique_id=1328737181 instance=ExtResource("3_diabu")]
 position = Vector2(274.98502, 893.2233)
 
-[node name="WitheredTreeLarge169" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=262343793 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge169" parent="DecorationLayer/GeneratedTrees" unique_id=262343793 instance=ExtResource("3_diabu")]
 position = Vector2(340.0565, 907.6083)
 
-[node name="WitheredTreeLarge170" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=567778983 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge170" parent="DecorationLayer/GeneratedTrees" unique_id=567778983 instance=ExtResource("3_diabu")]
 position = Vector2(380.06656, 884.5477)
 
-[node name="WitheredTreeLarge171" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2112494193 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge171" parent="DecorationLayer/GeneratedTrees" unique_id=2112494193 instance=ExtResource("3_diabu")]
 position = Vector2(439.81006, 897.90314)
 
-[node name="WitheredTreeLarge172" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=454970249 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge172" parent="DecorationLayer/GeneratedTrees" unique_id=454970249 instance=ExtResource("3_diabu")]
 position = Vector2(496.37375, 892.41797)
 
-[node name="WitheredTreeLarge173" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1428354904 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge173" parent="DecorationLayer/GeneratedTrees" unique_id=1428354904 instance=ExtResource("3_diabu")]
 position = Vector2(565.5602, 884.2348)
 
-[node name="WitheredTreeLarge174" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2080630599 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge174" parent="DecorationLayer/GeneratedTrees" unique_id=2080630599 instance=ExtResource("3_diabu")]
 position = Vector2(627.2162, 903.2374)
 
-[node name="WitheredTreeLarge175" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=242958459 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge175" parent="DecorationLayer/GeneratedTrees" unique_id=242958459 instance=ExtResource("3_diabu")]
 position = Vector2(682.7448, 894.26904)
 
-[node name="WitheredTreeSmall76" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=582261161 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall76" parent="DecorationLayer/GeneratedTrees" unique_id=582261161 instance=ExtResource("2_pq5pq")]
 position = Vector2(734.38306, 890.40607)
 
-[node name="WitheredTreeLarge176" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=600764942 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge176" parent="DecorationLayer/GeneratedTrees" unique_id=600764942 instance=ExtResource("3_diabu")]
 position = Vector2(786.077, 896.409)
 
-[node name="WitheredTreeSmall77" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2100763018 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall77" parent="DecorationLayer/GeneratedTrees" unique_id=2100763018 instance=ExtResource("2_pq5pq")]
 position = Vector2(839.2459, 905.927)
 
-[node name="WitheredTreeLarge177" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1207246141 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge177" parent="DecorationLayer/GeneratedTrees" unique_id=1207246141 instance=ExtResource("3_diabu")]
 position = Vector2(890.4927, 886.9598)
 
-[node name="WitheredTreeLarge178" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=313810897 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge178" parent="DecorationLayer/GeneratedTrees" unique_id=313810897 instance=ExtResource("3_diabu")]
 position = Vector2(949.9653, 894.99854)
 
-[node name="WitheredTreeLarge179" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=369560390 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge179" parent="DecorationLayer/GeneratedTrees" unique_id=369560390 instance=ExtResource("3_diabu")]
 position = Vector2(1009.99054, 896.129)
 
-[node name="WitheredTreeSmall78" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=979698632 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall78" parent="DecorationLayer/GeneratedTrees" unique_id=979698632 instance=ExtResource("2_pq5pq")]
 position = Vector2(1074.2191, 903.4452)
 
-[node name="WitheredTreeSmall79" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=674465743 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall79" parent="DecorationLayer/GeneratedTrees" unique_id=674465743 instance=ExtResource("2_pq5pq")]
 position = Vector2(1120.6042, 895.52954)
 
-[node name="WitheredTreeLarge180" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=882856651 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge180" parent="DecorationLayer/GeneratedTrees" unique_id=882856651 instance=ExtResource("3_diabu")]
 position = Vector2(1174.5144, 891.6031)
 
-[node name="WitheredTreeSmall80" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=746866678 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall80" parent="DecorationLayer/GeneratedTrees" unique_id=746866678 instance=ExtResource("2_pq5pq")]
 position = Vector2(1231.0109, 905.559)
 
-[node name="WitheredTreeLarge181" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1510816315 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge181" parent="DecorationLayer/GeneratedTrees" unique_id=1510816315 instance=ExtResource("3_diabu")]
 position = Vector2(1288.3237, 898.8008)
 
-[node name="WitheredTreeLarge182" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=242522606 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge182" parent="DecorationLayer/GeneratedTrees" unique_id=242522606 instance=ExtResource("3_diabu")]
 position = Vector2(1342.6785, 885.70087)
 
-[node name="WitheredTreeLarge183" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1259333547 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge183" parent="DecorationLayer/GeneratedTrees" unique_id=1259333547 instance=ExtResource("3_diabu")]
 position = Vector2(1573.2477, 903.97327)
 
-[node name="WitheredTreeLarge184" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1019433838 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge184" parent="DecorationLayer/GeneratedTrees" unique_id=1019433838 instance=ExtResource("3_diabu")]
 position = Vector2(1.4288654, 945.7298)
 
-[node name="WitheredTreeLarge185" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1625850418 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge185" parent="DecorationLayer/GeneratedTrees" unique_id=1625850418 instance=ExtResource("3_diabu")]
 position = Vector2(63.407017, 951.0064)
 
-[node name="WitheredTreeLarge186" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1229153668 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge186" parent="DecorationLayer/GeneratedTrees" unique_id=1229153668 instance=ExtResource("3_diabu")]
 position = Vector2(116.348206, 944.42865)
 
-[node name="WitheredTreeLarge187" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1082139483 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge187" parent="DecorationLayer/GeneratedTrees" unique_id=1082139483 instance=ExtResource("3_diabu")]
 position = Vector2(172.51343, 963.0506)
 
-[node name="WitheredTreeLarge188" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=419253011 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge188" parent="DecorationLayer/GeneratedTrees" unique_id=419253011 instance=ExtResource("3_diabu")]
 position = Vector2(235.56595, 959.88873)
 
-[node name="WitheredTreeLarge189" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=815642842 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge189" parent="DecorationLayer/GeneratedTrees" unique_id=815642842 instance=ExtResource("3_diabu")]
 position = Vector2(288.12216, 960.79987)
 
-[node name="WitheredTreeSmall81" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1427550419 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall81" parent="DecorationLayer/GeneratedTrees" unique_id=1427550419 instance=ExtResource("2_pq5pq")]
 position = Vector2(336.47653, 951.092)
 
-[node name="WitheredTreeLarge190" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=546678989 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge190" parent="DecorationLayer/GeneratedTrees" unique_id=546678989 instance=ExtResource("3_diabu")]
 position = Vector2(389.06927, 949.7028)
 
-[node name="WitheredTreeLarge191" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1440509866 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge191" parent="DecorationLayer/GeneratedTrees" unique_id=1440509866 instance=ExtResource("3_diabu")]
 position = Vector2(444.34363, 948.2754)
 
-[node name="WitheredTreeLarge192" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1069103093 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge192" parent="DecorationLayer/GeneratedTrees" unique_id=1069103093 instance=ExtResource("3_diabu")]
 position = Vector2(499.991, 940.94885)
 
-[node name="WitheredTreeSmall82" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=639564409 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall82" parent="DecorationLayer/GeneratedTrees" unique_id=639564409 instance=ExtResource("2_pq5pq")]
 position = Vector2(553.5189, 949.2734)
 
-[node name="WitheredTreeSmall83" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1358319556 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall83" parent="DecorationLayer/GeneratedTrees" unique_id=1358319556 instance=ExtResource("2_pq5pq")]
 position = Vector2(619.3227, 952.6979)
 
-[node name="WitheredTreeLarge193" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1647127731 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge193" parent="DecorationLayer/GeneratedTrees" unique_id=1647127731 instance=ExtResource("3_diabu")]
 position = Vector2(683.6326, 950.6644)
 
-[node name="WitheredTreeLarge194" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1636953496 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge194" parent="DecorationLayer/GeneratedTrees" unique_id=1636953496 instance=ExtResource("3_diabu")]
 position = Vector2(716.3961, 947.34827)
 
-[node name="WitheredTreeSmall84" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=869063297 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall84" parent="DecorationLayer/GeneratedTrees" unique_id=869063297 instance=ExtResource("2_pq5pq")]
 position = Vector2(789.8322, 948.22186)
 
-[node name="WitheredTreeLarge195" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1768870321 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge195" parent="DecorationLayer/GeneratedTrees" unique_id=1768870321 instance=ExtResource("3_diabu")]
 position = Vector2(829.8501, 947.66907)
 
-[node name="WitheredTreeLarge196" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1304152998 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge196" parent="DecorationLayer/GeneratedTrees" unique_id=1304152998 instance=ExtResource("3_diabu")]
 position = Vector2(893.0956, 953.6564)
 
-[node name="WitheredTreeLarge197" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=130793029 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge197" parent="DecorationLayer/GeneratedTrees" unique_id=130793029 instance=ExtResource("3_diabu")]
 position = Vector2(955.2037, 947.95966)
 
-[node name="WitheredTreeLarge198" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1717425436 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge198" parent="DecorationLayer/GeneratedTrees" unique_id=1717425436 instance=ExtResource("3_diabu")]
 position = Vector2(1002.89606, 955.22345)
 
-[node name="WitheredTreeLarge199" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=690722713 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge199" parent="DecorationLayer/GeneratedTrees" unique_id=690722713 instance=ExtResource("3_diabu")]
 position = Vector2(1061.42, 941.2667)
 
-[node name="WitheredTreeLarge200" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=743821611 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge200" parent="DecorationLayer/GeneratedTrees" unique_id=743821611 instance=ExtResource("3_diabu")]
 position = Vector2(1119.3342, 962.93616)
 
-[node name="WitheredTreeLarge201" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=131370898 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge201" parent="DecorationLayer/GeneratedTrees" unique_id=131370898 instance=ExtResource("3_diabu")]
 position = Vector2(1166.1776, 944.6562)
 
-[node name="WitheredTreeLarge202" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=333672562 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge202" parent="DecorationLayer/GeneratedTrees" unique_id=333672562 instance=ExtResource("3_diabu")]
 position = Vector2(1238.2136, 954.7679)
 
-[node name="WitheredTreeLarge203" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1885564604 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge203" parent="DecorationLayer/GeneratedTrees" unique_id=1885564604 instance=ExtResource("3_diabu")]
 position = Vector2(1289.4434, 955.1156)
 
-[node name="WitheredTreeLarge204" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=129647948 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge204" parent="DecorationLayer/GeneratedTrees" unique_id=129647948 instance=ExtResource("3_diabu")]
 position = Vector2(1341.3259, 948.52094)
 
-[node name="WitheredTreeSmall85" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1664794375 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall85" parent="DecorationLayer/GeneratedTrees" unique_id=1664794375 instance=ExtResource("2_pq5pq")]
 position = Vector2(1565.5664, 960.1438)
 
-[node name="WitheredTreeLarge205" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2111294135 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge205" parent="DecorationLayer/GeneratedTrees" unique_id=2111294135 instance=ExtResource("3_diabu")]
 position = Vector2(9.796591, 1006.0454)
 
-[node name="WitheredTreeSmall86" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=541348544 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall86" parent="DecorationLayer/GeneratedTrees" unique_id=541348544 instance=ExtResource("2_pq5pq")]
 position = Vector2(65.21837, 1008.77905)
 
-[node name="WitheredTreeLarge206" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=347111374 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge206" parent="DecorationLayer/GeneratedTrees" unique_id=347111374 instance=ExtResource("3_diabu")]
 position = Vector2(552.85504, 996.6274)
 
-[node name="WitheredTreeLarge207" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1533541467 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge207" parent="DecorationLayer/GeneratedTrees" unique_id=1533541467 instance=ExtResource("3_diabu")]
 position = Vector2(608.4543, 999.44275)
 
-[node name="WitheredTreeLarge208" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1918098576 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge208" parent="DecorationLayer/GeneratedTrees" unique_id=1918098576 instance=ExtResource("3_diabu")]
 position = Vector2(739.40845, 996.8661)
 
-[node name="WitheredTreeSmall87" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=481677208 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall87" parent="DecorationLayer/GeneratedTrees" unique_id=481677208 instance=ExtResource("2_pq5pq")]
 position = Vector2(773.2002, 999.34985)
 
-[node name="WitheredTreeSmall88" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=872739635 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall88" parent="DecorationLayer/GeneratedTrees" unique_id=872739635 instance=ExtResource("2_pq5pq")]
 position = Vector2(830.28076, 997.1526)
 
-[node name="WitheredTreeSmall89" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=57678292 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall89" parent="DecorationLayer/GeneratedTrees" unique_id=57678292 instance=ExtResource("2_pq5pq")]
 position = Vector2(902.21106, 999.5609)
 
-[node name="WitheredTreeLarge209" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1196079401 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge209" parent="DecorationLayer/GeneratedTrees" unique_id=1196079401 instance=ExtResource("3_diabu")]
 position = Vector2(1572.4274, 1019.50146)
 
-[node name="WitheredTreeLarge210" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2087171977 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge210" parent="DecorationLayer/GeneratedTrees" unique_id=2087171977 instance=ExtResource("3_diabu")]
 position = Vector2(56.4001, 1066.6719)
 
-[node name="WitheredTreeLarge211" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1762374880 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge211" parent="DecorationLayer/GeneratedTrees" unique_id=1762374880 instance=ExtResource("3_diabu")]
 position = Vector2(1522.5945, 1074.7119)
 
-[node name="WitheredTreeLarge212" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1710682398 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge212" parent="DecorationLayer/GeneratedTrees" unique_id=1710682398 instance=ExtResource("3_diabu")]
 position = Vector2(1561.7429, 1054.465)
 
-[node name="WitheredTreeLarge213" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1412115794 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge213" parent="DecorationLayer/GeneratedTrees" unique_id=1412115794 instance=ExtResource("3_diabu")]
 position = Vector2(9.621075, 1116.0607)
 
-[node name="WitheredTreeLarge214" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=577770437 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge214" parent="DecorationLayer/GeneratedTrees" unique_id=577770437 instance=ExtResource("3_diabu")]
 position = Vector2(54.41078, 1122.6161)
 
-[node name="WitheredTreeLarge215" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=176690519 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge215" parent="DecorationLayer/GeneratedTrees" unique_id=176690519 instance=ExtResource("3_diabu")]
 position = Vector2(1556.8821, 1111.2627)
 
-[node name="WitheredTreeSmall90" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1882528497 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall90" parent="DecorationLayer/GeneratedTrees" unique_id=1882528497 instance=ExtResource("2_pq5pq")]
 position = Vector2(51.449707, 1169.3596)
 
-[node name="WitheredTreeLarge216" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1884294609 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge216" parent="DecorationLayer/GeneratedTrees" unique_id=1884294609 instance=ExtResource("3_diabu")]
 position = Vector2(1569.0034, 1168.1597)
 
-[node name="WitheredTreeLarge217" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=145927609 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge217" parent="DecorationLayer/GeneratedTrees" unique_id=145927609 instance=ExtResource("3_diabu")]
 position = Vector2(3.9709854, 1221.9087)
 
-[node name="WitheredTreeSmall91" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=732727802 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall91" parent="DecorationLayer/GeneratedTrees" unique_id=732727802 instance=ExtResource("2_pq5pq")]
 position = Vector2(58.672085, 1223.6497)
 
-[node name="WitheredTreeSmall92" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=945787241 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall92" parent="DecorationLayer/GeneratedTrees" unique_id=945787241 instance=ExtResource("2_pq5pq")]
 position = Vector2(105.31641, 1232.3577)
 
-[node name="WitheredTreeLarge218" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=611755932 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge218" parent="DecorationLayer/GeneratedTrees" unique_id=611755932 instance=ExtResource("3_diabu")]
 position = Vector2(163.98471, 1223.9565)
 
-[node name="WitheredTreeLarge219" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=843011079 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge219" parent="DecorationLayer/GeneratedTrees" unique_id=843011079 instance=ExtResource("3_diabu")]
 position = Vector2(217.04393, 1220.4033)
 
-[node name="WitheredTreeSmall93" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1633925065 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall93" parent="DecorationLayer/GeneratedTrees" unique_id=1633925065 instance=ExtResource("2_pq5pq")]
 position = Vector2(270.56274, 1220.4421)
 
-[node name="WitheredTreeSmall94" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=936979722 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall94" parent="DecorationLayer/GeneratedTrees" unique_id=936979722 instance=ExtResource("2_pq5pq")]
 position = Vector2(335.86676, 1239.1312)
 
-[node name="WitheredTreeSmall95" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=547961917 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall95" parent="DecorationLayer/GeneratedTrees" unique_id=547961917 instance=ExtResource("2_pq5pq")]
 position = Vector2(383.89417, 1242.1912)
 
-[node name="WitheredTreeLarge220" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=405295797 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge220" parent="DecorationLayer/GeneratedTrees" unique_id=405295797 instance=ExtResource("3_diabu")]
 position = Vector2(457.78445, 1224.1536)
 
-[node name="WitheredTreeSmall96" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1002631117 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall96" parent="DecorationLayer/GeneratedTrees" unique_id=1002631117 instance=ExtResource("2_pq5pq")]
 position = Vector2(498.38046, 1221.3607)
 
-[node name="WitheredTreeLarge221" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=561472255 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge221" parent="DecorationLayer/GeneratedTrees" unique_id=561472255 instance=ExtResource("3_diabu")]
 position = Vector2(571.7031, 1228.7372)
 
-[node name="WitheredTreeSmall97" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1423349197 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall97" parent="DecorationLayer/GeneratedTrees" unique_id=1423349197 instance=ExtResource("2_pq5pq")]
 position = Vector2(618.6438, 1238.9719)
 
-[node name="WitheredTreeLarge222" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1989068811 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge222" parent="DecorationLayer/GeneratedTrees" unique_id=1989068811 instance=ExtResource("3_diabu")]
 position = Vector2(682.4589, 1236.7727)
 
-[node name="WitheredTreeLarge223" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=378376563 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge223" parent="DecorationLayer/GeneratedTrees" unique_id=378376563 instance=ExtResource("3_diabu")]
 position = Vector2(737.6847, 1230.847)
 
-[node name="WitheredTreeLarge224" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1622815776 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge224" parent="DecorationLayer/GeneratedTrees" unique_id=1622815776 instance=ExtResource("3_diabu")]
 position = Vector2(779.9888, 1222.753)
 
-[node name="WitheredTreeLarge225" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1457133888 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge225" parent="DecorationLayer/GeneratedTrees" unique_id=1457133888 instance=ExtResource("3_diabu")]
 position = Vector2(839.9423, 1235.2228)
 
-[node name="WitheredTreeLarge226" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2056120056 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge226" parent="DecorationLayer/GeneratedTrees" unique_id=2056120056 instance=ExtResource("3_diabu")]
 position = Vector2(900.81494, 1242.2751)
 
-[node name="WitheredTreeLarge227" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1705325185 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge227" parent="DecorationLayer/GeneratedTrees" unique_id=1705325185 instance=ExtResource("3_diabu")]
 position = Vector2(955.2797, 1222.6355)
 
-[node name="WitheredTreeSmall98" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1673540205 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall98" parent="DecorationLayer/GeneratedTrees" unique_id=1673540205 instance=ExtResource("2_pq5pq")]
 position = Vector2(1007.7433, 1222.1699)
 
-[node name="WitheredTreeSmall99" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1317806518 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall99" parent="DecorationLayer/GeneratedTrees" unique_id=1317806518 instance=ExtResource("2_pq5pq")]
 position = Vector2(1063.6556, 1235.2861)
 
-[node name="WitheredTreeLarge228" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1336573390 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge228" parent="DecorationLayer/GeneratedTrees" unique_id=1336573390 instance=ExtResource("3_diabu")]
 position = Vector2(1118.2542, 1227.7023)
 
-[node name="WitheredTreeLarge229" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1830909667 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge229" parent="DecorationLayer/GeneratedTrees" unique_id=1830909667 instance=ExtResource("3_diabu")]
 position = Vector2(1182.769, 1238.7406)
 
-[node name="WitheredTreeLarge230" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1501810276 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge230" parent="DecorationLayer/GeneratedTrees" unique_id=1501810276 instance=ExtResource("3_diabu")]
 position = Vector2(1220.1838, 1224.5887)
 
-[node name="WitheredTreeSmall100" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1601488887 instance=ExtResource("2_pq5pq")]
+[node name="WitheredTreeSmall100" parent="DecorationLayer/GeneratedTrees" unique_id=1601488887 instance=ExtResource("2_pq5pq")]
 position = Vector2(1289.8047, 1236.3154)
 
-[node name="WitheredTreeLarge231" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=721904640 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge231" parent="DecorationLayer/GeneratedTrees" unique_id=721904640 instance=ExtResource("3_diabu")]
 position = Vector2(1332.6407, 1230.4808)
 
-[node name="WitheredTreeLarge232" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1576095473 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge232" parent="DecorationLayer/GeneratedTrees" unique_id=1576095473 instance=ExtResource("3_diabu")]
 position = Vector2(1401.532, 1224.0493)
 
-[node name="WitheredTreeLarge233" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=1796360748 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge233" parent="DecorationLayer/GeneratedTrees" unique_id=1796360748 instance=ExtResource("3_diabu")]
 position = Vector2(1444.7878, 1225.125)
 
-[node name="WitheredTreeLarge234" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=633302774 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge234" parent="DecorationLayer/GeneratedTrees" unique_id=633302774 instance=ExtResource("3_diabu")]
 position = Vector2(1506.2861, 1226.726)
 
-[node name="WitheredTreeLarge235" type="Node2D" parent="DecorationLayer/GeneratedTrees" unique_id=2053679112 instance=ExtResource("3_diabu")]
+[node name="WitheredTreeLarge235" parent="DecorationLayer/GeneratedTrees" unique_id=2053679112 instance=ExtResource("3_diabu")]
 position = Vector2(1565.5319, 1235.0221)
 
-[node name="MobSpawns" type="Node2D" parent="." unique_id=62345622]
+[node name="Enemies" type="Node2D" parent="." unique_id=555001001]
 
-[node name="MobSpawn01" type="Marker2D" parent="MobSpawns" unique_id=2053440124]
+[node name="CorruptedKnight" parent="Enemies" unique_id=361880923 instance=ExtResource("5_knight")]
 position = Vector2(520, 1100)
 
-[node name="MobSpawn02" type="Marker2D" parent="MobSpawns" unique_id=1107026060]
+[node name="CursedArcher" parent="Enemies" unique_id=1856197611 instance=ExtResource("6_archer")]
 position = Vector2(900, 1100)
+projectile_scene = ExtResource("6_jxdoo")
+projectile_speed = 150.0
+projectile_damage = 10
+muzzle_offset = 30.0
 
-[node name="MobSpawn03" type="Marker2D" parent="MobSpawns" unique_id=178115598]
+[node name="ShadowWraith" parent="Enemies" unique_id=1911706534 instance=ExtResource("7_wraith")]
 position = Vector2(1250, 1100)
 
-[node name="MobSpawn04" type="Marker2D" parent="MobSpawns" unique_id=710888952]
-position = Vector2(1250, 660)
+[node name="Floor4Boss" parent="Enemies" unique_id=924522493 instance=ExtResource("9_boss4")]
+position = Vector2(954, 213)
+arena_bounds_local = Rect2(80, 140, 1440, 200)
 
-[node name="MobSpawn05" type="Marker2D" parent="MobSpawns" unique_id=1833105869]
-position = Vector2(900, 660)
+[node name="BossIntroTrigger" type="Area2D" parent="Enemies" unique_id=1645258324]
+position = Vector2(255, 208)
+script = ExtResource("10_trig")
 
-[node name="MobSpawn06" type="Marker2D" parent="MobSpawns" unique_id=548191165]
-position = Vector2(560, 660)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/BossIntroTrigger" unique_id=1501362458]
+position = Vector2(31, 0)
+shape = SubResource("CircleShape2D_intro")
 
-[node name="MobSpawn07" type="Marker2D" parent="MobSpawns" unique_id=1856126235]
-position = Vector2(300, 660)
+[node name="BossIntro" type="Node2D" parent="Enemies" unique_id=636250392]
+script = ExtResource("11_intro")
+speaker_name = "Krell"
+dialogue_lines = PackedStringArray("Sella", "Skitter-skitter-skitter... *thwip!*")
+boss_path = NodePath("../Floor4Boss")
+use_dialogue_style = true
 
-[node name="MobSpawn08" type="Marker2D" parent="MobSpawns" unique_id=1511182402]
-position = Vector2(400, 240)
+[node name="DialogueLayer" type="CanvasLayer" parent="Enemies/BossIntro" unique_id=340161626]
+layer = 10
 
-[node name="MobSpawn09" type="Marker2D" parent="MobSpawns" unique_id=2140918982]
-position = Vector2(800, 240)
+[node name="DialoguePanel" type="PanelContainer" parent="Enemies/BossIntro/DialogueLayer" unique_id=1140388528]
+visible = false
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.78
+anchor_right = 0.92
+anchor_bottom = 0.97
+mouse_filter = 2
 
-[node name="MobSpawn10" type="Marker2D" parent="MobSpawns" unique_id=1154267334]
-position = Vector2(1150, 240)
+[node name="DialogueText" type="Label" parent="Enemies/BossIntro/DialogueLayer/DialoguePanel" unique_id=394498381]
+layout_mode = 2
+text = "Krell
+Sella"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="Exit" type="Marker2D" parent="." unique_id=1768543292]
-position = Vector2(1440, 240)
+[node name="BossUI" type="CanvasLayer" parent="Enemies" unique_id=1790932172]
+layer = 5
+visible = false
+script = ExtResource("12_bossui")
+boss_name = "Krell"
+boss_path = NodePath("../Floor4Boss")
+
+[node name="BossBar" type="VBoxContainer" parent="Enemies/BossUI" unique_id=1483088407]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -72.0
+offset_right = 110.0
+offset_bottom = -16.0
+grow_horizontal = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="BossNameLabel" type="Label" parent="Enemies/BossUI/BossBar" unique_id=792770937]
+layout_mode = 2
+text = "Krell"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="Enemies/BossUI/BossBar" unique_id=1143294540]
+custom_minimum_size = Vector2(200, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hpbg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hpfill")
+max_value = 1400.0
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="Enemies/BossUI/BossBar" unique_id=1320679089]
+layout_mode = 2
+text = "1400 / 1400"
+horizontal_alignment = 1
+
+[node name="Memories" type="Node2D" parent="." unique_id=462981214]
+
+[node name="BossReward" type="Node" parent="." unique_id=2065396580]
+script = ExtResource("13_bossrw")
+boss_root_path = NodePath("../Enemies/Floor4Boss")
+boss_health_path = NodePath("../Enemies/Floor4Boss/HealthComponent")
+memory_parent_path = NodePath("../Memories")
+
+[node name="ReturnPortal" parent="." unique_id=303558295 instance=ExtResource("4_portal")]
+position = Vector2(1106, 219)
+target_floor_path = "res://scenes/world/floors/Floor1.tscn"
+
+[node name="Floor5Exit" parent="." unique_id=1483308833 instance=ExtResource("4_portal")]
+position = Vector2(1481, 218)
+target_floor_path = "res://scenes/world/floors/Floor5.tscn"
+required_flag = "sella_memory_returned"
+required_flag_message = "Return Sella's memory before venturing deeper."
+
+[node name="Floor5Discovery" type="Node2D" parent="." unique_id=1331457515]
+
+[node name="BossIntroTrigger" type="Area2D" parent="Floor5Discovery" unique_id=786874601]
+position = Vector2(1066, 218)
+script = ExtResource("10_trig")
+required_flag = "floor4_boss_defeated"
+blocked_flag = "floor5_discovery_seen"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor5Discovery/BossIntroTrigger" unique_id=1055185345]
+position = Vector2(69, 1)
+shape = SubResource("CircleShape2D_discovery")
+
+[node name="BossIntro" type="Node2D" parent="Floor5Discovery" unique_id=1041797942]
+script = ExtResource("11_intro")
+speaker_name = "Unknown"
+boss_path = NodePath("../../Floor5Exit")
+use_dialogue_style = true
+dialogue_lines = PackedStringArray("There seems to be something more beyond this place... Return the memory to Sella first, then come back.")
+completion_flag = "floor5_discovery_seen"
+
+[node name="DialogueLayer" type="CanvasLayer" parent="Floor5Discovery/BossIntro" unique_id=1131471424]
+layer = 10
+
+[node name="DialoguePanel" type="PanelContainer" parent="Floor5Discovery/BossIntro/DialogueLayer" unique_id=1607266997]
+visible = false
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.78
+anchor_right = 0.92
+anchor_bottom = 0.97
+mouse_filter = 2
+
+[node name="DialogueText" type="Label" parent="Floor5Discovery/BossIntro/DialogueLayer/DialoguePanel" unique_id=1806969649]
+layout_mode = 2
+text = "...
+There seems to be something more beyond this place... Return the memory to Sella first, then come back."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="MemorySpawn" type="Marker2D" parent="." unique_id=181258345]
 position = Vector2(160, 450)

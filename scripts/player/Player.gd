@@ -19,6 +19,9 @@ var is_dashing: bool = false
 var dash_timer: float = 0.0
 var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector2 = Vector2.DOWN
+var speed_multiplier: float = 1.0
+var _slow_timer: float = 0.0
+var _dash_lock_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -44,6 +47,13 @@ func _physics_process(_delta: float) -> void:
 	if dash_cooldown_timer > 0.0:
 		dash_cooldown_timer = max(dash_cooldown_timer - _delta, 0.0)
 
+	if _slow_timer > 0.0:
+		_slow_timer -= _delta
+		if _slow_timer <= 0.0:
+			speed_multiplier = 1.0
+	if _dash_lock_timer > 0.0:
+		_dash_lock_timer = max(_dash_lock_timer - _delta, 0.0)
+
 	if is_dashing:
 		dash_timer -= _delta
 		velocity = dash_direction * dash_speed
@@ -51,7 +61,7 @@ func _physics_process(_delta: float) -> void:
 			is_dashing = false
 			dash_cooldown_timer = dash_cooldown
 	else:
-		velocity = input_direction * move_speed
+		velocity = input_direction * move_speed * speed_multiplier
 
 	move_and_slide()
 
@@ -95,7 +105,7 @@ func perform_attack() -> void:
 
 
 func try_dash() -> void:
-	if is_dashing or dash_cooldown_timer > 0.0:
+	if is_dashing or dash_cooldown_timer > 0.0 or _dash_lock_timer > 0.0:
 		return
 
 	var input_direction := Input.get_vector(
@@ -108,6 +118,19 @@ func try_dash() -> void:
 	dash_direction = input_direction if input_direction != Vector2.ZERO else facing_direction
 	is_dashing = true
 	dash_timer = dash_duration
+
+
+func apply_slow(multiplier: float, duration: float) -> void:
+	if duration <= 0.0:
+		speed_multiplier = 1.0
+		_slow_timer = 0.0
+		return
+	_slow_timer = duration
+	speed_multiplier = multiplier
+
+
+func apply_dash_lockout(duration: float) -> void:
+	_dash_lock_timer = max(duration, 0.0)
 
 
 func try_heal() -> void:

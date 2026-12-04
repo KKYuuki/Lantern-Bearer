@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ck0jc5dgp5pfa" path="res://scripts/systems/HealthComponent.gd" id="1_hpe"]
+[ext_resource type="Script" path="res://scripts/enemies/Floor4BossMinion.gd" id="2_minion"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/floor4/Floor4BossFrames.tres" id="3_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_minion"]
+size = Vector2(20, 16)
+
+[node name="Floor4BossMinion" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 2
+script = ExtResource("2_minion")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 6)
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_minion")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("1_hpe")
+max_health = 50

@@ -6,6 +6,8 @@ const TARGET_FLOOR_PATH := "res://scenes/world/floors/Floor1.tscn"
 const TARGET_SPAWN_MARKER := "PlayerSpawn"
 const MEMORY_ID := "mira_memory"
 const PROGRESSION_FLAG := "floor3_boss_defeated"
+const HEART_FLAG := "floor3_boss_heart"
+const HEART_HP := 20
 
 @export var boss_root_path: NodePath
 @export var boss_health_path: NodePath
@@ -68,6 +70,25 @@ func _on_boss_died() -> void:
 
 	_spawn_memory(death_position)
 	_spawn_portal(_boss_spawn_position)
+	_grant_heart()
+
+
+func _grant_heart() -> void:
+	if GameManager.has_flag(HEART_FLAG):
+		return
+
+	var player := get_tree().get_first_node_in_group("player")
+	if player == null:
+		push_error("Floor3BossReward: player not found; heart not granted.")
+		return
+
+	var health := player.get_node_or_null("HealthComponent") as HealthComponent
+	if health == null:
+		push_error("Floor3BossReward: player HealthComponent not found; heart not granted.")
+		return
+
+	health.increase_max_health(HEART_HP)
+	GameManager.set_flag(HEART_FLAG)
 
 
 func _resolve_boss_root() -> Node2D:

@@ -4229,6 +4229,8 @@ sprite_vertical_offset = -16.0
 position = Vector2(977, 263)
 npc_name = "Sella Quill"
 memory_id = "merchant_memory"
+return_memory_id = "sella_quill_memory"
+return_flag = "sella_memory_returned"
 personality = "Sociable, observant, secretive."
 initial_dialogue = "Looking for something?
 

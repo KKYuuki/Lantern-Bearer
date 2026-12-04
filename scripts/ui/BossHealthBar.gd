@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @export var boss_name: String = "Floor 3 Boss"
+@export var boss_path: NodePath = "../Floor3Boss"
 
 @onready var name_label: Label = $BossBar/BossNameLabel
 @onready var health_bar: ProgressBar = $BossBar/HealthBar
@@ -18,9 +19,9 @@ func _ready() -> void:
 	else:
 		trigger.intro_requested.connect(_on_intro_requested)
 
-	var boss := get_node_or_null("../Floor3Boss")
+	var boss := get_node_or_null(boss_path)
 	if boss == null:
-		push_warning("BossHealthBar: Floor3Boss sibling not found.")
+		push_warning("BossHealthBar: boss sibling not found at path: %s" % boss_path)
 		return
 
 	_health = boss.get_node_or_null("HealthComponent") as HealthComponent

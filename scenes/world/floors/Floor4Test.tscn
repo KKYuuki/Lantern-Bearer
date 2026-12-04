@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bqrfwl5uw173j"]
+
+[ext_resource type="Script" uid="uid://c5hobpw7cxkiy" path="res://scripts/world/WorldManager.gd" id="1_worldmgr"]
+[ext_resource type="Script" uid="uid://b37g6xkj11ldd" path="res://scripts/world/Floor4Test.gd" id="2_test"]
+[ext_resource type="PackedScene" uid="uid://c537448ji3es" path="res://scenes/world/floors/Floor4.tscn" id="3_floor4"]
+[ext_resource type="PackedScene" uid="uid://ccx4ab7nm4eaj" path="res://scenes/player/Player.tscn" id="4_player"]
+[ext_resource type="PackedScene" uid="uid://ceq7f6ak4n31d" path="res://scenes/HUD.tscn" id="5_hud"]
+[ext_resource type="PackedScene" uid="uid://chm1r255uschq" path="res://scenes/DeathScreen.tscn" id="6_death"]
+
+[node name="Floor4Test" type="Node2D" unique_id=1385890857]
+y_sort_enabled = true
+script = ExtResource("2_test")
+
+[node name="World" type="Node2D" parent="." unique_id=1634396183]
+script = ExtResource("1_worldmgr")
+
+[node name="Floor4" parent="World" unique_id=249995772 instance=ExtResource("3_floor4")]
+
+[node name="Player" parent="." unique_id=1173475418 instance=ExtResource("4_player")]
+position = Vector2(160, 1100)
+
+[node name="Hud" parent="." unique_id=1653309774 instance=ExtResource("5_hud")]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1781099239]
+
+[node name="DeathScreen" parent="UILayer" unique_id=282333134 instance=ExtResource("6_death")]

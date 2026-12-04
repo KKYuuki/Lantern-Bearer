@@ -5,6 +5,8 @@ const PORTAL_SCENE_PATH := "res://scenes/interactables/FloorExit.tscn"
 const TARGET_FLOOR_PATH := "res://scenes/world/floors/Floor1.tscn"
 const KELLAN_MEMORY_ID := "kellan_memory"
 const FLOOR2_BOSS_FLAG := "floor2_boss_defeated"
+const HEART_FLAG := "floor2_boss_heart"
+const HEART_HP := 20
 const FIXED_PORTAL_POSITION := Vector2(918.0, 199.0)
 
 @export var boss_root_path: NodePath
@@ -64,6 +66,25 @@ func _on_boss_died() -> void:
 
 	_spawn_memory(death_position)
 	_spawn_portal(FIXED_PORTAL_POSITION)
+	_grant_heart()
+
+
+func _grant_heart() -> void:
+	if GameManager.has_flag(HEART_FLAG):
+		return
+
+	var player := get_tree().get_first_node_in_group("player")
+	if player == null:
+		push_error("BossReward: player not found; heart not granted.")
+		return
+
+	var health := player.get_node_or_null("HealthComponent") as HealthComponent
+	if health == null:
+		push_error("BossReward: player HealthComponent not found; heart not granted.")
+		return
+
+	health.increase_max_health(HEART_HP)
+	GameManager.set_flag(HEART_FLAG)
 
 
 func _resolve_boss_root() -> Node2D:

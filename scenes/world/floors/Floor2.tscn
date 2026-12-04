@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://cil570wi8x3ax" path="res://scenes/enemies/Enemy.tscn" id="3_enemy"]
 [ext_resource type="PackedScene" uid="uid://r2xh7womwbp6" path="res://scenes/enemies/Boss.tscn" id="4_boss"]
 [ext_resource type="Script" uid="uid://bh3idakgpglmt" path="res://scripts/world/BossReward.gd" id="5_bossreward"]
+[ext_resource type="Script" uid="uid://c3i6lr687eo6y" path="res://scripts/world/BossIntroTrigger.gd" id="6_introtrig"]
+[ext_resource type="Script" uid="uid://bwbaxhdx8xgb3" path="res://scripts/world/BossIntro.gd" id="7_introctl"]
+[ext_resource type="Script" uid="uid://3v7qfenm1jgk" path="res://scripts/ui/BossHealthBar.gd" id="8_bossui"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3t31t"]
 texture = ExtResource("1_dyac6")
@@ -380,6 +383,23 @@ size = Vector2(32, 386)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqtmpl"]
 size = Vector2(32, 32)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_intro"]
+radius = 520.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpbg"]
+bg_color = Color(0.1, 0.08, 0.1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpfill"]
+bg_color = Color(0.72, 0.1, 0.12, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [node name="Floor2" type="Node2D" unique_id=1746411767]
 
 [node name="GroundLayer" type="TileMapLayer" parent="." unique_id=17193021]
@@ -416,6 +436,78 @@ position = Vector2(250, 249)
 [node name="Boss" parent="Enemies" unique_id=880000011 instance=ExtResource("4_boss")]
 position = Vector2(918, 199)
 max_health = 250
+
+[node name="BossIntroTrigger" type="Area2D" parent="Enemies"]
+position = Vector2(466, 110)
+script = ExtResource("6_introtrig")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/BossIntroTrigger"]
+shape = SubResource("CircleShape2D_intro")
+
+[node name="BossIntro" type="Node2D" parent="Enemies"]
+script = ExtResource("7_introctl")
+boss_path = NodePath("../Boss")
+use_dialogue_style = true
+speaker_name = "Big Skeleton"
+dialogue_lines = PackedStringArray("*KRRR-KLACK... RATTLE-RATTLE!*")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="Enemies/BossIntro"]
+layer = 10
+
+[node name="DialoguePanel" type="PanelContainer" parent="Enemies/BossIntro/DialogueLayer"]
+visible = false
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.78
+anchor_right = 0.92
+anchor_bottom = 0.97
+mouse_filter = 2
+
+[node name="DialogueText" type="Label" parent="Enemies/BossIntro/DialogueLayer/DialoguePanel"]
+layout_mode = 2
+text = "Big Skeleton"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BossUI" type="CanvasLayer" parent="Enemies"]
+layer = 5
+visible = false
+script = ExtResource("8_bossui")
+boss_path = NodePath("../Boss")
+boss_name = "Big Skeleton"
+
+[node name="BossBar" type="VBoxContainer" parent="Enemies/BossUI"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -72.0
+offset_right = 110.0
+offset_bottom = -16.0
+grow_horizontal = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="BossNameLabel" type="Label" parent="Enemies/BossUI/BossBar"]
+layout_mode = 2
+text = "Big Skeleton"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="Enemies/BossUI/BossBar"]
+custom_minimum_size = Vector2(200, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hpbg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hpfill")
+max_value = 250.0
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="Enemies/BossUI/BossBar"]
+layout_mode = 2
+text = "250 / 250"
+horizontal_alignment = 1
 
 [node name="Memories" type="Node2D" parent="." unique_id=1932523415]
 

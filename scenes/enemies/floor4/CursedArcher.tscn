@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://cil570wi8x3ax" path="res://scenes/enemies/Enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemies/RangedEnemy.gd" id="2_ranged"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/floor4/CursedArcherFrames.tres" id="3_frames"]
+
+[node name="CursedArcher" instance=ExtResource("1_base")]
+script = ExtResource("2_ranged")
+preferred_range = 180.0
+detection_range = 300.0
+arena_bounds = Rect2(0, 0, 1664, 1312)
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+autoplay = "idle"

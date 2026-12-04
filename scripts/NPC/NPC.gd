@@ -7,6 +7,8 @@ extends Interactable
 @export_multiline var restored_dialogue: String = ""
 @export var upgrade_memory_id: String = ""
 @export_multiline var upgrade_dialogue: String = ""
+@export var return_memory_id: String = ""
+@export var return_flag: String = ""
 @export var sprite_frames: SpriteFrames
 @export var sprite_vertical_offset: float = -8.0
 ## Typewriter speed in characters per second.
@@ -146,6 +148,10 @@ func _get_dialogue_source() -> String:
 
 func interact(player: Node) -> void:
 	_player = player
+
+	if return_memory_id != "" and return_flag != "" \
+			and GameManager.has_memory(return_memory_id):
+		GameManager.set_flag(return_flag)
 
 	for npc in get_tree().get_nodes_in_group("village_npcs"):
 		if npc != self:

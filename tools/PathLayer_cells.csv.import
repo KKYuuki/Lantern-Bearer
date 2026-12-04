@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://3u7uoccqv52q"
+
+[deps]
+
+files=["res://tools/PathLayer_cells.15.translation", "res://tools/PathLayer_cells.0.translation", "res://tools/PathLayer_cells.8.translation", "res://tools/PathLayer_cells.6.translation", "res://tools/PathLayer_cells.0.translation"]
+
+source_file="res://tools/PathLayer_cells.csv"
+dest_files=["res://tools/PathLayer_cells.15.translation", "res://tools/PathLayer_cells.0.translation", "res://tools/PathLayer_cells.8.translation", "res://tools/PathLayer_cells.6.translation", "res://tools/PathLayer_cells.0.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cw3ao2aqqengm"
+
+[deps]
+
+files=["res://tools/GroundLayer_cells.17.translation", "res://tools/GroundLayer_cells.0.translation", "res://tools/GroundLayer_cells.8.translation", "res://tools/GroundLayer_cells.7.translation", "res://tools/GroundLayer_cells.0.translation"]
+
+source_file="res://tools/GroundLayer_cells.csv"
+dest_files=["res://tools/GroundLayer_cells.17.translation", "res://tools/GroundLayer_cells.0.translation", "res://tools/GroundLayer_cells.8.translation", "res://tools/GroundLayer_cells.7.translation", "res://tools/GroundLayer_cells.0.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

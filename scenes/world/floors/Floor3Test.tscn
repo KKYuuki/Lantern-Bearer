@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://cbae8mh6i4a4y"]
+
+[ext_resource type="Script" uid="uid://bpn7gihloadhc" path="res://scripts/world/Floor3Test.gd" id="1_test"]
+[ext_resource type="Texture2D" uid="uid://b8ntssfe6l76v" path="res://cathedral_ruin_tiles[16x16]/cathedral_ruin_tiles.png" id="2_tiles"]
+[ext_resource type="PackedScene" uid="uid://ccx4ab7nm4eaj" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://2g0jmb8hpx8c" path="res://scenes/enemies/floor4/CorruptedKnight.tscn" id="4_knight"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/floor4/CursedArcher.tscn" id="5_archer"]
+[ext_resource type="PackedScene" uid="uid://ceq7f6ak4n31d" path="res://scenes/HUD.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/EnemyProjectile.tscn" id="6_ufkti"]
+[ext_resource type="PackedScene" uid="uid://chm1r255uschq" path="res://scenes/DeathScreen.tscn" id="7_death"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor"]
+texture = ExtResource("2_tiles")
+4:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+4:4/0 = 0
+4:5/0 = 0
+4:6/0 = 0
+4:7/0 = 0
+4:8/0 = 0
+4:9/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_floor"]
+sources/0 = SubResource("TileSetAtlasSource_floor")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
+size = Vector2(32, 1264)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(1664, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
+size = Vector2(1664, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
+size = Vector2(32, 1264)
+
+[node name="Floor3Test" type="Node2D" unique_id=531176979]
+y_sort_enabled = true
+script = ExtResource("1_test")
+
+[node name="Arena" type="Node2D" parent="." unique_id=1036383820]
+
+[node name="GroundLayer" type="TileMapLayer" parent="Arena" unique_id=625079955]
+tile_set = SubResource("TileSet_floor")
+
+[node name="MeleeZone" type="Polygon2D" parent="Arena" unique_id=694143043]
+color = Color(0.9, 0.35, 0.2, 0.1)
+polygon = PackedVector2Array(40, -570, 790, -570, 790, 570, 40, 570)
+
+[node name="RangedZone" type="Polygon2D" parent="Arena" unique_id=838720375]
+color = Color(0.3, 0.55, 0.95, 0.1)
+polygon = PackedVector2Array(-790, -570, -40, -570, -40, 570, -790, 570)
+
+[node name="WallRight" type="Polygon2D" parent="Arena" unique_id=700677923]
+color = Color(0.16, 0.13, 0.22, 1)
+polygon = PackedVector2Array(800, -632, 832, -632, 832, 632, 800, 632)
+
+[node name="WallLeft" type="Polygon2D" parent="Arena" unique_id=1267708846]
+color = Color(0.16, 0.13, 0.22, 1)
+polygon = PackedVector2Array(-800, -632, -832, -632, -832, 632, -800, 632)
+
+[node name="WallTop" type="Polygon2D" parent="Arena" unique_id=743564318]
+color = Color(0.16, 0.13, 0.22, 1)
+polygon = PackedVector2Array(-832, -632, -832, -600, 832, -600, 832, -632)
+
+[node name="WallBottom" type="Polygon2D" parent="Arena" unique_id=324969821]
+color = Color(0.16, 0.13, 0.22, 1)
+polygon = PackedVector2Array(-832, 600, -832, 632, 832, 632, 832, 600)
+
+[node name="MapBoundaries" type="Node2D" parent="Arena" unique_id=506710009]
+
+[node name="RightBoundary" type="StaticBody2D" parent="Arena/MapBoundaries" unique_id=128675548]
+position = Vector2(816, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/MapBoundaries/RightBoundary" unique_id=1793654898]
+shape = SubResource("RectangleShape2D_right")
+
+[node name="TopBoundary" type="StaticBody2D" parent="Arena/MapBoundaries" unique_id=1115818462]
+position = Vector2(0, -616)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/MapBoundaries/TopBoundary" unique_id=488089174]
+shape = SubResource("RectangleShape2D_top")
+
+[node name="BottomBoundary" type="StaticBody2D" parent="Arena/MapBoundaries" unique_id=995247165]
+position = Vector2(0, 616)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/MapBoundaries/BottomBoundary" unique_id=2116825711]
+shape = SubResource("RectangleShape2D_bottom")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="Arena/MapBoundaries" unique_id=1081994486]
+position = Vector2(-816, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena/MapBoundaries/LeftBoundary" unique_id=2004507585]
+shape = SubResource("RectangleShape2D_left")
+
+[node name="Player" parent="." unique_id=277709897 instance=ExtResource("3_player")]
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1600680004]
+
+[node name="CorruptedKnight" parent="Enemies" unique_id=1052165581 instance=ExtResource("4_knight")]
+position = Vector2(600, 0)
+
+[node name="CursedArcher" parent="Enemies" unique_id=996113859 instance=ExtResource("5_archer")]
+position = Vector2(-600, 0)
+projectile_scene = ExtResource("6_ufkti")
+projectile_speed = 150.0
+projectile_damage = 10
+muzzle_offset = 30.0
+arena_bounds = Rect2(-800, -600, 1600, 1200)
+
+[node name="Hud" parent="." unique_id=1360022032 instance=ExtResource("6_hud")]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=996968897]
+
+[node name="DeathScreen" parent="UILayer" unique_id=878606831 instance=ExtResource("7_death")]

@@ -31,6 +31,18 @@ func heal(amount: int) -> void:
 	health_changed.emit(current_health, max_health)
 
 
+func increase_max_health(amount: int, restore_new_health: bool = true) -> void:
+	if amount <= 0:
+		return
+
+	max_health += amount
+	if restore_new_health:
+		current_health = mini(current_health + amount, max_health)
+	else:
+		current_health = mini(current_health, max_health)
+	health_changed.emit(current_health, max_health)
+
+
 func reset_health() -> void:
 	current_health = max_health
 	health_changed.emit(current_health, max_health)
