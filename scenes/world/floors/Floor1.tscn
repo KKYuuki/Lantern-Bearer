@@ -2705,8 +2705,6 @@ sprite_frames = ExtResource("11_0ume5")
 [node name="Ghost" parent="Village/NPCs" unique_id=475029460 instance=ExtResource("10_xgr3o")]
 position = Vector2(505, 1112)
 script = ExtResource("18_wisp")
-handoff_target_path = NodePath("../Ghost3")
-detection_radius = 250.0
 appearance = "forest"
 override_dialogue = ""
 dialogue_stage_1 = "Oh! You can see me?
@@ -3052,12 +3050,8 @@ I don't want to disappear completely."
 sprite_frames = ExtResource("19_wispframes")
 
 [node name="Ghost2" parent="Village/NPCs" unique_id=624159071 instance=ExtResource("10_xgr3o")]
-visible = false
-position = Vector2(842, 50)
-monitoring = false
+position = Vector2(802, 96)
 script = ExtResource("18_wisp")
-handoff_target_path = NodePath("")
-detection_radius = 250.0
 appearance = "village"
 override_dialogue = ""
 dialogue_stage_1 = "Oh! You can see me?
@@ -3405,12 +3399,8 @@ I hope they can."
 sprite_frames = ExtResource("19_wispframes")
 
 [node name="Ghost3" parent="Village/NPCs" unique_id=459426571 instance=ExtResource("10_xgr3o")]
-visible = false
 position = Vector2(1095, 1194)
-monitoring = false
 script = ExtResource("18_wisp")
-handoff_target_path = NodePath("../Ghost4")
-detection_radius = 250.0
 appearance = "forest"
 override_dialogue = "You made it this far.
 
@@ -3755,12 +3745,8 @@ personality = "Wise, reflective, confused about his own past."
 sprite_frames = ExtResource("19_wispframes")
 
 [node name="Ghost4" parent="Village/NPCs" unique_id=1206586099 instance=ExtResource("10_xgr3o")]
-visible = false
 position = Vector2(1266, 582)
-monitoring = false
 script = ExtResource("18_wisp")
-handoff_target_path = NodePath("../Ghost2")
-detection_radius = 250.0
 appearance = "forest"
 override_dialogue = "Wait...
 
@@ -4418,11 +4404,10 @@ required_flag_message = "The path ahead remains sealed. The guardian of the tomb
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor3Exit" unique_id=217081194]
 shape = SubResource("CircleShape2D_floorexit")
 
-[node name="Floor4Exit" type="Area2D" parent="."]
+[node name="Floor4Exit" type="Area2D" parent="." unique_id=64214802]
 position = Vector2(843, 18)
 script = ExtResource("20_floorexit")
 target_floor_path = "res://scenes/world/floors/Floor4.tscn"
-target_spawn_marker = "PlayerSpawn"
 required_flag = "floor3_boss_defeated"
 required_flag_message = "The path ahead remains sealed. The guardian of the third floor must first be defeated."
 

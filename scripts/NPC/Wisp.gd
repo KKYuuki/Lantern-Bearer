@@ -1,13 +1,7 @@
 extends "res://scripts/NPC/NPC.gd"
 
-@export var handoff_target_path: NodePath = NodePath("")
-@export var detection_radius: float = 250.0
 @export_enum("forest", "village") var appearance: String = "forest"
 @export_multiline var override_dialogue: String = ""
-
-var _handoff_target: Node = null
-var _handed_off: bool = false
-var _blocker_shape: CollisionShape2D = null
 
 @export_multiline var dialogue_stage_1: String = "Oh! You can see me?
 
@@ -344,38 +338,6 @@ I think we're closer than you realize."
 
 func _ready() -> void:
 	super._ready()
-	_blocker_shape = get_node_or_null("Blocker/CollisionShape2D") as CollisionShape2D
-	if _blocker_shape != null:
-		_blocker_shape.disabled = not visible
-	if handoff_target_path != NodePath(""):
-		_handoff_target = get_node_or_null(handoff_target_path)
-		if _handoff_target == null:
-			push_error("%s: handoff target not found at %s" % [npc_name, handoff_target_path])
-	set_process(_handoff_target != null)
-
-
-func _process(_delta: float) -> void:
-	if _handed_off:
-		return
-	var player := get_tree().get_first_node_in_group("player")
-	if player == null:
-		return
-	if global_position.distance_to(player.global_position) > detection_radius:
-		_perform_handoff()
-
-
-func _perform_handoff() -> void:
-	_handed_off = true
-	set_process(false)
-	monitoring = false
-	visible = false
-	if _blocker_shape != null:
-		_blocker_shape.disabled = true
-	_handoff_target.monitoring = true
-	_handoff_target.visible = true
-	var target_blocker := _handoff_target.get_node_or_null("Blocker/CollisionShape2D") as CollisionShape2D
-	if target_blocker != null:
-		target_blocker.disabled = false
 
 
 func _get_dialogue_source() -> String:
