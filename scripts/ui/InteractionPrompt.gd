@@ -8,6 +8,9 @@ func _ready() -> void:
 
 
 func show_prompt(target: Interactable) -> void:
+	if target.has_node("InteractPrompt"):
+		hide()
+		return
 	text = "E - " + target.interaction_name
 	show()
 
