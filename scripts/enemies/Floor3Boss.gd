@@ -16,10 +16,10 @@ enum Attack {
 @export var stop_distance: float = 90.0
 @export var arena_bounds_local: Rect2 = Rect2(0, 0, 1600, 1280)
 
-@export var attack_cooldown_min: float = 0.9
-@export var attack_cooldown_max: float = 1.8
-@export var telegraph_time: float = 0.9
-@export var recovery_time: float = 1.2
+@export var attack_cooldown_min: float = 3.0
+@export var attack_cooldown_max: float = 4.0
+@export var telegraph_time: float = 1.1
+@export var recovery_time: float = 1.8
 
 @export var projectile_speed: float = 150.0
 @export var projectile_damage: int = 10
@@ -36,7 +36,7 @@ enum Attack {
 @export var rain_radius: float = 150.0
 @export var rain_fall_speed: float = 320.0
 @export var rain_spawn_height: float = 460.0
-@export var rain_marker_time: float = 0.9
+@export var rain_marker_time: float = 1.1
 
 @export var pulse_count: int = 16
 @export var pulse_gap_slots: int = 1
@@ -48,6 +48,7 @@ enum Attack {
 @onready var attack_body: StaticBody2D = $AttackBody
 
 var player: Node2D
+var combat_enabled: bool = false
 var _dead: bool = false
 var _attack_timer: float = 1.0
 var _attack_running: bool = false
@@ -81,7 +82,7 @@ func _physics_process(delta: float) -> void:
 		_play_anim(&"attacking")
 		return
 
-	if player != null:
+	if player != null and combat_enabled:
 		var to_player := player.global_position - global_position
 		sprite.flip_h = to_player.x < 0.0
 		var dist := to_player.length()
@@ -106,10 +107,14 @@ func _physics_process(delta: float) -> void:
 	else:
 		_play_anim(&"idle")
 
-	if (_attack_timer <= 0.0 and not _attack_running
+	if (_attack_timer <= 0.0 and not _attack_running and combat_enabled
 			and player != null
 			and global_position.distance_to(player.global_position) <= detection_range):
 		_run_attack_cycle()
+
+
+func start_combat() -> void:
+	combat_enabled = true
 
 
 func take_damage(amount: int) -> void:

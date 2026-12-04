@@ -33,7 +33,7 @@ size = Vector2(1664, 32)
 size = Vector2(32, 1312)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_floorexit"]
-radius = 12.0
+radius = 55.081757
 
 [node name="Floor1" type="Node2D" unique_id=1931436789]
 
@@ -378,7 +378,7 @@ position = Vector2(721, -27)
 position = Vector2(662, -52)
 
 [node name="TreeLarge170" parent="DecorationLayer/Trees" unique_id=984793894 instance=ExtResource("4_sc4oc")]
-position = Vector2(804, -26)
+position = Vector2(784, -38)
 
 [node name="TreeLarge230" parent="DecorationLayer/Trees" unique_id=445316135 instance=ExtResource("4_sc4oc")]
 position = Vector2(932, -30)
@@ -396,7 +396,7 @@ position = Vector2(1155, -16)
 position = Vector2(1220, 9)
 
 [node name="TreeLarge229" parent="DecorationLayer/Trees" unique_id=485891752 instance=ExtResource("4_sc4oc")]
-position = Vector2(860, -7)
+position = Vector2(758, -88)
 
 [node name="TreeLarge29" parent="DecorationLayer/Trees" unique_id=1301902594 instance=ExtResource("4_sc4oc")]
 position = Vector2(780, 38)
@@ -498,7 +498,7 @@ position = Vector2(1157, 441)
 position = Vector2(1077, 357)
 
 [node name="TreeLarge128" parent="DecorationLayer/Trees" unique_id=267299504 instance=ExtResource("4_sc4oc")]
-position = Vector2(483, 356)
+position = Vector2(459, 388)
 
 [node name="TreeLarge140" parent="DecorationLayer/Trees" unique_id=142763046 instance=ExtResource("4_sc4oc")]
 position = Vector2(691, 380)
@@ -1283,6 +1283,447 @@ position = Vector2(1361, 52)
 [node name="TreeLarge257" parent="DecorationLayer/Trees" unique_id=374531846 instance=ExtResource("4_sc4oc")]
 position = Vector2(1419, 6)
 
+[node name="TreeSmall87" parent="DecorationLayer/Trees" unique_id=1060786354 instance=ExtResource("5_uys84")]
+position = Vector2(985, -163)
+
+[node name="TreeSmall88" parent="DecorationLayer/Trees" unique_id=1291527112 instance=ExtResource("5_uys84")]
+position = Vector2(945, -271)
+
+[node name="TreeSmall89" parent="DecorationLayer/Trees" unique_id=2128127712 instance=ExtResource("5_uys84")]
+position = Vector2(956, -102)
+
+[node name="TreeLarge363" parent="DecorationLayer/Trees" unique_id=2044058200 instance=ExtResource("4_sc4oc")]
+position = Vector2(1081, -280)
+
+[node name="TreeLarge42" parent="DecorationLayer/Trees" unique_id=1630127056 instance=ExtResource("4_sc4oc")]
+position = Vector2(941, -221)
+
+[node name="TreeLarge364" parent="DecorationLayer/Trees" unique_id=239939582 instance=ExtResource("4_sc4oc")]
+position = Vector2(1011, -247)
+
+[node name="TreeLarge365" parent="DecorationLayer/Trees" unique_id=635249105 instance=ExtResource("4_sc4oc")]
+position = Vector2(1081, -219)
+
+[node name="TreeLarge366" parent="DecorationLayer/Trees" unique_id=1933522756 instance=ExtResource("4_sc4oc")]
+position = Vector2(1151, -245)
+
+[node name="TreeLarge367" parent="DecorationLayer/Trees" unique_id=1284743869 instance=ExtResource("4_sc4oc")]
+position = Vector2(1169, -179)
+
+[node name="TreeLarge368" parent="DecorationLayer/Trees" unique_id=1097820557 instance=ExtResource("4_sc4oc")]
+position = Vector2(1229, -155)
+
+[node name="TreeLarge369" parent="DecorationLayer/Trees" unique_id=1507458461 instance=ExtResource("4_sc4oc")]
+position = Vector2(1171, -89)
+
+[node name="TreeLarge370" parent="DecorationLayer/Trees" unique_id=832760419 instance=ExtResource("4_sc4oc")]
+position = Vector2(1254, -100)
+
+[node name="TreeLarge371" parent="DecorationLayer/Trees" unique_id=53561454 instance=ExtResource("4_sc4oc")]
+position = Vector2(1312, -70)
+
+[node name="TreeLarge372" parent="DecorationLayer/Trees" unique_id=421142095 instance=ExtResource("4_sc4oc")]
+position = Vector2(1377, -100)
+
+[node name="TreeLarge373" parent="DecorationLayer/Trees" unique_id=1619884581 instance=ExtResource("4_sc4oc")]
+position = Vector2(1309, -140)
+
+[node name="TreeLarge374" parent="DecorationLayer/Trees" unique_id=1661217276 instance=ExtResource("4_sc4oc")]
+position = Vector2(1368, -169)
+
+[node name="TreeLarge375" parent="DecorationLayer/Trees" unique_id=2056221576 instance=ExtResource("4_sc4oc")]
+position = Vector2(1415, -220)
+
+[node name="TreeLarge376" parent="DecorationLayer/Trees" unique_id=1945131959 instance=ExtResource("4_sc4oc")]
+position = Vector2(1337, -230)
+
+[node name="TreeLarge377" parent="DecorationLayer/Trees" unique_id=1430703687 instance=ExtResource("4_sc4oc")]
+position = Vector2(1284, -204)
+
+[node name="TreeLarge378" parent="DecorationLayer/Trees" unique_id=882185118 instance=ExtResource("4_sc4oc")]
+position = Vector2(1222, -237)
+
+[node name="TreeLarge379" parent="DecorationLayer/Trees" unique_id=339919254 instance=ExtResource("4_sc4oc")]
+position = Vector2(1280, -283)
+
+[node name="TreeSmall90" parent="DecorationLayer/Trees" unique_id=1511549914 instance=ExtResource("5_uys84")]
+position = Vector2(1522, -147)
+
+[node name="TreeSmall91" parent="DecorationLayer/Trees" unique_id=55216882 instance=ExtResource("5_uys84")]
+position = Vector2(1482, -255)
+
+[node name="TreeSmall92" parent="DecorationLayer/Trees" unique_id=284330216 instance=ExtResource("5_uys84")]
+position = Vector2(1493, -86)
+
+[node name="TreeLarge380" parent="DecorationLayer/Trees" unique_id=1160650707 instance=ExtResource("4_sc4oc")]
+position = Vector2(1618, -264)
+
+[node name="TreeLarge381" parent="DecorationLayer/Trees" unique_id=526630640 instance=ExtResource("4_sc4oc")]
+position = Vector2(1478, -205)
+
+[node name="TreeLarge382" parent="DecorationLayer/Trees" unique_id=417455444 instance=ExtResource("4_sc4oc")]
+position = Vector2(1548, -231)
+
+[node name="TreeLarge383" parent="DecorationLayer/Trees" unique_id=530646070 instance=ExtResource("4_sc4oc")]
+position = Vector2(1618, -203)
+
+[node name="TreeLarge384" parent="DecorationLayer/Trees" unique_id=1412470152 instance=ExtResource("4_sc4oc")]
+position = Vector2(1688, -229)
+
+[node name="TreeLarge385" parent="DecorationLayer/Trees" unique_id=1915523161 instance=ExtResource("4_sc4oc")]
+position = Vector2(1706, -163)
+
+[node name="TreeLarge386" parent="DecorationLayer/Trees" unique_id=284900864 instance=ExtResource("4_sc4oc")]
+position = Vector2(1766, -139)
+
+[node name="TreeLarge387" parent="DecorationLayer/Trees" unique_id=1784348117 instance=ExtResource("4_sc4oc")]
+position = Vector2(1708, -73)
+
+[node name="TreeLarge388" parent="DecorationLayer/Trees" unique_id=310006916 instance=ExtResource("4_sc4oc")]
+position = Vector2(1791, -84)
+
+[node name="TreeLarge389" parent="DecorationLayer/Trees" unique_id=674003456 instance=ExtResource("4_sc4oc")]
+position = Vector2(1849, -54)
+
+[node name="TreeLarge390" parent="DecorationLayer/Trees" unique_id=609842416 instance=ExtResource("4_sc4oc")]
+position = Vector2(1914, -84)
+
+[node name="TreeLarge391" parent="DecorationLayer/Trees" unique_id=1745230767 instance=ExtResource("4_sc4oc")]
+position = Vector2(1846, -124)
+
+[node name="TreeLarge392" parent="DecorationLayer/Trees" unique_id=1088409361 instance=ExtResource("4_sc4oc")]
+position = Vector2(1905, -153)
+
+[node name="TreeLarge393" parent="DecorationLayer/Trees" unique_id=2074381318 instance=ExtResource("4_sc4oc")]
+position = Vector2(1952, -204)
+
+[node name="TreeLarge394" parent="DecorationLayer/Trees" unique_id=1677456802 instance=ExtResource("4_sc4oc")]
+position = Vector2(1874, -214)
+
+[node name="TreeLarge395" parent="DecorationLayer/Trees" unique_id=553333709 instance=ExtResource("4_sc4oc")]
+position = Vector2(1821, -188)
+
+[node name="TreeLarge396" parent="DecorationLayer/Trees" unique_id=585753998 instance=ExtResource("4_sc4oc")]
+position = Vector2(1759, -221)
+
+[node name="TreeLarge397" parent="DecorationLayer/Trees" unique_id=2054197721 instance=ExtResource("4_sc4oc")]
+position = Vector2(1817, -267)
+
+[node name="TreeSmall93" parent="DecorationLayer/Trees" unique_id=822924025 instance=ExtResource("5_uys84")]
+position = Vector2(1710, 114)
+
+[node name="TreeSmall94" parent="DecorationLayer/Trees" unique_id=109890158 instance=ExtResource("5_uys84")]
+position = Vector2(1670, 6)
+
+[node name="TreeSmall95" parent="DecorationLayer/Trees" unique_id=1673346095 instance=ExtResource("5_uys84")]
+position = Vector2(1681, 175)
+
+[node name="TreeLarge398" parent="DecorationLayer/Trees" unique_id=52047395 instance=ExtResource("4_sc4oc")]
+position = Vector2(1806, -3)
+
+[node name="TreeLarge399" parent="DecorationLayer/Trees" unique_id=22629876 instance=ExtResource("4_sc4oc")]
+position = Vector2(1666, 56)
+
+[node name="TreeLarge400" parent="DecorationLayer/Trees" unique_id=801002617 instance=ExtResource("4_sc4oc")]
+position = Vector2(1736, 30)
+
+[node name="TreeLarge401" parent="DecorationLayer/Trees" unique_id=322878969 instance=ExtResource("4_sc4oc")]
+position = Vector2(1806, 58)
+
+[node name="TreeLarge402" parent="DecorationLayer/Trees" unique_id=1966597300 instance=ExtResource("4_sc4oc")]
+position = Vector2(1876, 32)
+
+[node name="TreeLarge403" parent="DecorationLayer/Trees" unique_id=142002358 instance=ExtResource("4_sc4oc")]
+position = Vector2(1894, 98)
+
+[node name="TreeLarge404" parent="DecorationLayer/Trees" unique_id=1829016049 instance=ExtResource("4_sc4oc")]
+position = Vector2(1954, 122)
+
+[node name="TreeLarge405" parent="DecorationLayer/Trees" unique_id=1756647595 instance=ExtResource("4_sc4oc")]
+position = Vector2(1896, 188)
+
+[node name="TreeLarge406" parent="DecorationLayer/Trees" unique_id=1161547402 instance=ExtResource("4_sc4oc")]
+position = Vector2(1979, 177)
+
+[node name="TreeLarge407" parent="DecorationLayer/Trees" unique_id=1604114976 instance=ExtResource("4_sc4oc")]
+position = Vector2(2037, 207)
+
+[node name="TreeLarge408" parent="DecorationLayer/Trees" unique_id=327302036 instance=ExtResource("4_sc4oc")]
+position = Vector2(2102, 177)
+
+[node name="TreeLarge409" parent="DecorationLayer/Trees" unique_id=535547356 instance=ExtResource("4_sc4oc")]
+position = Vector2(2034, 137)
+
+[node name="TreeLarge410" parent="DecorationLayer/Trees" unique_id=1073450180 instance=ExtResource("4_sc4oc")]
+position = Vector2(2093, 108)
+
+[node name="TreeLarge411" parent="DecorationLayer/Trees" unique_id=360644957 instance=ExtResource("4_sc4oc")]
+position = Vector2(2140, 57)
+
+[node name="TreeLarge412" parent="DecorationLayer/Trees" unique_id=1253118467 instance=ExtResource("4_sc4oc")]
+position = Vector2(2062, 47)
+
+[node name="TreeLarge413" parent="DecorationLayer/Trees" unique_id=112545849 instance=ExtResource("4_sc4oc")]
+position = Vector2(2009, 73)
+
+[node name="TreeLarge414" parent="DecorationLayer/Trees" unique_id=1215757266 instance=ExtResource("4_sc4oc")]
+position = Vector2(1947, 40)
+
+[node name="TreeLarge415" parent="DecorationLayer/Trees" unique_id=53554662 instance=ExtResource("4_sc4oc")]
+position = Vector2(2005, -6)
+
+[node name="TreeSmall96" parent="DecorationLayer/Trees" unique_id=2061186112 instance=ExtResource("5_uys84")]
+position = Vector2(1721, 378)
+
+[node name="TreeSmall97" parent="DecorationLayer/Trees" unique_id=21373418 instance=ExtResource("5_uys84")]
+position = Vector2(1681, 270)
+
+[node name="TreeSmall98" parent="DecorationLayer/Trees" unique_id=918728380 instance=ExtResource("5_uys84")]
+position = Vector2(1692, 439)
+
+[node name="TreeLarge416" parent="DecorationLayer/Trees" unique_id=666666432 instance=ExtResource("4_sc4oc")]
+position = Vector2(1817, 261)
+
+[node name="TreeLarge417" parent="DecorationLayer/Trees" unique_id=668187925 instance=ExtResource("4_sc4oc")]
+position = Vector2(1677, 320)
+
+[node name="TreeLarge418" parent="DecorationLayer/Trees" unique_id=1716237525 instance=ExtResource("4_sc4oc")]
+position = Vector2(1747, 294)
+
+[node name="TreeLarge419" parent="DecorationLayer/Trees" unique_id=360968989 instance=ExtResource("4_sc4oc")]
+position = Vector2(1817, 322)
+
+[node name="TreeLarge420" parent="DecorationLayer/Trees" unique_id=88453940 instance=ExtResource("4_sc4oc")]
+position = Vector2(1887, 296)
+
+[node name="TreeLarge421" parent="DecorationLayer/Trees" unique_id=797966313 instance=ExtResource("4_sc4oc")]
+position = Vector2(1905, 362)
+
+[node name="TreeLarge422" parent="DecorationLayer/Trees" unique_id=312493501 instance=ExtResource("4_sc4oc")]
+position = Vector2(1965, 386)
+
+[node name="TreeLarge423" parent="DecorationLayer/Trees" unique_id=1069409280 instance=ExtResource("4_sc4oc")]
+position = Vector2(1907, 452)
+
+[node name="TreeLarge424" parent="DecorationLayer/Trees" unique_id=625067196 instance=ExtResource("4_sc4oc")]
+position = Vector2(1990, 441)
+
+[node name="TreeLarge425" parent="DecorationLayer/Trees" unique_id=961261763 instance=ExtResource("4_sc4oc")]
+position = Vector2(2048, 471)
+
+[node name="TreeLarge426" parent="DecorationLayer/Trees" unique_id=1121479977 instance=ExtResource("4_sc4oc")]
+position = Vector2(2113, 441)
+
+[node name="TreeLarge427" parent="DecorationLayer/Trees" unique_id=540614839 instance=ExtResource("4_sc4oc")]
+position = Vector2(2045, 401)
+
+[node name="TreeLarge428" parent="DecorationLayer/Trees" unique_id=294875049 instance=ExtResource("4_sc4oc")]
+position = Vector2(2104, 372)
+
+[node name="TreeLarge429" parent="DecorationLayer/Trees" unique_id=422318843 instance=ExtResource("4_sc4oc")]
+position = Vector2(2151, 321)
+
+[node name="TreeLarge430" parent="DecorationLayer/Trees" unique_id=281818426 instance=ExtResource("4_sc4oc")]
+position = Vector2(2073, 311)
+
+[node name="TreeLarge431" parent="DecorationLayer/Trees" unique_id=1070211231 instance=ExtResource("4_sc4oc")]
+position = Vector2(2020, 337)
+
+[node name="TreeLarge432" parent="DecorationLayer/Trees" unique_id=1509314199 instance=ExtResource("4_sc4oc")]
+position = Vector2(1958, 304)
+
+[node name="TreeLarge433" parent="DecorationLayer/Trees" unique_id=974851981 instance=ExtResource("4_sc4oc")]
+position = Vector2(2016, 258)
+
+[node name="TreeSmall99" parent="DecorationLayer/Trees" unique_id=787057358 instance=ExtResource("5_uys84")]
+position = Vector2(1697, 612)
+
+[node name="TreeSmall100" parent="DecorationLayer/Trees" unique_id=126000328 instance=ExtResource("5_uys84")]
+position = Vector2(1657, 504)
+
+[node name="TreeSmall101" parent="DecorationLayer/Trees" unique_id=2080727491 instance=ExtResource("5_uys84")]
+position = Vector2(1668, 673)
+
+[node name="TreeLarge434" parent="DecorationLayer/Trees" unique_id=1393923825 instance=ExtResource("4_sc4oc")]
+position = Vector2(1793, 495)
+
+[node name="TreeLarge435" parent="DecorationLayer/Trees" unique_id=569037663 instance=ExtResource("4_sc4oc")]
+position = Vector2(1653, 554)
+
+[node name="TreeLarge436" parent="DecorationLayer/Trees" unique_id=1950969846 instance=ExtResource("4_sc4oc")]
+position = Vector2(1723, 528)
+
+[node name="TreeLarge437" parent="DecorationLayer/Trees" unique_id=660140098 instance=ExtResource("4_sc4oc")]
+position = Vector2(1793, 556)
+
+[node name="TreeLarge438" parent="DecorationLayer/Trees" unique_id=663855721 instance=ExtResource("4_sc4oc")]
+position = Vector2(1863, 530)
+
+[node name="TreeLarge439" parent="DecorationLayer/Trees" unique_id=135228382 instance=ExtResource("4_sc4oc")]
+position = Vector2(1881, 596)
+
+[node name="TreeLarge440" parent="DecorationLayer/Trees" unique_id=1711872732 instance=ExtResource("4_sc4oc")]
+position = Vector2(1941, 620)
+
+[node name="TreeLarge441" parent="DecorationLayer/Trees" unique_id=1561263258 instance=ExtResource("4_sc4oc")]
+position = Vector2(1883, 686)
+
+[node name="TreeLarge442" parent="DecorationLayer/Trees" unique_id=181220467 instance=ExtResource("4_sc4oc")]
+position = Vector2(1966, 675)
+
+[node name="TreeLarge443" parent="DecorationLayer/Trees" unique_id=1927186943 instance=ExtResource("4_sc4oc")]
+position = Vector2(2024, 705)
+
+[node name="TreeLarge444" parent="DecorationLayer/Trees" unique_id=1555362279 instance=ExtResource("4_sc4oc")]
+position = Vector2(2089, 675)
+
+[node name="TreeLarge445" parent="DecorationLayer/Trees" unique_id=1391637953 instance=ExtResource("4_sc4oc")]
+position = Vector2(2021, 635)
+
+[node name="TreeLarge446" parent="DecorationLayer/Trees" unique_id=462396330 instance=ExtResource("4_sc4oc")]
+position = Vector2(2080, 606)
+
+[node name="TreeLarge447" parent="DecorationLayer/Trees" unique_id=1853380039 instance=ExtResource("4_sc4oc")]
+position = Vector2(2127, 555)
+
+[node name="TreeLarge448" parent="DecorationLayer/Trees" unique_id=126429701 instance=ExtResource("4_sc4oc")]
+position = Vector2(2049, 545)
+
+[node name="TreeLarge449" parent="DecorationLayer/Trees" unique_id=1608525131 instance=ExtResource("4_sc4oc")]
+position = Vector2(1996, 571)
+
+[node name="TreeLarge450" parent="DecorationLayer/Trees" unique_id=943507586 instance=ExtResource("4_sc4oc")]
+position = Vector2(1934, 538)
+
+[node name="TreeLarge451" parent="DecorationLayer/Trees" unique_id=415727488 instance=ExtResource("4_sc4oc")]
+position = Vector2(1992, 492)
+
+[node name="TreeSmall102" parent="DecorationLayer/Trees" unique_id=1421424307 instance=ExtResource("5_uys84")]
+position = Vector2(1751, 861)
+
+[node name="TreeSmall103" parent="DecorationLayer/Trees" unique_id=1859388877 instance=ExtResource("5_uys84")]
+position = Vector2(1711, 753)
+
+[node name="TreeSmall104" parent="DecorationLayer/Trees" unique_id=673531905 instance=ExtResource("5_uys84")]
+position = Vector2(1722, 922)
+
+[node name="TreeLarge452" parent="DecorationLayer/Trees" unique_id=1298103517 instance=ExtResource("4_sc4oc")]
+position = Vector2(1847, 744)
+
+[node name="TreeLarge453" parent="DecorationLayer/Trees" unique_id=1905504210 instance=ExtResource("4_sc4oc")]
+position = Vector2(1707, 803)
+
+[node name="TreeLarge454" parent="DecorationLayer/Trees" unique_id=1607818859 instance=ExtResource("4_sc4oc")]
+position = Vector2(1777, 777)
+
+[node name="TreeLarge455" parent="DecorationLayer/Trees" unique_id=951248863 instance=ExtResource("4_sc4oc")]
+position = Vector2(1847, 805)
+
+[node name="TreeLarge456" parent="DecorationLayer/Trees" unique_id=129970504 instance=ExtResource("4_sc4oc")]
+position = Vector2(1917, 779)
+
+[node name="TreeLarge457" parent="DecorationLayer/Trees" unique_id=330874256 instance=ExtResource("4_sc4oc")]
+position = Vector2(1935, 845)
+
+[node name="TreeLarge458" parent="DecorationLayer/Trees" unique_id=1555273925 instance=ExtResource("4_sc4oc")]
+position = Vector2(1995, 869)
+
+[node name="TreeLarge459" parent="DecorationLayer/Trees" unique_id=94745228 instance=ExtResource("4_sc4oc")]
+position = Vector2(1937, 935)
+
+[node name="TreeLarge460" parent="DecorationLayer/Trees" unique_id=372043558 instance=ExtResource("4_sc4oc")]
+position = Vector2(2020, 924)
+
+[node name="TreeLarge461" parent="DecorationLayer/Trees" unique_id=475633040 instance=ExtResource("4_sc4oc")]
+position = Vector2(2078, 954)
+
+[node name="TreeLarge462" parent="DecorationLayer/Trees" unique_id=1621036306 instance=ExtResource("4_sc4oc")]
+position = Vector2(2143, 924)
+
+[node name="TreeLarge463" parent="DecorationLayer/Trees" unique_id=1991695987 instance=ExtResource("4_sc4oc")]
+position = Vector2(2075, 884)
+
+[node name="TreeLarge464" parent="DecorationLayer/Trees" unique_id=1290793258 instance=ExtResource("4_sc4oc")]
+position = Vector2(2134, 855)
+
+[node name="TreeLarge465" parent="DecorationLayer/Trees" unique_id=1264013519 instance=ExtResource("4_sc4oc")]
+position = Vector2(2181, 804)
+
+[node name="TreeLarge466" parent="DecorationLayer/Trees" unique_id=1849837683 instance=ExtResource("4_sc4oc")]
+position = Vector2(2103, 794)
+
+[node name="TreeLarge467" parent="DecorationLayer/Trees" unique_id=605467668 instance=ExtResource("4_sc4oc")]
+position = Vector2(2050, 820)
+
+[node name="TreeLarge468" parent="DecorationLayer/Trees" unique_id=545057069 instance=ExtResource("4_sc4oc")]
+position = Vector2(1988, 787)
+
+[node name="TreeLarge469" parent="DecorationLayer/Trees" unique_id=2092529280 instance=ExtResource("4_sc4oc")]
+position = Vector2(2046, 741)
+
+[node name="TreeSmall105" parent="DecorationLayer/Trees" unique_id=194671924 instance=ExtResource("5_uys84")]
+position = Vector2(1751, 861)
+
+[node name="TreeSmall106" parent="DecorationLayer/Trees" unique_id=1930870147 instance=ExtResource("5_uys84")]
+position = Vector2(1711, 753)
+
+[node name="TreeSmall107" parent="DecorationLayer/Trees" unique_id=98523716 instance=ExtResource("5_uys84")]
+position = Vector2(1722, 922)
+
+[node name="TreeLarge470" parent="DecorationLayer/Trees" unique_id=1242161820 instance=ExtResource("4_sc4oc")]
+position = Vector2(1847, 744)
+
+[node name="TreeLarge471" parent="DecorationLayer/Trees" unique_id=1797987486 instance=ExtResource("4_sc4oc")]
+position = Vector2(1707, 803)
+
+[node name="TreeLarge472" parent="DecorationLayer/Trees" unique_id=1214549645 instance=ExtResource("4_sc4oc")]
+position = Vector2(1777, 777)
+
+[node name="TreeLarge473" parent="DecorationLayer/Trees" unique_id=659291188 instance=ExtResource("4_sc4oc")]
+position = Vector2(1847, 805)
+
+[node name="TreeLarge474" parent="DecorationLayer/Trees" unique_id=1271479681 instance=ExtResource("4_sc4oc")]
+position = Vector2(1917, 779)
+
+[node name="TreeLarge475" parent="DecorationLayer/Trees" unique_id=1082994151 instance=ExtResource("4_sc4oc")]
+position = Vector2(1935, 845)
+
+[node name="TreeLarge476" parent="DecorationLayer/Trees" unique_id=1816851969 instance=ExtResource("4_sc4oc")]
+position = Vector2(1995, 869)
+
+[node name="TreeLarge477" parent="DecorationLayer/Trees" unique_id=91647497 instance=ExtResource("4_sc4oc")]
+position = Vector2(1937, 935)
+
+[node name="TreeLarge478" parent="DecorationLayer/Trees" unique_id=1449463635 instance=ExtResource("4_sc4oc")]
+position = Vector2(2020, 924)
+
+[node name="TreeLarge479" parent="DecorationLayer/Trees" unique_id=2087271025 instance=ExtResource("4_sc4oc")]
+position = Vector2(2078, 954)
+
+[node name="TreeLarge480" parent="DecorationLayer/Trees" unique_id=803027229 instance=ExtResource("4_sc4oc")]
+position = Vector2(2143, 924)
+
+[node name="TreeLarge481" parent="DecorationLayer/Trees" unique_id=1081665643 instance=ExtResource("4_sc4oc")]
+position = Vector2(2075, 884)
+
+[node name="TreeLarge482" parent="DecorationLayer/Trees" unique_id=511882031 instance=ExtResource("4_sc4oc")]
+position = Vector2(2134, 855)
+
+[node name="TreeLarge483" parent="DecorationLayer/Trees" unique_id=817151473 instance=ExtResource("4_sc4oc")]
+position = Vector2(2181, 804)
+
+[node name="TreeLarge484" parent="DecorationLayer/Trees" unique_id=1616759164 instance=ExtResource("4_sc4oc")]
+position = Vector2(2103, 794)
+
+[node name="TreeLarge485" parent="DecorationLayer/Trees" unique_id=1863135260 instance=ExtResource("4_sc4oc")]
+position = Vector2(2050, 820)
+
+[node name="TreeLarge486" parent="DecorationLayer/Trees" unique_id=1587290935 instance=ExtResource("4_sc4oc")]
+position = Vector2(1988, 787)
+
+[node name="TreeLarge487" parent="DecorationLayer/Trees" unique_id=1665173548 instance=ExtResource("4_sc4oc")]
+position = Vector2(2046, 741)
+
 [node name="TreeLarge259" parent="DecorationLayer/Trees" unique_id=418024063 instance=ExtResource("4_sc4oc")]
 position = Vector2(1498, 1)
 
@@ -1471,6 +1912,48 @@ texture = ExtResource("3_62j7r")
 region_enabled = true
 region_rect = Rect2(80, 35, 15, 11)
 
+[node name="GroundDetail21" type="Sprite2D" parent="DecorationLayer/Props" unique_id=2108322183]
+position = Vector2(984, -118)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
+[node name="GroundDetail22" type="Sprite2D" parent="DecorationLayer/Props" unique_id=395637406]
+position = Vector2(1521, -102)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
+[node name="GroundDetail23" type="Sprite2D" parent="DecorationLayer/Props" unique_id=512108007]
+position = Vector2(1709, 159)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
+[node name="GroundDetail24" type="Sprite2D" parent="DecorationLayer/Props" unique_id=975593507]
+position = Vector2(1720, 423)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
+[node name="GroundDetail25" type="Sprite2D" parent="DecorationLayer/Props" unique_id=945331924]
+position = Vector2(1696, 657)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
+[node name="GroundDetail26" type="Sprite2D" parent="DecorationLayer/Props" unique_id=15619444]
+position = Vector2(1750, 906)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
+[node name="GroundDetail27" type="Sprite2D" parent="DecorationLayer/Props" unique_id=665461866]
+position = Vector2(1750, 906)
+texture = ExtResource("3_62j7r")
+region_enabled = true
+region_rect = Rect2(80, 35, 15, 11)
+
 [node name="GroundDetail02" type="Sprite2D" parent="DecorationLayer/Props" unique_id=542275739]
 position = Vector2(1340, 260)
 texture = ExtResource("3_62j7r")
@@ -1643,6 +2126,132 @@ region_rect = Rect2(112, 166, 32, 26)
 
 [node name="Plant17" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1140183099]
 position = Vector2(1120, 213)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(112, 166, 32, 26)
+
+[node name="Bush20" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1607023343]
+position = Vector2(1143, -130)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush21" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=842932969]
+position = Vector2(1212, -87)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(50, 5, 29, 27)
+
+[node name="Plant25" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=85725402]
+position = Vector2(981, -76)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(112, 166, 32, 26)
+
+[node name="Bush22" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1205333896]
+position = Vector2(1680, -114)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush23" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1231417037]
+position = Vector2(1749, -71)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(50, 5, 29, 27)
+
+[node name="Plant26" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1799607513]
+position = Vector2(1518, -60)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(112, 166, 32, 26)
+
+[node name="Bush24" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1634923548]
+position = Vector2(1868, 147)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush25" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1703990303]
+position = Vector2(1937, 190)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(50, 5, 29, 27)
+
+[node name="Plant27" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=341986297]
+position = Vector2(1706, 201)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(112, 166, 32, 26)
+
+[node name="Bush26" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=478226837]
+position = Vector2(1879, 411)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush27" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=864037168]
+position = Vector2(1948, 454)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(50, 5, 29, 27)
+
+[node name="Plant28" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=12743456]
+position = Vector2(1717, 465)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(112, 166, 32, 26)
+
+[node name="Bush28" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1160891995]
+position = Vector2(1855, 645)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush29" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1019839988]
+position = Vector2(1924, 688)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(50, 5, 29, 27)
+
+[node name="Plant29" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=80957426]
+position = Vector2(1693, 699)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(112, 166, 32, 26)
+
+[node name="Bush30" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1833346493]
+position = Vector2(1909, 894)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush31" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1562452619]
+position = Vector2(1978, 937)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(50, 5, 29, 27)
+
+[node name="Plant30" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1766933876]
+position = Vector2(1747, 948)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(112, 166, 32, 26)
+
+[node name="Bush32" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1998228327]
+position = Vector2(1909, 894)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(2, 5, 29, 27)
+
+[node name="Bush33" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=2130635734]
+position = Vector2(1978, 937)
+texture = ExtResource("2_jfr8y")
+region_enabled = true
+region_rect = Rect2(50, 5, 29, 27)
+
+[node name="Plant31" type="Sprite2D" parent="DecorationLayer/Vegetation" unique_id=1527835766]
+position = Vector2(1747, 948)
 texture = ExtResource("2_jfr8y")
 region_enabled = true
 region_rect = Rect2(112, 166, 32, 26)
@@ -1988,6 +2597,48 @@ position = Vector2(1150, 157)
 
 [node name="TreeLarge55" parent="Village/Buildings/MerchantStall" unique_id=1309466839 instance=ExtResource("4_sc4oc")]
 position = Vector2(1194, 214)
+
+[node name="TreeLarge56" parent="Village/Buildings/MerchantStall" unique_id=1115464424 instance=ExtResource("4_sc4oc")]
+position = Vector2(1011, -132)
+
+[node name="TreeLarge57" parent="Village/Buildings/MerchantStall" unique_id=700585180 instance=ExtResource("4_sc4oc")]
+position = Vector2(1055, -75)
+
+[node name="TreeLarge58" parent="Village/Buildings/MerchantStall" unique_id=1719254883 instance=ExtResource("4_sc4oc")]
+position = Vector2(1548, -116)
+
+[node name="TreeLarge59" parent="Village/Buildings/MerchantStall" unique_id=771875601 instance=ExtResource("4_sc4oc")]
+position = Vector2(1592, -59)
+
+[node name="TreeLarge60" parent="Village/Buildings/MerchantStall" unique_id=1611291997 instance=ExtResource("4_sc4oc")]
+position = Vector2(1736, 145)
+
+[node name="TreeLarge61" parent="Village/Buildings/MerchantStall" unique_id=552366958 instance=ExtResource("4_sc4oc")]
+position = Vector2(1780, 202)
+
+[node name="TreeLarge62" parent="Village/Buildings/MerchantStall" unique_id=791319288 instance=ExtResource("4_sc4oc")]
+position = Vector2(1747, 409)
+
+[node name="TreeLarge63" parent="Village/Buildings/MerchantStall" unique_id=1826565335 instance=ExtResource("4_sc4oc")]
+position = Vector2(1791, 466)
+
+[node name="TreeLarge64" parent="Village/Buildings/MerchantStall" unique_id=1751767368 instance=ExtResource("4_sc4oc")]
+position = Vector2(1723, 643)
+
+[node name="TreeLarge65" parent="Village/Buildings/MerchantStall" unique_id=1332698980 instance=ExtResource("4_sc4oc")]
+position = Vector2(1767, 700)
+
+[node name="TreeLarge66" parent="Village/Buildings/MerchantStall" unique_id=180272597 instance=ExtResource("4_sc4oc")]
+position = Vector2(1777, 892)
+
+[node name="TreeLarge67" parent="Village/Buildings/MerchantStall" unique_id=1003353469 instance=ExtResource("4_sc4oc")]
+position = Vector2(1821, 949)
+
+[node name="TreeLarge68" parent="Village/Buildings/MerchantStall" unique_id=2008490259 instance=ExtResource("4_sc4oc")]
+position = Vector2(1777, 892)
+
+[node name="TreeLarge69" parent="Village/Buildings/MerchantStall" unique_id=216376652 instance=ExtResource("4_sc4oc")]
+position = Vector2(1821, 949)
 
 [node name="NPCs" type="Node2D" parent="Village" unique_id=838918018]
 y_sort_enabled = true
@@ -3754,6 +4405,7 @@ blocked_flag = "floor2_boss_defeated"
 blocked_message = "The tomb has fallen silent. Its purpose is fulfilled, and the way forward is all that remains."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FloorExit" unique_id=1088550863]
+position = Vector2(40, 2)
 shape = SubResource("CircleShape2D_floorexit")
 
 [node name="Floor3Exit" type="Area2D" parent="." unique_id=217081195]
@@ -3766,7 +4418,20 @@ required_flag_message = "The path ahead remains sealed. The guardian of the tomb
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor3Exit" unique_id=217081194]
 shape = SubResource("CircleShape2D_floorexit")
 
+[node name="Floor4Exit" type="Area2D" parent="."]
+position = Vector2(843, 18)
+script = ExtResource("20_floorexit")
+target_floor_path = "res://scenes/world/floors/Floor4.tscn"
+target_spawn_marker = "PlayerSpawn"
+required_flag = "floor3_boss_defeated"
+required_flag_message = "The path ahead remains sealed. The guardian of the third floor must first be defeated."
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Floor4Exit" unique_id=1867015646]
+shape = SubResource("CircleShape2D_floorexit")
+
 [connection signal="body_entered" from="FloorExit" to="FloorExit" method="_on_body_entered"]
 [connection signal="body_exited" from="FloorExit" to="FloorExit" method="_on_body_exited"]
 [connection signal="body_entered" from="Floor3Exit" to="Floor3Exit" method="_on_body_entered"]
 [connection signal="body_exited" from="Floor3Exit" to="Floor3Exit" method="_on_body_exited"]
+[connection signal="body_entered" from="Floor4Exit" to="Floor4Exit" method="_on_body_entered"]
+[connection signal="body_exited" from="Floor4Exit" to="Floor4Exit" method="_on_body_exited"]

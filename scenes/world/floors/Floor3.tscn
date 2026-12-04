@@ -4,6 +4,27 @@
 [ext_resource type="PackedScene" uid="uid://dde1n272qss0k" path="res://scenes/world/floors/Tree_Large.tscn" id="2_o1ol0"]
 [ext_resource type="PackedScene" uid="uid://ue0iayapmhgl" path="res://scenes/world/floors/Tree_Small.tscn" id="3_y2wpx"]
 [ext_resource type="PackedScene" uid="uid://shqayhwb1s40" path="res://scenes/enemies/Floor3Boss.tscn" id="4_boss3"]
+[ext_resource type="Script" path="res://scripts/world/BossIntroTrigger.gd" id="5_intro"]
+[ext_resource type="Script" path="res://scripts/world/BossIntro.gd" id="6_introctl"]
+[ext_resource type="Script" path="res://scripts/ui/BossHealthBar.gd" id="7_bossui"]
+[ext_resource type="Script" path="res://scripts/world/Floor3BossReward.gd" id="8_bossrw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_intro"]
+radius = 520.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpbg"]
+bg_color = Color(0.1, 0.08, 0.1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpfill"]
+bg_color = Color(0.72, 0.1, 0.12, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jdvbq"]
 texture = ExtResource("1_hksy0")
@@ -1763,7 +1784,82 @@ position = Vector2(1533, 1161)
 [node name="Floor3Boss" parent="Enemies" unique_id=133934656 instance=ExtResource("4_boss3")]
 position = Vector2(200, 702)
 
+[node name="BossIntroTrigger" type="Area2D" parent="Enemies"]
+position = Vector2(200, 702)
+script = ExtResource("5_intro")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/BossIntroTrigger"]
+shape = SubResource("CircleShape2D_intro")
+
+[node name="BossIntro" type="Node2D" parent="Enemies"]
+script = ExtResource("6_introctl")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="Enemies/BossIntro"]
+layer = 10
+
+[node name="DialoguePanel" type="PanelContainer" parent="Enemies/BossIntro/DialogueLayer"]
+visible = false
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.78
+anchor_right = 0.92
+anchor_bottom = 0.97
+mouse_filter = 2
+
+[node name="DialogueText" type="Label" parent="Enemies/BossIntro/DialogueLayer/DialoguePanel"]
+layout_mode = 2
+text = "Speaker
+Dialogue"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BossUI" type="CanvasLayer" parent="Enemies"]
+visible = false
+layer = 5
+script = ExtResource("7_bossui")
+
+[node name="BossBar" type="VBoxContainer" parent="Enemies/BossUI"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -72.0
+offset_right = 110.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 1
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="BossNameLabel" type="Label" parent="Enemies/BossUI/BossBar"]
+layout_mode = 2
+text = "Floor 3 Boss"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="Enemies/BossUI/BossBar"]
+custom_minimum_size = Vector2(200, 14)
+layout_mode = 2
+max_value = 600.0
+show_percentage = false
+theme_override_styles/background = SubResource("StyleBoxFlat_hpbg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hpfill")
+
+[node name="HpLabel" type="Label" parent="Enemies/BossUI/BossBar"]
+layout_mode = 2
+text = "600 / 600"
+horizontal_alignment = 1
+
 [node name="Memories" type="Node2D" parent="." unique_id=1595823574]
+
+[node name="BossReward" type="Node" parent="."]
+script = ExtResource("8_bossrw")
+boss_root_path = NodePath("../Enemies/Floor3Boss")
+boss_health_path = NodePath("../Enemies/Floor3Boss/HealthComponent")
+memory_parent_path = NodePath("../Memories")
+portal_parent_path = NodePath("..")
 
 [node name="MapBoundaries" type="Node2D" parent="." unique_id=1279647306]
 
