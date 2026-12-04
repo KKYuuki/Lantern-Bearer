@@ -36,30 +36,6 @@ region = Rect2(256, 384, 256, 192)
 atlas = ExtResource("3_tex")
 region = Rect2(512, 384, 256, 192)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_b4fsn"]
-atlas = ExtResource("3_tex")
-region = Rect2(0, 0, 256, 192)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8hql1"]
-atlas = ExtResource("3_tex")
-region = Rect2(256, 0, 256, 192)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f4xfm"]
-atlas = ExtResource("3_tex")
-region = Rect2(512, 0, 256, 192)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_m4rif"]
-atlas = ExtResource("3_tex")
-region = Rect2(768, 0, 256, 192)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_atnnw"]
-atlas = ExtResource("3_tex")
-region = Rect2(0, 192, 256, 192)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jxqp3"]
-atlas = ExtResource("3_tex")
-region = Rect2(256, 192, 256, 192)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_gmt1t"]
 atlas = ExtResource("3_tex")
 region = Rect2(0, 960, 256, 192)
@@ -100,6 +76,30 @@ region = Rect2(0, 1344, 256, 192)
 atlas = ExtResource("3_tex")
 region = Rect2(256, 1344, 256, 192)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4fsn"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 0, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hql1"]
+atlas = ExtResource("3_tex")
+region = Rect2(256, 0, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4xfm"]
+atlas = ExtResource("3_tex")
+region = Rect2(512, 0, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4rif"]
+atlas = ExtResource("3_tex")
+region = Rect2(768, 0, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atnnw"]
+atlas = ExtResource("3_tex")
+region = Rect2(0, 192, 256, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxqp3"]
+atlas = ExtResource("3_tex")
+region = Rect2(256, 192, 256, 192)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_boss3"]
 animations = [{
 "frames": [{
@@ -138,29 +138,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_b4fsn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8hql1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f4xfm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_m4rif")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_atnnw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jxqp3")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_gmt1t")
 }, {
 "duration": 1.0,
@@ -190,8 +167,31 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_q7v4y")
 }],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4fsn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hql1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4xfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4rif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atnnw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxqp3")
+}],
 "loop": 1,
-"name": &"new_animation",
+"name": &"idle",
 "speed": 5.0
 }]
 
@@ -199,17 +199,24 @@ animations = [{
 size = Vector2(52, 60.5)
 
 [node name="Floor3Boss" type="CharacterBody2D" unique_id=525912134 groups=["enemies"]]
+collision_layer = 2
 script = ExtResource("2_boss")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=969866359]
-position = Vector2(-9.536743e-07, 0)
+position = Vector2(13, 0)
 scale = Vector2(0.4, 0.414)
 sprite_frames = SubResource("SpriteFrames_boss3")
-animation = &"new_animation"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1140289377]
-position = Vector2(6, 0)
+shape = SubResource("RectangleShape2D_boss3")
+
+[node name="AttackBody" type="StaticBody2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackBody"]
 shape = SubResource("RectangleShape2D_boss3")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1282929620]

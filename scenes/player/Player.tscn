@@ -29,6 +29,7 @@ vframes = 6
 shape = SubResource("RectangleShape2D_o8nba")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=6720252]
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1243197291]
 shape = SubResource("RectangleShape2D_wr5hl")

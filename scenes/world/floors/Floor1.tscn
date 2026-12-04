@@ -3589,7 +3589,7 @@ sprite_frames = ExtResource("13_tuc07")
 sprite_vertical_offset = -16.0
 
 [node name="SellaQuill" parent="Village/NPCs" unique_id=788037711 instance=ExtResource("10_xgr3o")]
-position = Vector2(839, 266)
+position = Vector2(977, 263)
 npc_name = "Sella Quill"
 memory_id = "merchant_memory"
 personality = "Sociable, observant, secretive."
@@ -3760,7 +3760,6 @@ shape = SubResource("CircleShape2D_floorexit")
 position = Vector2(9, 264)
 script = ExtResource("20_floorexit")
 target_floor_path = "res://scenes/world/floors/Floor3.tscn"
-target_spawn_marker = "PlayerSpawn"
 required_flag = "floor2_boss_defeated"
 required_flag_message = "The path ahead remains sealed. The guardian of the tomb must first be defeated."
 

@@ -13,6 +13,7 @@ enum Attack {
 @export var max_health: int = 600
 @export var move_speed: float = 50.0
 @export var detection_range: float = 460.0
+@export var stop_distance: float = 90.0
 @export var arena_bounds_local: Rect2 = Rect2(0, 0, 1600, 1280)
 
 @export var attack_cooldown_min: float = 0.9
@@ -44,6 +45,7 @@ enum Attack {
 
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var attack_body: StaticBody2D = $AttackBody
 
 var player: Node2D
 var _dead: bool = false
@@ -70,16 +72,39 @@ func _physics_process(delta: float) -> void:
 	if _attack_timer > 0.0:
 		_attack_timer = max(_attack_timer - delta, 0.0)
 
+	var solid := _attack_running and not _dead
+	if (attack_body.collision_layer == 1) != solid:
+		attack_body.collision_layer = 1 if solid else 0
+
+	if _attack_running:
+		velocity = Vector2.ZERO
+		_play_anim(&"attacking")
+		return
+
 	if player != null:
 		var to_player := player.global_position - global_position
 		sprite.flip_h = to_player.x < 0.0
-		if to_player.length() <= detection_range * 1.5:
-			velocity = to_player.normalized() * move_speed
+		var dist := to_player.length()
+		if dist <= detection_range * 1.5:
+			if dist > stop_distance:
+				velocity = to_player / dist * move_speed
+			elif dist < stop_distance * 0.6:
+				var away := Vector2.RIGHT
+				if dist >= 1.0:
+					away = -to_player / dist
+				velocity = away * move_speed
+			else:
+				velocity = Vector2.ZERO
 		else:
 			velocity = Vector2.ZERO
 	else:
 		velocity = Vector2.ZERO
 	move_and_slide()
+
+	if velocity != Vector2.ZERO:
+		_play_anim(&"chasing")
+	else:
+		_play_anim(&"idle")
 
 	if (_attack_timer <= 0.0 and not _attack_running
 			and player != null
@@ -91,6 +116,11 @@ func take_damage(amount: int) -> void:
 	if _dead:
 		return
 	health_component.take_damage(amount)
+
+
+func _play_anim(anim_name: StringName) -> void:
+	if sprite.animation != anim_name:
+		sprite.play(anim_name)
 
 
 func _pick_attack() -> int:
@@ -240,6 +270,7 @@ func _on_boss_died() -> void:
 		return
 	_dead = true
 	velocity = Vector2.ZERO
+	attack_body.collision_layer = 0
 
 	for proj in _projectiles:
 		if is_instance_valid(proj):
@@ -252,4 +283,8 @@ func _on_boss_died() -> void:
 
 	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
+
+	if sprite.sprite_frames.has_animation(&"death"):
+		sprite.play(&"death")
+		await sprite.animation_finished
 	queue_free()
