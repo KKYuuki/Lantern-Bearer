@@ -368,21 +368,6 @@ texture = ExtResource("1_dyac6")
 [sub_resource type="TileSet" id="TileSet_vt8wp"]
 sources/0 = SubResource("TileSetAtlasSource_2jnhw")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
-size = Vector2(95, 434)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
-size = Vector2(1032, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
-size = Vector2(1028.5, 95)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
-size = Vector2(32, 386)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqtmpl"]
-size = Vector2(32, 32)
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_intro"]
 radius = 520.0
 
@@ -399,6 +384,21 @@ corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
+size = Vector2(95, 434)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(1032, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
+size = Vector2(1028.5, 95)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
+size = Vector2(32, 386)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqtmpl"]
+size = Vector2(32, 32)
 
 [node name="Floor2" type="Node2D" unique_id=1746411767]
 
@@ -433,28 +433,38 @@ position = Vector2(26, 343)
 [node name="Enemy" parent="Enemies" unique_id=880000010 instance=ExtResource("3_enemy")]
 position = Vector2(250, 249)
 
+[node name="Enemy2" parent="Enemies" unique_id=1254066178 instance=ExtResource("3_enemy")]
+position = Vector2(360, 137)
+
+[node name="Enemy3" parent="Enemies" unique_id=1645310685 instance=ExtResource("3_enemy")]
+position = Vector2(486, 139)
+
+[node name="Enemy6" parent="Enemies" unique_id=170812497 instance=ExtResource("3_enemy")]
+position = Vector2(475, 253)
+
 [node name="Boss" parent="Enemies" unique_id=880000011 instance=ExtResource("4_boss")]
 position = Vector2(918, 199)
 max_health = 250
 
-[node name="BossIntroTrigger" type="Area2D" parent="Enemies"]
+[node name="BossIntroTrigger" type="Area2D" parent="Enemies" unique_id=1943923029]
 position = Vector2(466, 110)
 script = ExtResource("6_introtrig")
+blocked_flag = "floor2_boss_defeated"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/BossIntroTrigger"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/BossIntroTrigger" unique_id=936655167]
 shape = SubResource("CircleShape2D_intro")
 
-[node name="BossIntro" type="Node2D" parent="Enemies"]
+[node name="BossIntro" type="Node2D" parent="Enemies" unique_id=1521704478]
 script = ExtResource("7_introctl")
+speaker_name = "Big Skeleton"
 boss_path = NodePath("../Boss")
 use_dialogue_style = true
-speaker_name = "Big Skeleton"
 dialogue_lines = PackedStringArray("*KRRR-KLACK... RATTLE-RATTLE!*")
 
-[node name="DialogueLayer" type="CanvasLayer" parent="Enemies/BossIntro"]
+[node name="DialogueLayer" type="CanvasLayer" parent="Enemies/BossIntro" unique_id=1597577361]
 layer = 10
 
-[node name="DialoguePanel" type="PanelContainer" parent="Enemies/BossIntro/DialogueLayer"]
+[node name="DialoguePanel" type="PanelContainer" parent="Enemies/BossIntro/DialogueLayer" unique_id=517102379]
 visible = false
 anchors_preset = -1
 anchor_left = 0.08
@@ -463,21 +473,21 @@ anchor_right = 0.92
 anchor_bottom = 0.97
 mouse_filter = 2
 
-[node name="DialogueText" type="Label" parent="Enemies/BossIntro/DialogueLayer/DialoguePanel"]
+[node name="DialogueText" type="Label" parent="Enemies/BossIntro/DialogueLayer/DialoguePanel" unique_id=641292459]
 layout_mode = 2
 text = "Big Skeleton"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="BossUI" type="CanvasLayer" parent="Enemies"]
+[node name="BossUI" type="CanvasLayer" parent="Enemies" unique_id=293956328]
 layer = 5
 visible = false
 script = ExtResource("8_bossui")
-boss_path = NodePath("../Boss")
 boss_name = "Big Skeleton"
+boss_path = NodePath("../Boss")
 
-[node name="BossBar" type="VBoxContainer" parent="Enemies/BossUI"]
+[node name="BossBar" type="VBoxContainer" parent="Enemies/BossUI" unique_id=469205237]
 anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 1.0
@@ -491,12 +501,12 @@ grow_horizontal = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="BossNameLabel" type="Label" parent="Enemies/BossUI/BossBar"]
+[node name="BossNameLabel" type="Label" parent="Enemies/BossUI/BossBar" unique_id=1048824928]
 layout_mode = 2
 text = "Big Skeleton"
 horizontal_alignment = 1
 
-[node name="HealthBar" type="ProgressBar" parent="Enemies/BossUI/BossBar"]
+[node name="HealthBar" type="ProgressBar" parent="Enemies/BossUI/BossBar" unique_id=1732028782]
 custom_minimum_size = Vector2(200, 14)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_hpbg")
@@ -504,7 +514,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_hpfill")
 max_value = 250.0
 show_percentage = false
 
-[node name="HpLabel" type="Label" parent="Enemies/BossUI/BossBar"]
+[node name="HpLabel" type="Label" parent="Enemies/BossUI/BossBar" unique_id=1011073515]
 layout_mode = 2
 text = "250 / 250"
 horizontal_alignment = 1

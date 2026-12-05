@@ -16,10 +16,10 @@ enum Attack {
 @export var stop_distance: float = 90.0
 @export var arena_bounds_local: Rect2 = Rect2(0, 0, 1600, 1280)
 
-@export var attack_cooldown_min: float = 3.0
-@export var attack_cooldown_max: float = 4.0
-@export var telegraph_time: float = 1.1
-@export var recovery_time: float = 1.8
+@export var attack_cooldown_min: float = 2.0
+@export var attack_cooldown_max: float = 3.0
+@export var telegraph_time: float = 0.9
+@export var recovery_time: float = 1.4
 
 @export var projectile_speed: float = 150.0
 @export var projectile_damage: int = 10
@@ -58,6 +58,9 @@ var _markers: Array[Node] = []
 
 
 func _ready() -> void:
+	if GameManager.has_flag("floor3_boss_defeated"):
+		queue_free()
+		return
 	health_component.max_health = max_health
 	health_component.reset_health()
 	health_component.died.connect(_on_boss_died)
@@ -115,6 +118,7 @@ func _physics_process(delta: float) -> void:
 
 func start_combat() -> void:
 	combat_enabled = true
+	AudioManager.play_boss_music(self)
 
 
 func take_damage(amount: int) -> void:

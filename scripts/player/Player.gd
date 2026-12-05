@@ -146,8 +146,8 @@ func try_heal() -> void:
 	health_component.heal(20)
 
 
-func take_damage(amount: int) -> void:
-	if is_dashing:
+func take_damage(amount: int, ignore_dash_invulnerability: bool = false) -> void:
+	if is_dashing and not ignore_dash_invulnerability:
 		return
 	health_component.take_damage(amount)
 

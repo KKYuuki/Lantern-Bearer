@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://64pebmi4lgib"]
+
+[ext_resource type="Script" uid="uid://dwyehario0xmo" path="res://scripts/ui/OpeningSequence.gd" id="1_opening"]
+[ext_resource type="Texture2D" uid="uid://bov4xn7pulc8i" path="res://assets/Intro/The Last Lantern_ Moonlit Village.png" id="2_title"]
+
+[sub_resource type="SystemFont" id="SystemFont_StartButton"]
+font_names = PackedStringArray("Arial")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_StartButton"]
+bg_color = Color(0.58, 0.36, 0.09, 0.92)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_StartFocus"]
+bg_color = Color(1, 0.78, 0.36, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.78, 0.36, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="OpeningSequence" type="Control" unique_id=1005712707]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_opening")
+
+[node name="TitleScreen" type="Control" parent="." unique_id=1862552902]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="TitleScreen" unique_id=1269267656]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_title")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StartButton" type="Button" parent="TitleScreen" unique_id=319843]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.90200007
+anchor_right = 0.5
+anchor_bottom = 0.90200007
+offset_left = -108.0
+offset_top = -23.720032
+offset_right = 108.0
+offset_bottom = 24.279968
+grow_horizontal = 2
+tooltip_text = "Start"
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_StartButton")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_StartButton")
+theme_override_styles/hover = SubResource("StyleBoxFlat_StartButton")
+theme_override_styles/focus = SubResource("StyleBoxFlat_StartFocus")
+theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.95, 0.78, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = SubResource("SystemFont_StartButton")
+text = "Start Game"
+
+[node name="NarratorScreen" type="Control" parent="." unique_id=998671438]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BlackBackground" type="ColorRect" parent="NarratorScreen" unique_id=253604743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="NarrationLabel" type="Label" parent="NarratorScreen" unique_id=1539539706]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 52.0
+offset_top = 46.0
+offset_right = -52.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "Narration"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AdvanceHint" type="Label" parent="NarratorScreen" unique_id=2129048423]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -36.0
+offset_right = 190.0
+offset_bottom = -12.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.55, 0.55, 0.55, 1)
+theme_override_font_sizes/font_size = 12
+text = "ENTER / SPACE / CLICK TO CONTINUE"
+horizontal_alignment = 1
+vertical_alignment = 1

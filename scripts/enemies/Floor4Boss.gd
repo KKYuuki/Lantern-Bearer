@@ -16,10 +16,10 @@ enum Attack {
 @export var arena_bounds_local: Rect2 = Rect2()
 @export var arena_margin: float = 24.0
 
-@export var attack_cooldown_min: float = 3.0
-@export var attack_cooldown_max: float = 4.5
-@export var telegraph_time: float = 1.0
-@export var recovery_time: float = 1.5
+@export var attack_cooldown_min: float = 2.0
+@export var attack_cooldown_max: float = 3.2
+@export var telegraph_time: float = 0.85
+@export var recovery_time: float = 1.2
 
 @export var minion_count: int = 3
 @export var minion_spawn_radius: float = 70.0
@@ -56,6 +56,9 @@ var _dash_hit_done: bool = false
 
 
 func _ready() -> void:
+	if GameManager.has_flag("floor4_boss_defeated"):
+		queue_free()
+		return
 	health_component.max_health = max_health
 	health_component.reset_health()
 	health_component.died.connect(_on_boss_died)
@@ -114,6 +117,7 @@ func _physics_process(delta: float) -> void:
 
 func start_combat() -> void:
 	combat_enabled = true
+	AudioManager.play_boss_music(self)
 
 
 func take_damage(amount: int) -> void:

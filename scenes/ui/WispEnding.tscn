@@ -1,0 +1,125 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://meb2gvd5fewg" path="res://scripts/ui/WispEnding.gd" id="1_ending"]
+
+[node name="WispEnding" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ending")
+
+[node name="BlackBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Narration" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SpeakerLabel" type="Label" parent="Narration"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.22
+anchor_right = 0.9
+anchor_bottom = 0.32
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.75, 0.42, 1)
+theme_override_font_sizes/font_size = 22
+text = "Wisp"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NarrationLabel" type="Label" parent="Narration"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 66.0
+offset_right = -64.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.92, 0.92, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AdvanceHint" type="Label" parent="Narration"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -38.0
+offset_right = 190.0
+offset_bottom = -12.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.58, 0.58, 0.58, 1)
+theme_override_font_sizes/font_size = 12
+text = "ENTER / SPACE / CLICK TO CONTINUE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndCard" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EndTitle" type="Label" parent="EndCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.34
+anchor_right = 0.9
+anchor_bottom = 0.5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.75, 0.42, 1)
+theme_override_font_sizes/font_size = 36
+text = "THE END"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReturnToTitleButton" type="Button" parent="EndCard"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.62
+anchor_right = 0.5
+anchor_bottom = 0.62
+offset_left = -132.0
+offset_top = -22.0
+offset_right = 132.0
+offset_bottom = 22.0
+grow_horizontal = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+text = "Return to Title"

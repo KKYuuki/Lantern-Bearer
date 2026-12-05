@@ -7,9 +7,9 @@ const ENEMY_SCENE_PATH := "res://scenes/enemies/Enemy.tscn"
 @export var dash_speed: float = 400.0
 @export var dash_duration: float = 0.4
 @export var dash_damage: int = 30
-@export var dash_cooldown: float = 3.0
+@export var dash_cooldown: float = 2.2
 @export var dash_hit_radius: float = 24.0
-@export var summon_cooldown: float = 8.0
+@export var summon_cooldown: float = 6.5
 @export var summon_offset: Vector2 = Vector2(48, 0)
 
 @onready var health_component: HealthComponent = $HealthComponent
@@ -26,6 +26,9 @@ var _summon_cooldown_timer: float = 0.0
 
 
 func _ready() -> void:
+	if GameManager.has_flag("floor2_boss_defeated"):
+		queue_free()
+		return
 	health_component.max_health = max_health
 	health_component.reset_health()
 	health_component.died.connect(_on_boss_died)
@@ -61,6 +64,10 @@ func _physics_process(delta: float) -> void:
 	if distance_to_player <= detection_range \
 			and _summon_cooldown_timer <= 0.0:
 		_summon()
+
+
+func start_combat() -> void:
+	AudioManager.play_boss_music(self)
 
 
 func take_damage(amount: int) -> void:

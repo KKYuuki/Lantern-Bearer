@@ -34,6 +34,14 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if _hit:
 		return
+	if body is StaticBody2D:
+		# Enemy attack hitboxes (e.g. the Lich's AttackBody) are StaticBody2D
+		# children of enemies; they must not destroy the enemy's own shots.
+		var parent := body.get_parent()
+		if parent is Node and parent.is_in_group("enemies"):
+			return
+		queue_free()
+		return
 	if body.is_in_group("player") and body.has_method("take_damage"):
 		_hit = true
 		body.take_damage(damage)

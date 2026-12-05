@@ -15,12 +15,23 @@ var _rewards_spawned: bool = false
 
 
 func _ready() -> void:
+	# On revisits the boss may already be freed; hide the portal regardless.
+	_update_return_portal()
+
 	var health := _resolve_health_component()
 	if health == null:
 		push_error("Floor4BossReward: could not resolve boss HealthComponent.")
 		return
 
 	health.died.connect(_on_boss_died, CONNECT_ONE_SHOT)
+
+
+func _update_return_portal() -> void:
+	if not GameManager.has_flag(PROGRESSION_FLAG):
+		return
+	var portal := get_node_or_null("../ReturnPortal") as CanvasItem
+	if portal != null:
+		portal.hide()
 
 
 func _resolve_health_component() -> HealthComponent:
@@ -49,6 +60,7 @@ func _on_boss_died() -> void:
 		return
 	_rewards_spawned = true
 	GameManager.set_flag(PROGRESSION_FLAG)
+	_update_return_portal()
 
 	var boss := _resolve_boss_root()
 	if boss == null:

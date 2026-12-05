@@ -1819,6 +1819,7 @@ muzzle_offset = 30.0
 [node name="BossIntroTrigger" type="Area2D" parent="Enemies" unique_id=2145969375]
 position = Vector2(200, 702)
 script = ExtResource("5_intro")
+blocked_flag = "floor3_boss_defeated"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/BossIntroTrigger" unique_id=331869073]
 shape = SubResource("CircleShape2D_intro")

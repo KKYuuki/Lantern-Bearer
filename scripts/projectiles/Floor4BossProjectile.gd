@@ -37,6 +37,9 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if _hit:
 		return
+	if body is StaticBody2D:
+		queue_free()
+		return
 	if not body.is_in_group("player") or not body.has_method("take_damage"):
 		return
 	if body.get("is_dashing"):

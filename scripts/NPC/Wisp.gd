@@ -3,337 +3,87 @@ extends "res://scripts/NPC/NPC.gd"
 @export_enum("forest", "village") var appearance: String = "forest"
 @export_multiline var override_dialogue: String = ""
 
-@export_multiline var dialogue_stage_1: String = "Oh! You can see me?
+@export_multiline var dialogue_stage_1: String = "Oh! You can see me? I thought I was talking to myself again.
 
-That's a relief.
+That lantern... it feels familiar. Where did you get it?
 
-I was beginning to think I was talking to myself again.
+I don't remember where I came from or why I'm here, but I feel we're meant to go somewhere.
 
-Wait...
+Would you mind if I came along? I promise I'll try not to get in the way."
 
-That lantern.
+@export_multiline var dialogue_stage_2: String = "This place feels familiar, though it was brighter once.
 
-Where did you get it?
+Edrin... I remember his name, and feeling safe near him?even if I can't remember his face.
 
-No, never mind. I suppose that's not important.
+Strange, remembering how someone made you feel but not who they were.
 
-Something about it feels familiar.
+Do you think the village can be as it was again? I don't know why, but I hope so."
 
-I don't remember much.
+@export_multiline var dialogue_stage_3: String = "I remember that sound?the hammer against metal. Kellan made things for everyone.
 
-I don't remember where I came from, or why I'm here.
+I can picture his warm workshop, him working late until everything was fixed. Did he know how much people depended on him?
 
-But I have a feeling we're supposed to go somewhere.
+Why would anyone take these memories? They're ordinary people, ordinary lives... unless that's what makes them important."
 
-Would you mind if I came along?
+@export_multiline var dialogue_stage_4: String = "Mira... she always knew when someone needed help, even before they asked.
 
-I promise I'll try not to get in the way."
+I'm beginning to understand: the village wasn't its buildings or land, but the people who remembered and cared for one another.
 
-@export_multiline var dialogue_stage_2: String = "This place...
+Traveler, have you ever felt you'd met someone before? When I look at you, it feels like I've been waiting for you. I don't know why."
 
-I think I've seen it before.
+@export_multiline var dialogue_stage_5: String = "Sella remembers every story. I see why that matters: the village was meant to protect its people's memories, preserved by the First Lantern. The villagers were its keepers, and I was meant to guard the light.
 
-Not exactly as it is now, though.
+The Hollow came for the light. While the villagers remembered one another, it couldn't take everything?so it made them forget. I tried to hold on and save them. I was wrong.
 
-There used to be more light here.
-
-Edrin, was it?
-
-I remember that name.
-
-I can't remember his face, but I remember the feeling of being safe whenever he was nearby.
-
-Strange, isn't it?
-
-To remember how someone made you feel without remembering who they were.
-
-Do you think the village can return to how it was?
-
-I don't know why, but I really want it to."
-
-@export_multiline var dialogue_stage_3: String = "I remember that sound.
-
-A hammer against metal.
-
-I used to hear it all the time.
-
-Kellan...
-
-He made things for everyone, didn't he?
-
-I remember a workshop filled with warmth.
-
-Someone working late into the night, refusing to stop until everything was fixed.
-
-I wonder if he ever knew how much people depended on him.
-
-I've been thinking about something.
-
-Why would anyone want to take these memories?
-
-They're just ordinary people.
-
-Ordinary lives.
-
-Unless...
-
-Unless that's exactly what makes them important."
-
-@export_multiline var dialogue_stage_4: String = "Mira...
-
-I remember her kindness.
-
-She always seemed to know when someone needed help, even before they asked.
-
-I think I'm beginning to understand the village.
-
-It wasn't the buildings. It wasn't the land.
-
-It was everyone who lived here.
-
-They remembered one another. They cared for one another.
-
-And somehow, that meant something.
-
-Traveler...
-
-Have you ever felt like you've met someone before, even when you know you haven't?
-
-Because sometimes, when I look at you, I feel that way.
-
-It's almost like I've been waiting for you.
-
-I don't know why."
-
-@export_multiline var dialogue_stage_5: String = "Sella...
-
-She remembers the stories.
-
-All of them.
-
-I think I know why that matters now.
-
-The village was never meant to protect a treasure.
-
-It was meant to protect the memories of its people.
-
-The First Lantern preserved them. Every name, every story, every life that had ever gathered beneath its light.
-
-The villagers were its keepers.
-
-And I...
-
-I was supposed to protect the lantern itself.
-
-I remember now.
-
-The Hollow came for the light.
-
-It couldn't take everything while the villagers still remembered one another.
-
-So it made them forget.
-
-And when the memories began to disappear, I tried to hold on to what remained.
-
-I thought I could save everyone.
-
-I was wrong.
-
-There's something else.
-
-I remember someone standing beside me.
-
-Someone who refused to leave.
-
-I can almost hear their voice.
-
-I think...
+I remember someone beside me, refusing to leave. I can almost hear their voice...
 
 I think it was you."
 
-@export_multiline var dialogue_stage_6: String = "I remember.
+@export_multiline var dialogue_stage_6: String = "I remember everything: the First Lantern, the village, and everyone who entrusted their memories to its light. I was its guardian.
 
-I remember everything.
+When the Hollow came, I tried to hold their memories inside me, but I couldn't protect them all. I lost everything.
 
-The First Lantern...
+But you stayed. You brought back the memories of those I'd failed?and gave them their lives back. Somehow, you gave me mine.
 
-The village...
+I remember our promise: even if the world forgot us, we would never forget one another. I held on to it, but forgot who I'd made it with.
 
-The people who entrusted their memories to its light.
+I feared remembering meant remembering the end. But it wasn't the end. The village is still here, its people are here, and the light is still burning.
 
-I was its guardian. I watched over the memories of everyone who called that place home.
+Thank you, traveler. No... thank you, my old friend. It's time we went home."
 
-But when the Hollow came, I couldn't protect them all.
+@export_multiline var village_dialogue_stage_1: String = "You made it?I thought the forest might keep you.
 
-I tried to hold their memories within myself.
+This is the village I told you about. I don't remember much, but I know its people matter.
 
-And I lost everything.
+Something is making them forget their homes, work, and loved ones. The answer may lie in what they've lost.
 
-But you...
+Talk to them. Maybe together we'll understand what happened."
 
-You stayed.
+@export_multiline var village_dialogue_stage_2: String = "Edrin... I remember how he carried responsibility for everyone who crossed his path, always watching the tree line for someone coming home.
 
-Even when I had forgotten who I was, you kept moving forward.
+I used to wonder why he cared for strangers. Now I understand: this village was about people looking out for one another. Edrin never stopped.
 
-You brought back the memories of the people I had failed to protect.
+Do the others feel that pull to protect people, even when they can't remember why?"
 
-You gave them their lives back.
+@export_multiline var village_dialogue_stage_3: String = "Kellan's forge... I can almost hear the hammer. He repaired the things a village needs?doors, tools, lanterns.
 
-And somehow, you gave me mine.
+No one thanked him, but everyone depended on him. The people who matter most do the quiet work, remember the little things, and keep the lights burning.
 
-I remember our promise now.
+Maybe that's why the Hollow came: for the memories they guarded, not gold or land."
 
-You told me that even if the world forgot us, we should never forget one another.
+@export_multiline var village_dialogue_stage_4: String = "Mira knew when someone was hurting before they said a word. She saw people as worth caring for, not as strangers.
 
-I held on to that promise for so long.
+This village was built on people refusing to let one another suffer alone. The Hollow wants them to forget they ever cared, to become strangers in their own homes.
 
-I just didn't remember who I had made it with.
+Mira's memory returned, and yours is coming back too. Maybe we fight back one memory at a time."
 
-I was afraid that remembering everything would mean remembering the end.
+@export_multiline var village_dialogue_stage_5: String = "Sella keeps the stories?every name, birthday, and small kindness?so no one is forgotten.
 
-But it wasn't the end, was it?
+Now I understand the First Lantern: a promise that ordinary lives are worth protecting. The villagers were its keepers, though they forgot what they were guarding.
 
-The village is still here.
+The Hollow knows what the light holds. If everyone forgets, there's nothing left for it to protect.
 
-Its people are still here.
-
-And the light...
-
-The light is still burning.
-
-Thank you, traveler.
-
-No.
-
-Thank you, my old friend.
-
-I think it's time we went home."
-
-@export_multiline var village_dialogue_stage_1: String = "You made it.
-
-I was starting to think the forest would keep you.
-
-This is the village I kept telling you about.
-
-I don't remember much about it myself, but I know one thing — the people here matter.
-
-More than they probably realize.
-
-Something has been hurting them. Making them forget.
-
-Forget their homes, their work, the faces of the ones they love.
-
-I don't know why the village is being tormented.
-
-But I have a feeling the answer is hidden in what they've forgotten.
-
-Talk to them. Listen to what they say.
-
-Maybe together we can figure out what this place really is."
-
-@export_multiline var village_dialogue_stage_2: String = "Edrin...
-
-I remember him now. Not his face — but the way he carried himself.
-
-Like he was responsible for everyone who crossed his path.
-
-He was always watching the tree line. Waiting for someone to come home.
-
-I used to wonder why he cared so much about strangers.
-
-Now I think I understand.
-
-This village was never about walls or wealth.
-
-It was about people looking out for one another.
-
-Edrin was one of the ones who never stopped.
-
-Do you think the others feel it too? That pull to protect the people around them?
-
-Even when they can't remember why?"
-
-@export_multiline var village_dialogue_stage_3: String = "Kellan's forge...
-
-I can almost hear the hammer.
-
-He fixed everything, didn't he? Doors, tools, lanterns...
-
-The ordinary things that keep a village running.
-
-Nobody ever thanked him for it, I bet.
-
-But everyone depended on him.
-
-That's what I keep noticing about this place.
-
-The people who matter most are the ones doing the quiet work.
-
-The ones who remember the little things.
-
-The ones who keep the lights burning.
-
-I wonder if that's why the Hollow came here.
-
-Not for gold. Not for land.
-
-For the memories those quiet people were guarding."
-
-@export_multiline var village_dialogue_stage_4: String = "Mira...
-
-She always knew when someone was hurting.
-
-Before they said a word, she could tell.
-
-That's a rare gift.
-
-To see people the way she did — not as strangers, but as someone worth caring for.
-
-I think that's what this village was built on.
-
-Not power. Not glory.
-
-Just people who refused to let one another suffer alone.
-
-The Hollow wants to take that away.
-
-Make them forget they ever cared.
-
-Make them strangers in their own homes.
-
-But Mira's memory came back to her.
-
-And yours is coming back too.
-
-Maybe that's how we fight it — one memory at a time."
-
-@export_multiline var village_dialogue_stage_5: String = "Sella keeps the stories.
-
-Every name, every birthday, every small kindness.
-
-She writes them all down so nobody is ever truly forgotten.
-
-Did you know that's what the First Lantern is?
-
-Not a treasure. Not a relic.
-
-A promise.
-
-That the memories of ordinary people are worth protecting.
-
-The villagers were its keepers — they just forgot what they were keeping.
-
-The Hollow knows what the lantern holds.
-
-That's why it's making them forget.
-
-If everyone forgets, the light has nothing left to protect.
-
-But Sella still remembers the stories.
-
-And you... you're starting to remember too.
-
-I think we're closer than you realize."
+Sella still remembers, and you're beginning to. We're closer than you think."
 
 
 func _ready() -> void:
@@ -374,11 +124,11 @@ func _get_dialogue_source() -> String:
 func _current_stage() -> int:
 	if GameManager.has_memory("wisp_memory"):
 		return 6
-	if GameManager.has_memory("merchant_memory"):
+	if GameManager.has_memory("sella_quill_memory"):
 		return 5
-	if GameManager.has_memory("healer_memory"):
+	if GameManager.has_memory("mira_memory"):
 		return 4
-	if GameManager.has_memory("blacksmith_memory"):
+	if GameManager.has_memory("kellan_memory"):
 		return 3
 	if GameManager.has_memory("elder_memory"):
 		return 2
